@@ -1,0 +1,188 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="anchor-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-8" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.5" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <filter id="dust-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="iron-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="chain-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <radialGradient id="hole-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Single Chain Link -->
+    <g id="chain-link">
+      <rect x="-15" y="-25" width="30" height="50" rx="15" fill="none" stroke="url(#chain-grad)" stroke-width="8" />
+    </g>
+    <g id="chain-link-flat">
+      <rect x="-8" y="-22" width="16" height="44" rx="8" fill="url(#metal-grad)" stroke="#334155" stroke-width="2" />
+    </g>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline (8s loop):
+      0-10%: Hidden at top (Y gets a huge negative offset).
+      10-15%: Drop fast to ground (Y translates to 0).
+      15-20%: Impact shake (The entire SVG group shakes violently).
+      20-65%: Rests on seabed/ground. Dust settles around it.
+      65-90%: Hauled up slowly back to hidden state.
+      90-100%: Hidden at top.
+    */
+
+    /* Global screen shake mapped to the moment of impact */
+    .screen-shake {
+      transform-origin: 400px 400px;
+      animation: impactShake 8s ease-in-out infinite;
+    }
+
+    /* Anchor vertical translation */
+    .vertical-haul {
+      animation: dropAndHaul 8s ease-in-out infinite;
+    }
+
+    /* Dust puff on impact */
+    .dust-puff {
+      animation: puffDust 8s ease-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes dropAndHaul {
+      0%, 10% { transform: translateY(-1000px); } /* Hidden high above */
+      15% { transform: translateY(0px) scaleY(1); } /* Hit ground */
+      16% { transform: translateY(10px) scaleY(0.9); } /* Squash on impact */
+      18% { transform: translateY(-20px) scaleY(1.05); } /* Rebound */
+      22%, 60% { transform: translateY(0px) scaleY(1); } /* Resting */
+      95%, 100% { transform: translateY(-1000px); } /* Hauled off screen */
+    }
+
+    @keyframes impactShake {
+      0%, 14% { transform: translate(0, 0) rotate(0); }
+      15% { transform: translate(-10px, 10px) rotate(-1deg); }
+      16% { transform: translate(15px, -15px) rotate(2deg); }
+      17% { transform: translate(-15px, 5px) rotate(-1.5deg); }
+      18% { transform: translate(10px, -10px) rotate(1deg); }
+      19% { transform: translate(-5px, 5px) rotate(-0.5deg); }
+      21%, 100% { transform: translate(0, 0) rotate(0); }
+    }
+
+    @keyframes puffDust {
+      0%, 14% { transform: scale(0); opacity: 0; }
+      15% { transform: scale(0.5) translateY(20px); opacity: 0.8; }
+      30% { transform: scale(2) translateY(-20px); opacity: 0; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground / Seabed shadow context -->
+  <g class="screen-shake">
+    <ellipse cx="400" cy="720" rx="200" ry="30" fill="url(#hole-shadow)" />
+
+    <!-- Anchor and Chain Assembly -->
+    <!-- The vertical-haul animates the entire anchor plus its very long chain attaching upwards -->
+    <g class="vertical-haul">
+      
+      <!-- The Long Chain attaching above -->
+      <!-- Draw a lot of alternating chain links going way up -->
+      <g filter="url(#anchor-3d)">
+        <!-- Generate enough links to go offscreen from translateY = -1000. Y spacing ~40px -->
+        <!-- Y values from 110 (ring) up to -1000 = approx 30 links. -->
+        <!-- Just an inline block for brevity. Y goes up in steps of 35. -->
+        <use href="#chain-link" x="400" y="80" />
+        <use href="#chain-link-flat" x="400" y="45" />
+        <use href="#chain-link" x="400" y="10" />
+        <use href="#chain-link-flat" x="400" y="-25" />
+        <use href="#chain-link" x="400" y="-60" />
+        <use href="#chain-link-flat" x="400" y="-95" />
+        <use href="#chain-link" x="400" y="-130" />
+        <use href="#chain-link-flat" x="400" y="-165" />
+        <use href="#chain-link" x="400" y="-200" />
+        <use href="#chain-link-flat" x="400" y="-235" />
+        <use href="#chain-link" x="400" y="-270" />
+        <use href="#chain-link-flat" x="400" y="-305" />
+        <use href="#chain-link" x="400" y="-340" />
+        <use href="#chain-link-flat" x="400" y="-375" />
+        <use href="#chain-link" x="400" y="-410" />
+        <use href="#chain-link-flat" x="400" y="-445" />
+        <use href="#chain-link" x="400" y="-480" />
+        <use href="#chain-link-flat" x="400" y="-515" />
+        <use href="#chain-link" x="400" y="-550" />
+        <use href="#chain-link-flat" x="400" y="-585" />
+        <use href="#chain-link" x="400" y="-620" />
+        <use href="#chain-link-flat" x="400" y="-655" />
+        <use href="#chain-link" x="400" y="-690" />
+        <use href="#chain-link-flat" x="400" y="-725" />
+        <use href="#chain-link" x="400" y="-760" />
+        <use href="#chain-link-flat" x="400" y="-795" />
+        <use href="#chain-link" x="400" y="-830" />
+        <use href="#chain-link-flat" x="400" y="-865" />
+        <use href="#chain-link" x="400" y="-900" />
+        <use href="#chain-link-flat" x="400" y="-935" />
+        <use href="#chain-link" x="400" y="-970" />
+        <use href="#chain-link-flat" x="400" y="-1005" />
+      </g>
+
+      <!-- Sub-group for just the 3D Anchor applying the filter to the heavy part together -->
+      <g filter="url(#anchor-3d)">
+        
+        <!-- Top Ring (Shackle) -->
+        <circle cx="400" cy="140" r="30" fill="none" stroke="url(#iron-grad)" stroke-width="18" />
+
+        <!-- Stock (Crossbar at the top) -->
+        <!-- Make it look 3D by adding a back shadow piece and front piece -->
+        <!-- Front rod -->
+        <rect x="250" y="240" width="300" height="30" rx="15" fill="url(#iron-grad)" />
+        <!-- Stock Ball ends -->
+        <circle cx="250" cy="255" r="25" fill="url(#iron-grad)" />
+        <circle cx="550" cy="255" r="25" fill="url(#iron-grad)" />
+        
+        <!-- Shank (Main vertical spine) -->
+        <!-- Base is narrow at top, thick at bottom -->
+        <path d="M 380 180 L 420 180 L 430 650 L 370 650 Z" fill="url(#iron-grad)" />
+
+        <!-- Crown & Arms (The curved bottom) -->
+        <path d="M 180 450 C 180 800, 620 800, 620 450 L 570 450 C 570 700, 230 700, 230 450 Z" fill="url(#iron-grad)" />
+        <!-- Depth / Bevel on Arms -->
+        <path d="M 400 650 C 500 650, 580 580, 620 450 L 595 450 C 560 550, 480 620, 400 620 Z" fill="#334155" opacity="0.6" />
+        <path d="M 400 650 C 300 650, 220 580, 180 450 L 205 450 C 240 550, 320 620, 400 620 Z" fill="#94a3b8" opacity="0.3" />
+
+        <!-- Flukes (Spade tips on the arms) -->
+        <!-- Left Fluke -->
+        <path d="M 170 380 L 250 480 L 130 480 Z" fill="url(#iron-grad)" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" />
+        <path d="M 170 380 L 250 480 L 190 480 Z" fill="#334155" opacity="0.5" /> <!-- Shadow/Bevel -->
+
+        <!-- Right Fluke -->
+        <path d="M 630 380 L 670 480 L 550 480 Z" fill="url(#iron-grad)" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" />
+        <path d="M 630 380 L 610 480 L 550 480 Z" fill="#94a3b8" opacity="0.4" /> <!-- Highlight -->
+
+        <!-- Center tip point (Bill/Pea) -->
+        <path d="M 390 650 L 410 650 L 400 680 Z" fill="url(#iron-grad)" />
+      </g>
+    </g>
+    
+    <!-- Impact Dust Puffs (Stay on ground) -->
+    <g filter="url(#dust-blur)" opacity="0.8">
+      <circle cx="280" cy="700" r="40" fill="#94a3b8" class="dust-puff" />
+      <circle cx="520" cy="700" r="50" fill="#cbd5e1" class="dust-puff" style="animation-duration: 8s; animation-delay: 0.1s" />
+      <circle cx="400" cy="740" r="60" fill="#64748b" class="dust-puff" style="animation-duration: 8s; animation-delay: 0.05s" />
+    </g>
+  </g>
+
+</svg>

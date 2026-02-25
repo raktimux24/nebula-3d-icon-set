@@ -1,0 +1,240 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="taxi-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="2" dy="-5" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+    </filter>
+    
+    <!-- Light Glow -->
+    <filter id="roof-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" flood-color="#fbbf24" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Meter Glow -->
+    <filter id="meter-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" flood-color="#22c55e" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="cab-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </linearGradient>
+
+    <linearGradient id="window-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Tire gradient -->
+    <linearGradient id="tire-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    
+    <linearGradient id="hubcap-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="bumper-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <!-- Checkerboard Pattern -->
+    <pattern id="checker" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="20" height="10" fill="#0f172a" />
+      <rect x="20" y="0" width="20" height="10" fill="#ffffff" />
+      <rect x="0" y="10" width="20" height="10" fill="#ffffff" />
+      <rect x="20" y="10" width="20" height="10" fill="#0f172a" />
+    </pattern>
+
+    <!-- Wheel Component -->
+    <g id="taxi-wheel">
+      <circle cx="0" cy="0" r="45" fill="url(#tire-grad)" />
+      <circle cx="0" cy="0" r="25" fill="url(#hubcap-grad)" />
+      <circle cx="0" cy="0" r="10" fill="#0f172a" />
+      <!-- Hub detail -->
+      <g stroke="#64748b" stroke-width="4">
+        <line x1="0" y1="-25" x2="0" y2="25" />
+        <line x1="-25" y1="0" x2="25" y2="0" />
+        <line x1="-18" y1="-18" x2="18" y2="18" />
+        <line x1="-18" y1="18" x2="18" y2="-18" />
+      </g>
+    </g>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Taxi drives in, stops with a jolt (nose dips, bounces).
+      2. Waits at curb (idling).
+      3. Roof light toggles on during wait.
+      4. Meter ticks (flashes numbers).
+      5. Roof light off, drives away.
+    */
+
+    /* Main carriage movement */
+    .taxi-drive {
+      animation: driveStopSpeed 8s ease-in-out infinite;
+    }
+
+    /* Suspension jiggle / nose dive */
+    .taxi-chassis {
+      transform-origin: 300px 550px; /* Pivot near back wheels */
+      animation: chassisJiggle 8s ease-in-out infinite;
+    }
+    
+    .wheel-spin {
+      animation: wheelRoll 8s ease-in-out infinite;
+    }
+
+    .roof-light {
+      animation: toggleLight 8s step-end infinite;
+    }
+
+    .meter-tick {
+      animation: tickMeter 1s step-end infinite;
+    }
+
+    @keyframes driveStopSpeed {
+      0% { transform: translateX(-1000px); }
+      20%, 75% { transform: translateX(0px); } /* Stopped in center */
+      100% { transform: translateX(1000px); }
+    }
+
+    @keyframes wheelRoll {
+      0% { transform: rotate(0deg); }
+      18% { transform: rotate(1080deg); } /* Spinning while entering */
+      20%, 75% { transform: rotate(1080deg); } /* Stopped */
+      100% { transform: rotate(2160deg); } /* Spinning on exit */
+    }
+
+    @keyframes chassisJiggle {
+      0%, 15% { transform: rotate(-2deg); } /* Accelerating/moving (nose up) */
+      18% { transform: rotate(5deg) translateY(10px); } /* Hard brake nose dive */
+      22% { transform: rotate(-1deg) translateY(-2px); } /* Rebound */
+      25% { transform: rotate(1deg) translateY(1px); } /* Settling */
+      28%, 70% { transform: rotate(0deg) translateY(0px); } /* Idling rest */
+      75%, 100% { transform: rotate(-3deg) translateY(-5px); } /* Accelerating off */
+    }
+
+    @keyframes toggleLight {
+      0%, 25% { opacity: 0.3; } /* Off while driving in */
+      25%, 70% { opacity: 1; }  /* ON while stopped *waiting for fare* */
+      70%, 100% { opacity: 0.3; } /* Off while driving away */
+    }
+    
+    /* Simulate numbers changing on LCD */
+    @keyframes tickMeter {
+      0%, 50% { content: "$ 12.50"; }
+      50%, 100% { content: "$ 14.80"; opacity: 0.8;}
+    }
+
+  </style>
+
+  <!-- Ground -->
+  <ellipse cx="400" cy="580" rx="300" ry="25" fill="#000000" opacity="0.15" />
+  
+  <g class="taxi-drive">
+    
+    <g class="taxi-chassis">
+      
+      <!-- Back Wheel -->
+      <g transform="translate(250, 500)">
+        <g class="wheel-spin">
+          <use href="#taxi-wheel" />
+        </g>
+      </g>
+
+      <!-- Front Wheel -->
+      <g transform="translate(600, 500)">
+        <g class="wheel-spin">
+          <use href="#taxi-wheel" />
+        </g>
+      </g>
+
+      <!-- 3D Cab Body -->
+      <g filter="url(#taxi-3d)">
+        
+        <!-- Main lower body (Chunky sedan shape) -->
+        <!-- Rear bumper (X: 100), Front Bumper (X: 750) -->
+        <path d="M 100 450 L 100 350 C 100 320, 150 320, 200 320 L 650 320 C 700 320, 750 350, 750 400 L 750 450 C 730 480, 680 480, 680 480 L 150 480 C 130 480, 100 480, 100 450 Z" fill="url(#cab-yellow)" />
+
+        <!-- Wheel Arches Covers -->
+        <path d="M 180 480 C 180 430, 320 430, 320 480 Z" fill="#b45309" />
+        <path d="M 530 480 C 530 430, 670 430, 670 480 Z" fill="#b45309" />
+
+        <!-- Checkerboard Trim -->
+        <rect x="100" y="380" width="648" height="20" fill="url(#checker)" />
+
+        <!-- Cabin / Greenhouse / Windows -->
+        <path d="M 220 320 L 280 200 C 300 180, 480 180, 520 200 L 580 320 Z" fill="url(#cab-yellow)" />
+        
+        <!-- Windows (Front & Back Door Glass) -->
+        <!-- Rear Window -->
+        <path d="M 240 320 L 290 210 C 300 190, 400 190, 400 190 L 400 320 Z" fill="url(#window-grad)" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" />
+        <!-- Front Window -->
+        <path d="M 420 190 L 500 190 C 520 190, 550 210, 560 320 L 420 320 Z" fill="url(#window-grad)" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" />
+        
+        <!-- Window Reflections -->
+        <polygon points="260,310 320,200 350,200 290,310" fill="#ffffff" opacity="0.3" />
+        <polygon points="440,310 460,200 490,200 470,310" fill="#ffffff" opacity="0.3" />
+        
+        <!-- Fare Meter in Rear Window -->
+        <rect x="330" y="270" width="50" height="30" rx="4" fill="#0f172a" />
+        <!-- Meter Screen -->
+        <rect x="335" y="275" width="40" height="20" rx="2" fill="#16a34a" />
+        <!-- Meter text/segments (abstracted flashing dots/dashes) -->
+        <g class="meter-tick" filter="url(#meter-glow)">
+          <text x="340" y="290" font-family="monospace" font-weight="bold" font-size="14" fill="#bbf7d0">$12</text>
+        </g>
+
+        <!-- Door Handles -->
+        <rect x="350" y="340" width="25" height="6" rx="3" fill="url(#metal-grad)" />
+        <rect x="450" y="340" width="25" height="6" rx="3" fill="url(#metal-grad)" />
+
+        <!-- Front Headlight Assembly -->
+        <path d="M 720 380 L 740 380 L 740 420 C 720 420, 700 410, 700 400 Z" fill="#f8fafc" />
+        <ellipse cx="730" cy="400" rx="5" ry="10" fill="#60a5fa" />
+        
+        <!-- Rear Tail Light -->
+        <path d="M 100 360 L 120 360 L 120 400 L 100 400 Z" fill="#ef4444" />
+        <ellipse cx="110" cy="380" rx="3" ry="8" fill="#fca5a5" />
+
+        <!-- Front/Rear Bumpers -->
+        <rect x="90" y="440" width="30" height="30" rx="5" fill="url(#bumper-grad)" />
+        <rect x="730" y="440" width="30" height="30" rx="5" fill="url(#bumper-grad)" />
+
+        <!-- Grill details -->
+        <line x1="710" y1="430" x2="745" y2="430" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+        <line x1="710" y1="440" x2="745" y2="440" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+
+      </g>
+
+      <!-- Roof Sign Plate & Lights -->
+      <g filter="url(#taxi-3d)">
+        <!-- Black base -->
+        <rect x="350" y="165" width="100" height="15" rx="4" fill="#1e293b" />
+        <!-- Yellow sign box -->
+        <rect x="360" y="145" width="80" height="20" rx="4" fill="#facc15" stroke="#a16207" stroke-width="2" />
+        <!-- Text -->
+        <text x="400" y="160" font-family="system-ui, sans-serif" font-weight="900" font-size="16" paint-order="stroke" stroke="#000000" stroke-width="1" fill="#000000" text-anchor="middle">TAXI</text>
+
+        <!-- Toggling Roof Light Indicator (Glowing yellow dome) -->
+        <g class="roof-light">
+          <!-- Backing glow -->
+          <ellipse cx="400" cy="140" rx="20" ry="10" fill="#fde047" opacity="0.8" filter="url(#roof-glow)" />
+          <path d="M 380 145 C 380 130, 420 130, 420 145 Z" fill="#fef08a" />
+          <path d="M 390 142 C 390 135, 410 135, 410 142 Z" fill="#ffffff" /> <!-- Hot spot -->
+        </g>
+      </g>
+      
+    </g>
+  </g>
+
+</svg>

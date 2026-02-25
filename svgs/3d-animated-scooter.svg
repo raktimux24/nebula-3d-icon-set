@@ -1,0 +1,210 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="scooter-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-3" dy="10" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+    </filter>
+
+    <!-- LED Glow filter -->
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" flood-color="#0ea5e9" flood-opacity="0.8" />
+    </filter>
+    
+    <filter id="speed-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15 0" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="deck-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="stem-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Wheel Component -->
+    <g id="scooter-wheel">
+      <circle cx="0" cy="0" r="40" fill="#1e293b" filter="url(#scooter-3d)" />
+      <circle cx="0" cy="0" r="25" fill="none" stroke="#64748b" stroke-width="6" />
+      <circle cx="0" cy="0" r="10" fill="url(#stem-grad)" filter="url(#scooter-3d)" />
+      <!-- Spokes moving -->
+      <g stroke="#94a3b8" stroke-width="4" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="-25" />
+        <line x1="0" y1="0" x2="21" y2="12" />
+        <line x1="0" y1="0" x2="-21" y2="12" />
+      </g>
+    </g>
+
+    <g id="led-wheel">
+      <circle cx="0" cy="0" r="40" fill="#0f172a" filter="url(#scooter-3d)" />
+      <!-- Glowing inner rim -->
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#0ea5e9" stroke-width="8" filter="url(#neon-glow)" class="led-pulse" />
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#38bdf8" stroke-width="4" />
+      <circle cx="0" cy="0" r="10" fill="#0284c7" filter="url(#scooter-3d)" />
+      
+      <!-- LED spokes -->
+      <g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow)" opacity="0.8">
+        <line x1="0" y1="-10" x2="0" y2="-28" />
+        <line x1="0" y1="10" x2="0" y2="28" />
+        <line x1="-10" y1="0" x2="-28" y2="0" />
+        <line x1="10" y1="0" x2="28" y2="0" />
+      </g>
+      <g stroke="#bae6fd" stroke-width="2" stroke-linecap="round">
+        <line x1="0" y1="-10" x2="0" y2="-28" />
+        <line x1="0" y1="10" x2="0" y2="28" />
+        <line x1="-10" y1="0" x2="-28" y2="0" />
+        <line x1="10" y1="0" x2="28" y2="0" />
+      </g>
+    </g>
+
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Scooter tilted forward, bobbing up and down.
+      2. Wheels spinning fast.
+      3. Speed lines streak across in background.
+      4. LED glow pulsing.
+    */
+
+    /* Scooter body riding tilt/bob */
+    .scooter-body {
+      transform-origin: 300px 600px; /* Pivot around back wheel */
+      animation: rideScooter 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Fast wheel spin */
+    .wheel-spin {
+      animation: spinFast 0.5s linear infinite;
+    }
+
+    /* Moving background lines */
+    .speed-lines {
+      animation: windStreak 1s linear infinite;
+    }
+
+    /* LED Pulse */
+    .led-pulse {
+      animation: pulseGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes rideScooter {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(-5px) rotate(4deg); } /* Small bounce */
+    }
+
+    @keyframes spinFast {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.5; stroke: #0284c7; }
+      100% { opacity: 1; stroke: #38bdf8; }
+    }
+
+    @keyframes windStreak {
+      0% { transform: translateX(800px); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateX(-400px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Speed Lines / Background motion blur -->
+  <g class="speed-lines" filter="url(#speed-blur)">
+    <rect x="200" y="300" width="300" height="4" fill="#94a3b8" />
+    <rect x="100" y="450" width="200" height="6" fill="#cbd5e1" />
+    <rect x="300" y="550" width="400" height="8" fill="#e2e8f0" />
+    <rect x="-50" y="200" width="250" height="3" fill="#64748b" />
+  </g>
+
+  <!-- Ground Line / Shadow -->
+  <ellipse cx="400" cy="620" rx="200" ry="15" fill="#000000" opacity="0.1" />
+
+  <!-- The Scooter -->
+  <g class="scooter-body">
+
+    <!-- Rear Wheel (Standard) -->
+    <!-- Positioned at X: 250, Y: 580 -->
+    <g transform="translate(250, 580)">
+      <g class="wheel-spin">
+        <use href="#scooter-wheel" />
+      </g>
+    </g>
+
+    <!-- Front Wheel (LED Glowing) -->
+    <!-- Positioned at X: 550, Y: 580 -->
+    <g transform="translate(550, 580)">
+      <g class="wheel-spin">
+        <use href="#led-wheel" />
+      </g>
+    </g>
+
+    <g filter="url(#scooter-3d)">
+      
+      <!-- Rear Fender over wheel -->
+      <path d="M 230 540 C 270 530, 290 550, 290 580" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round" />
+      <!-- Rear brake light attached to fender -->
+      <path d="M 230 535 L 235 545 L 225 545 Z" fill="#ef4444" />
+      <circle cx="230" cy="540" r="8" fill="#ef4444" filter="url(#neon-glow)" />
+
+      <!-- Deck (Standing platform) -->
+      <!-- Runs from rear wheel (250) to stem base (520) -->
+      <rect x="250" y="560" width="270" height="25" rx="8" fill="url(#deck-grad)" />
+      <!-- Top grip tape -->
+      <rect x="260" y="558" width="250" height="4" rx="2" fill="#0f172a" opacity="0.5" />
+      
+      <!-- Yellow accent stripe on deck side -->
+      <rect x="280" y="570" width="200" height="5" rx="2" fill="url(#accent-grad)" />
+
+      <!-- Folding Mechanism / Stem Base -->
+      <path d="M 500 560 L 530 580 L 550 540 L 510 540 Z" fill="#475569" />
+      <circle cx="530" cy="560" r="10" fill="#1e293b" /> <!-- Hinge joint -->
+
+      <!-- Steering Column (Stem) -->
+      <line x1="530" y1="560" x2="480" y2="250" stroke="url(#stem-grad)" stroke-width="24" stroke-linecap="round" />
+      
+      <!-- Wires / Brake cables -->
+      <path d="M 480 280 C 450 350, 480 400, 510 500" fill="none" stroke="#334155" stroke-width="4" />
+
+      <!-- Front Fork -->
+      <line x1="530" y1="560" x2="550" y2="580" stroke="url(#stem-grad)" stroke-width="16" stroke-linecap="round" />
+      
+      <!-- Headlight on stem -->
+      <ellipse cx="490" cy="350" rx="10" ry="15" fill="#1e293b" transform="rotate(-10 490 350)" />
+      <ellipse cx="500" cy="350" rx="4" ry="10" fill="#ffffff" filter="url(#neon-glow)" transform="rotate(-10 500 350)" />
+      <polygon points="500,345 580,330 580,370 500,355" fill="#38bdf8" opacity="0.3" filter="url(#neon-glow)" /> <!-- Beam -->
+
+      <!-- Handlebar Control Center (Display) -->
+      <rect x="450" y="240" width="45" height="15" rx="5" fill="#0f172a" transform="rotate(-10 450 240)" />
+      <rect x="465" y="242" width="20" height="10" fill="#22c55e" opacity="0.8" transform="rotate(-10 450 240)" /> <!-- Green LED screen -->
+
+      <!-- Handlebars -->
+      <!-- Left grip (Background) -->
+      <line x1="470" y1="245" x2="430" y2="235" stroke="#1e293b" stroke-width="16" stroke-linecap="round" opacity="0.8" />
+      <!-- Right grip (Foreground) -->
+      <line x1="480" y1="255" x2="530" y2="265" stroke="#1e293b" stroke-width="18" stroke-linecap="round" />
+      
+      <!-- Brake lever -->
+      <line x1="510" y1="262" x2="550" y2="280" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+      
+      <!-- Handlebar End Caps -->
+      <circle cx="530" cy="265" r="9" fill="#ef4444" />
+      <circle cx="430" cy="235" r="8" fill="#ef4444" opacity="0.8" />
+      
+    </g>
+
+  </g>
+</svg>

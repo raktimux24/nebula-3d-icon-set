@@ -1,0 +1,112 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .chip { animation: float-chip 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float-chip {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .circuit { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw-circuit 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        @keyframes draw-circuit {
+            0%, 10% { stroke-dashoffset: 200; opacity: 1; }
+            50%, 90% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: -200; opacity: 0; }
+        }
+        
+        .pulse { animation: core-pulse 2s ease-in-out infinite; }
+        @keyframes core-pulse {
+            0%, 100% { fill: #3B82F6; filter: drop-shadow(0 0 5px #3B82F6); }
+            50% { fill: #60A5FA; filter: drop-shadow(0 0 15px #60A5FA); }
+        }
+
+        #base-shadow { animation: shadow-chip 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-chip {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.9); opacity: 0.3; }
+        }
+    </style>
+    <defs>
+        <!-- Background Die/Board -->
+        <rect id="board" x="40" y="40" width="120" height="120" rx="12" />
+        
+        <!-- Core -->
+        <rect id="core" x="70" y="70" width="60" height="60" rx="8" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <linearGradient id="board-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E293B" />
+            <stop offset="100%" stop-color="#0F172A" />
+        </linearGradient>
+
+        <!-- CPU Pins -->
+        <g id="pins">
+            <!-- Top Pins -->
+            <rect x="55" y="30" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="75" y="30" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="95" y="30" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="115" y="30" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="135" y="30" width="8" height="10" rx="2" fill="#FBBF24" />
+            
+            <!-- Bottom Pins -->
+            <rect x="55" y="160" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="75" y="160" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="95" y="160" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="115" y="160" width="8" height="10" rx="2" fill="#FBBF24" />
+            <rect x="135" y="160" width="8" height="10" rx="2" fill="#FBBF24" />
+
+            <!-- Left Pins -->
+            <rect x="30" y="55" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="30" y="75" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="30" y="95" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="30" y="115" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="30" y="135" width="10" height="8" rx="2" fill="#FBBF24" />
+
+            <!-- Right Pins -->
+            <rect x="160" y="55" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="160" y="75" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="160" y="95" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="160" y="115" width="10" height="8" rx="2" fill="#FBBF24" />
+            <rect x="160" y="135" width="10" height="8" rx="2" fill="#FBBF24" />
+        </g>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="chip">
+        <!-- Pins behind -->
+        <use href="#pins" transform="translate(0,2)" opacity="0.5" />
+        <use href="#pins" />
+
+        <!-- Board 3D Depth -->
+        <use href="#board" transform="translate(0,6)" fill="#020617" />
+        <use href="#board" transform="translate(0,3)" fill="#0F172A" />
+        
+        <!-- Board Front -->
+        <use href="#board" fill="url(#board-grad)" />
+        <use href="#board" fill="url(#metal-grad)" />
+
+        <!-- Circuit Trace Lines (Static background) -->
+        <path d="M 50 50 L 70 70 M 150 50 L 130 70 M 50 150 L 70 130 M 150 150 L 130 130 M 100 45 L 100 70 M 100 155 L 100 130" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Glowing Animated Circuits -->
+        <path d="M 50 50 L 70 70 M 150 50 L 130 70 M 50 150 L 70 130 M 150 150 L 130 130 M 100 45 L 100 70 M 100 155 L 100 130" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" class="circuit" />
+
+        <!-- Core 3D Depth -->
+        <use href="#core" transform="translate(0,3)" fill="#1E3A8A" />
+        
+        <!-- Core Glowing Center -->
+        <use href="#core" class="pulse" />
+        
+        <!-- Inner Details -->
+        <rect x="80" y="80" width="40" height="40" rx="4" fill="none" stroke="#BFDBFE" stroke-width="2" opacity="0.5" />
+        <circle cx="100" cy="100" r="8" fill="#FFFFFF" opacity="0.8" />
+
+        <use href="#core" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

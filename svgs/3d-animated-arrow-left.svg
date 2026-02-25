@@ -1,0 +1,41 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .arrow-left { animation: snap-left 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes snap-left {
+            0% { transform: translateX(30px); opacity: 0; }
+            10% { transform: translateX(30px); opacity: 0; }
+            30% { transform: translateX(-40px); opacity: 1; }
+            45% { transform: translateX(10px); opacity: 1; }
+            60% { transform: translateX(-5px); opacity: 1; }
+            75% { transform: translateX(0); opacity: 1; }
+            90% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(0); opacity: 0; }
+        }
+        #base-shadow { animation: shadow-snap 2.5s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-snap {
+            0% { transform: translateX(30px) scale(0.8); opacity: 0; }
+            10% { transform: translateX(30px) scale(0.8); opacity: 0; }
+            30% { transform: translateX(-40px) scale(1.1); opacity: 0.6; }
+            45% { transform: translateX(10px) scale(0.95); opacity: 0.45; }
+            60% { transform: translateX(-5px) scale(1.02); opacity: 0.55; }
+            75% { transform: translateX(0) scale(1); opacity: 0.5; }
+            90% { transform: translateX(0) scale(1); opacity: 0.5; }
+            100% { transform: translateX(0) scale(1); opacity: 0; }
+        }
+    </style>
+    <defs>
+        <path id="arrow" d="M 45 100 L 90 60 L 90 85 L 145 85 L 145 115 L 90 115 L 90 140 Z" />
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    <ellipse id="base-shadow" cx="100" cy="180" rx="45" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+    <g class="arrow-left">
+        <use href="#arrow" transform="translate(0,12)" fill="#1E293B" stroke="#1E293B" stroke-linejoin="round" stroke-width="14"/>
+        <use href="#arrow" transform="translate(0,6)" fill="#475569" stroke="#475569" stroke-linejoin="round" stroke-width="14"/>
+        <use href="#arrow" fill="#94A3B8" stroke="#94A3B8" stroke-linejoin="round" stroke-width="14"/>
+        <use href="#arrow" fill="url(#metal-grad)" stroke="url(#metal-grad)" stroke-linejoin="round" stroke-width="14"/>
+    </g>
+</svg>

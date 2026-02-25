@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(40px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Wind turbine blades rotating continuously */
+    .rotor {
+      transform-origin: 400px 250px;
+      animation: turbineSpin 6s infinite linear;
+    }
+    @keyframes turbineSpin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Small secondary turbine spinning faster */
+    .rotor-small {
+      transform-origin: 600px 400px;
+      animation: turbineSpinSmall 3s infinite linear;
+    }
+    @keyframes turbineSpinSmall {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Wind gusts blowing past */
+    .wind-gust {
+      stroke-dasharray: 60;
+      animation: windBlow 4s infinite linear;
+    }
+    .w1 { animation-delay: 0s; }
+    .w2 { animation-delay: 1.5s; stroke-dasharray: 40; }
+    .w3 { animation-delay: 0.8s; stroke-dasharray: 80; }
+    
+    @keyframes windBlow {
+      0% { transform: translateX(200px); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateX(-400px); opacity: 0; }
+    }
+    
+    /* Indicator light blinking on nacelle */
+    .warn-light {
+      animation: blinkRed 2s infinite;
+    }
+    @keyframes blinkRed {
+      0%, 49% { fill: #ef4444; }
+      50%, 100% { fill: #fca5a5; }
+    }
+
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadows -->
+    <ellipse cx="400" cy="650" rx="100" ry="25" fill="#000" opacity="0.1" filter="blur(8px)" />
+    <ellipse cx="600" cy="550" rx="50" ry="15" fill="#000" opacity="0.1" filter="blur(5px)" />
+
+    <!-- Wind Gusts passing through the turbines (Background) -->
+    <g stroke="#bae6fd" stroke-width="4" stroke-linecap="round" fill="none" class="wind-gust w1">
+      <path d="M 600,200 Q 500,180 400,200" />
+      <path d="M 650,220 Q 550,230 450,220" opacity="0.5" />
+    </g>
+    <g stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" fill="none" class="wind-gust w2" transform="translate(0, 50)">
+      <path d="M 700,250 Q 600,250 500,280" />
+    </g>
+    <!-- Foreground wind -->
+    <g stroke="#bae6fd" stroke-width="5" stroke-linecap="round" fill="none" class="wind-gust w3">
+      <path d="M 800,450 Q 700,430 600,460" />
+      <path d="M 750,480 Q 650,470 550,490" opacity="0.5"/>
+    </g>
+
+    <g filter="url(#shadow)">
+      
+      <!-- Main Wind Turbine (Large) -->
+      
+      <!-- Tower Base -->
+      <polygon points="360,650 440,650 430,250 370,250" fill="#e2e8f0" />
+      <!-- Shadow on tower side -->
+      <polygon points="400,650 440,650 430,250 400,250" fill="#cbd5e1" />
+      
+      <!-- Tower entrance / door at base -->
+      <rect x="390" y="600" width="20" height="50" fill="#475569" rx="2" />
+
+      <!-- Nacelle (Housing at top) -->
+      <path d="M 370,230 L 460,230 Q 480,250 460,270 L 370,270 Z" fill="#f8fafc" />
+      <path d="M 370,250 L 460,250 Q 470,260 460,270 L 370,270 Z" fill="#e2e8f0" />
+      
+      <!-- Blinking hazard light -->
+      <circle cx="450" cy="225" r="4" class="warn-light" />
+
+      <!-- Rotor Hub & Blades -->
+      <g class="rotor">
+        <!-- Hub cone -->
+        <polygon points="370,230 370,270 340,260 340,240" fill="#334155" />
+        <polygon points="370,230 370,250 340,250 340,240" fill="#475569" />
+        
+        <!-- Blade 1 -->
+        <!-- Draw swept back aerodynamic blade -->
+        <g transform="rotate(0, 355, 250)">
+          <path d="M 355,240 Q 320,50 355,-30 Q 370,100 355,260" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <!-- Blade shadow side -->
+          <path d="M 355,240 C 365,150 365,50 355,-30 Q 370,100 355,260" fill="#e2e8f0" />
+        </g>
+        
+        <!-- Blade 2 -->
+        <g transform="rotate(120, 355, 250)">
+          <path d="M 355,240 Q 320,50 355,-30 Q 370,100 355,260" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+          <path d="M 355,240 C 365,150 365,50 355,-30 Q 370,100 355,260" fill="#e2e8f0" />
+        </g>
+        
+        <!-- Blade 3 -->
+        <g transform="rotate(240, 355, 250)">
+          <path d="M 355,240 Q 320,50 355,-30 Q 370,100 355,260" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+          <path d="M 355,240 C 365,150 365,50 355,-30 Q 370,100 355,260" fill="#e2e8f0" />
+        </g>
+      </g>
+
+
+      <!-- Secondary Wind Turbine (Smaller, placed behind/right) -->
+      <!-- Tower Base -->
+      <polygon points="575,550 625,550 615,400 585,400" fill="#cbd5e1" />
+      <polygon points="600,550 625,550 615,400 600,400" fill="#94a3b8" />
+      
+      <!-- Nacelle -->
+      <path d="M 585,385 L 635,385 Q 645,400 635,415 L 585,415 Z" fill="#e2e8f0" />
+      <path d="M 585,400 L 635,400 Q 640,405 635,415 L 585,415 Z" fill="#cbd5e1" />
+
+      <!-- Rotor Hub & Blades -->
+      <g class="rotor-small">
+        <polygon points="585,385 585,415 565,410 565,390" fill="#475569" />
+        <polygon points="585,385 585,400 565,400 565,390" fill="#64748b" />
+        
+        <g transform="rotate(0, 575, 400)">
+          <path d="M 575,390 Q 555,250 575,150 Q 585,250 575,410" fill="#e2e8f0" />
+        </g>
+        <g transform="rotate(120, 575, 400)">
+          <path d="M 575,390 Q 555,250 575,150 Q 585,250 575,410" fill="#cbd5e1" />
+        </g>
+        <g transform="rotate(240, 575, 400)">
+          <path d="M 575,390 Q 555,250 575,150 Q 585,250 575,410" fill="#f8fafc" />
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

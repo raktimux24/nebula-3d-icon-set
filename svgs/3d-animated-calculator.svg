@@ -1,0 +1,202 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="body-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="-4" dy="-4" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.5" />
+    </filter>
+
+    <!-- 3D Button filter -->
+    <filter id="btn-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="-1" dy="-1" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.5" />
+    </filter>
+
+    <!-- Inner Screen Shadow -->
+    <filter id="screen-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.6" inset="true" />
+      <feDropShadow dx="-2" dy="-2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.3" inset="true" />
+    </filter>
+
+    <!-- Sparkle Glow -->
+    <filter id="sparkle-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#fbbf24" flood-opacity="0.8" />
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#fef08a" flood-opacity="1" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="screen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0" />
+      <stop offset="100%" stop-color="#86efac" />
+    </linearGradient>
+
+    <linearGradient id="btn-gray" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <linearGradient id="btn-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+
+    <linearGradient id="btn-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    
+    <!-- Button Template -->
+    <g id="btn-g">
+      <rect x="0" y="0" width="70" height="60" rx="8" fill="url(#btn-gray)" filter="url(#btn-3d)" />
+    </g>
+    <g id="btn-o">
+      <rect x="0" y="0" width="70" height="60" rx="8" fill="url(#btn-orange)" filter="url(#btn-3d)" />
+    </g>
+    <g id="btn-b">
+      <rect x="0" y="0" width="70" height="140" rx="8" fill="url(#btn-blue)" filter="url(#btn-3d)" />
+    </g>
+  </defs>
+
+  <style>
+    /* Numbers type in sequentially and exclusively so they don't overlap */
+    .num1 { opacity: 0; animation: step1 6s step-end infinite; }
+    .num2 { opacity: 0; animation: step2 6s step-end infinite; }
+    .num3 { opacity: 0; animation: step3 6s step-end infinite; }
+    .op   { opacity: 0; animation: step4 6s step-end infinite; }
+    .num4 { opacity: 0; animation: step5 6s step-end infinite; }
+    
+    /* Result shows up exactly as equals bounces */
+    .result { opacity: 0; animation: step6 6s step-end infinite; }
+    
+    /* Text font */
+    .lcd-text {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 700;
+      font-size: 72px;
+      fill: #1e293b;
+    }
+
+    /* Bouncing equals sign */
+    .equals-btn {
+      transform-origin: 520px 600px;
+      animation: bounceBtn 6s ease-in-out infinite;
+    }
+
+    /* Celebration Sparkle */
+    .sparkle {
+      transform-origin: 40px 40px;
+      animation: sparklePop 6s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    }
+
+    @keyframes step1 { 0%, 100% { opacity: 0; } 5% { opacity: 1; } 14% { opacity: 0; } }
+    @keyframes step2 { 0%, 100% { opacity: 0; } 14% { opacity: 1; } 23% { opacity: 0; } }
+    @keyframes step3 { 0%, 100% { opacity: 0; } 23% { opacity: 1; } 32% { opacity: 0; } }
+    @keyframes step4 { 0%, 100% { opacity: 0; } 32% { opacity: 1; } 41% { opacity: 0; } }
+    @keyframes step5 { 0%, 100% { opacity: 0; } 41% { opacity: 1; } 48% { opacity: 0; } }
+    @keyframes step6 { 0%, 100% { opacity: 0; } 48% { opacity: 1; } 90% { opacity: 0; } }
+
+    @keyframes bounceBtn {
+      0%, 40% { transform: scale(1) translateY(0); }
+      44% { transform: scale(0.9) translateY(4px); } /* Press down */
+      48% { transform: scale(1.05) translateY(-2px); } /* Bounce up */
+      52%, 100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes sparklePop {
+      0%, 48% { opacity: 0; transform: scale(0) rotate(-45deg); }
+      52% { opacity: 1; transform: scale(1.4) rotate(15deg); }
+      56% { opacity: 1; transform: scale(1) rotate(0deg); }
+      70% { opacity: 1; transform: scale(1) rotate(0deg); }
+      75%, 100% { opacity: 0; transform: scale(0) rotate(45deg); }
+    }
+  </style>
+
+  <!-- Base Calculator Body -->
+  <g transform="translate(180, 100)">
+    <!-- Main base -->
+    <rect x="0" y="0" width="440" height="600" rx="30" fill="url(#body-grad)" filter="url(#body-3d)" />
+    
+    <!-- Beveled top edge for screen tilt illusion -->
+    <path d="M 0 150 Q 220 180 440 150 L 440 0 Q 440 -30 410 -30 L 30 -30 Q 0 -30 0 0 Z" fill="#e2e8f0" opacity="0.6" />
+
+    <!-- Tilted Screen Container -->
+    <g transform="translate(40, 40)">
+      <!-- Screen bezel -->
+      <rect x="0" y="0" width="360" height="120" rx="15" fill="#334155" />
+      <!-- LCD Screen -->
+      <rect x="10" y="10" width="340" height="100" rx="8" fill="url(#screen-grad)" filter="url(#screen-shadow)" />
+      
+      <!-- Animated Text on Screen -->
+      <!-- Typing: 2 5 0 x 4 -->
+      <!-- The equation shifts left as result appears -->
+      <!-- Pre-calculation -->
+      <g>
+        <text x="320" y="80" class="lcd-text num1" text-anchor="end">2</text>
+      </g>
+      <g>
+        <text x="320" y="80" class="lcd-text num2" text-anchor="end">25</text>
+      </g>
+      <g>
+        <text x="320" y="80" class="lcd-text num3" text-anchor="end">250</text>
+      </g>
+      <g>
+        <text x="320" y="80" class="lcd-text op" text-anchor="end">250×</text>
+      </g>
+      <g>
+        <text x="320" y="80" class="lcd-text num4" text-anchor="end">250×4</text>
+      </g>
+      <!-- Post-calculation (Result) -->
+      <g class="result">
+        <text x="320" y="80" class="lcd-text" text-anchor="end">1000</text>
+      </g>
+    </g>
+
+    <!-- Buttons Grid Top Left: (40, 220) Spacing: X: 90, Y: 80 -->
+    <!-- Row 1 -->
+    <g transform="translate(40, 220)"><use href="#btn-o" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">C</text></g>
+    <g transform="translate(130, 220)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">±</text></g>
+    <g transform="translate(220, 220)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">%</text></g>
+    <g transform="translate(310, 220)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">÷</text></g>
+
+    <!-- Row 2 -->
+    <g transform="translate(40, 300)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">7</text></g>
+    <g transform="translate(130, 300)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">8</text></g>
+    <g transform="translate(220, 300)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">9</text></g>
+    <g transform="translate(310, 300)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">×</text></g>
+
+    <!-- Row 3 -->
+    <g transform="translate(40, 380)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">4</text></g>
+    <g transform="translate(130, 380)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">5</text></g>
+    <g transform="translate(220, 380)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">6</text></g>
+    <g transform="translate(310, 380)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">-</text></g>
+
+    <!-- Row 4 -->
+    <g transform="translate(40, 460)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">1</text></g>
+    <g transform="translate(130, 460)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">2</text></g>
+    <g transform="translate(220, 460)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">3</text></g>
+    <g transform="translate(310, 460)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">+</text></g>
+
+    <!-- Row 5 (Tall Equals) -->
+    <g transform="translate(40, 540)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">0</text></g>
+    <g transform="translate(130, 540)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">00</text></g>
+    <g transform="translate(220, 540)"><use href="#btn-gray" /><text x="35" y="42" fill="#fff" font-family="Arial" font-weight="bold" font-size="32" text-anchor="middle">.</text></g>
+    <!-- Equals Button (Bouncing) -->
+  </g>
+  <g class="equals-btn">
+    <g transform="translate(490, 560)"><use href="#btn-b" /><text x="35" y="82" fill="#fff" font-family="Arial" font-weight="bold" font-size="42" text-anchor="middle">=</text></g>
+  </g>
+
+  <!-- Celebratory Sparkle -->
+  <!-- Anchored outside so it doesn't move with the base, but absolute position relative to screen -->
+  <g transform="translate(210, 160)">
+    <g class="sparkle" filter="url(#sparkle-glow)">
+      <path d="M 40 0 L 50 30 L 80 40 L 50 50 L 40 80 L 30 50 L 0 40 L 30 30 Z" fill="#ffffff" />
+      <path d="M 60 10 L 65 25 L 80 30 L 65 35 L 60 50 L 55 35 L 40 30 L 55 25 Z" fill="#fef08a" transform="rotate(45 60 30) scale(0.6)" />
+    </g>
+  </g>
+</svg>

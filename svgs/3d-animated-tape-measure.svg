@@ -1,0 +1,120 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="body-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="10" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="-5" dy="-5" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.5" />
+    </filter>
+
+    <!-- 3D Ribbon Drop Shadow -->
+    <filter id="ribbon-3d" x="-20%" y="-50%" width="150%" height="200%">
+      <feDropShadow dx="5" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="metallic-grad" x1="-50%" y1="-50%" x2="150%" y2="150%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#94a3b8" />
+      <stop offset="70%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Measurement Marks -->
+    <g id="marks">
+      <path d="M 0 0 L 0 25 M 50 0 L 50 15 M 100 0 L 100 25 M 150 0 L 150 15 M 200 0 L 200 25 M 250 0 L 250 15 M 300 0 L 300 25 M 350 0 L 350 15 M 400 0 L 400 25" stroke="#1c1917" stroke-width="4" stroke-linecap="round" />
+      <!-- Numbers -->
+      <text x="5" y="45" font-family="Arial" font-weight="bold" font-size="16" fill="#1c1917">1</text>
+      <text x="105" y="45" font-family="Arial" font-weight="bold" font-size="16" fill="#1c1917">2</text>
+      <text x="205" y="45" font-family="Arial" font-weight="bold" font-size="16" fill="#1c1917">3</text>
+      <text x="305" y="45" font-family="Arial" font-weight="bold" font-size="16" fill="#1c1917">4</text>
+    </g>
+
+    <!-- Tape Ribbon Clip -->
+    <clipPath id="tape-clip">
+      <rect x="360" y="420" width="400" height="80" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .tape-ribbon {
+      animation: extendTape 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    .wobble-housing {
+      transform-origin: 250px 450px;
+      animation: housingWobble 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    @keyframes extendTape {
+      0%, 20% { transform: translateX(-350px); } /* Fully retracted */
+      35%, 85% { transform: translateX(0); }     /* Fully extended */
+      95%, 100% { transform: translateX(-350px); } /* Snapped back */
+    }
+
+    @keyframes housingWobble {
+      0%, 93% { transform: rotate(0deg); }
+      95% { transform: rotate(-5deg); } /* Impact from snap */
+      97% { transform: rotate(3deg); }
+      99%, 100% { transform: rotate(0deg); }
+    }
+  </style>
+
+  <!-- Tape Ribbon (Background Layer) -->
+  <g clip-path="url(#tape-clip)" filter="url(#ribbon-3d)">
+    <g class="tape-ribbon" transform="translate(0, 0)">
+      <!-- The yellow tape -->
+      <path d="M 370 430 L 720 430 L 720 480 Q 550 490 370 480 Z" fill="url(#ribbon-grad)" />
+      
+      <!-- Measurements -->
+      <!-- The tape is positioned dynamically via transform. The path physically draws from 370 to 720. -->
+      <!-- So marks must be mapped from 370 onward. -->
+      <g transform="translate(370, 430)">
+        <use href="#marks" />
+      </g>
+      
+      <!-- Metal End Hook -->
+      <path d="M 720 425 L 740 425 L 740 500 L 720 500 Z" fill="url(#metallic-grad)" />
+      <!-- Rivets -->
+      <circle cx="730" cy="440" r="3" fill="#0f172a" />
+      <circle cx="730" cy="485" r="3" fill="#0f172a" />
+    </g>
+  </g>
+
+  <!-- Wobbling Housing Unit (Foreground) -->
+  <!-- Note: We translate it left to give space for ribbon on the right -->
+  <g class="wobble-housing" transform="translate(-100, 0)">
+    <!-- Back casting shadow (depth) -->
+    <path d="M 220 300 Q 400 300 400 450 Q 400 600 250 600 Q 150 600 150 450 Q 150 300 220 300 Z" fill="#1e3a8a" transform="translate(15, 15)" />
+    
+    <!-- Main Shell -->
+    <path d="M 220 300 Q 400 300 400 450 Q 400 600 250 600 Q 150 600 150 450 Q 150 300 220 300 Z" fill="url(#body-grad)" filter="url(#body-3d)" />
+    
+    <!-- Black Rubber Grip Edge -->
+    <path d="M 220 300 Q 400 300 400 450 Q 400 600 250 600 Q 150 600 150 450 Q 150 300 220 300" fill="none" stroke="#1e293b" stroke-width="25" />
+    
+    <!-- Brand Sticker / Center Plate -->
+    <circle cx="280" cy="450" r="60" fill="url(#metallic-grad)" />
+    <circle cx="280" cy="450" r="45" fill="#f8fafc" />
+    <circle cx="280" cy="450" r="15" fill="#334155" />
+    
+    <!-- Lock Slider Switch -->
+    <!-- Up/Down slider track -->
+    <rect x="365" y="340" width="30" height="70" rx="15" fill="#0f172a" />
+    <rect x="370" y="345" width="20" height="35" rx="10" fill="url(#metallic-grad)" />
+    
+    <!-- Opening slot where ribbon comes out -->
+    <path d="M 390 420 L 410 420 L 410 490 L 390 490 Z" fill="#020617" />
+    <path d="M 392 425 L 398 425 L 398 485 L 392 485 Z" fill="#ffffff" opacity="0.1" />
+  </g>
+</svg>

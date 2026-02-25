@@ -1,0 +1,81 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .group-bounce { animation: huddle 4s ease-in-out infinite; transform-origin: 100px 140px; }
+        @keyframes huddle {
+            0%, 20%, 80%, 100% { transform: translateY(0); }
+            45%, 55% { transform: translateY(-5px); }
+        }
+
+        .side-l { animation: slide-l 4s ease-in-out infinite; transform-origin: 60px 140px; }
+        @keyframes slide-l {
+            0%, 20%, 80%, 100% { transform: translateX(-20px) scale(0.9); opacity: 0; }
+            40%, 60% { transform: translateX(0) scale(0.9); opacity: 1; }
+        }
+
+        .side-r { animation: slide-r 4s ease-in-out infinite; transform-origin: 140px 140px; }
+        @keyframes slide-r {
+            0%, 20%, 80%, 100% { transform: translateX(20px) scale(0.9); opacity: 0; }
+            40%, 60% { transform: translateX(0) scale(0.9); opacity: 1; }
+        }
+
+        #base-shadow { animation: shadow-huddle 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-huddle {
+            0%, 20%, 80%, 100% { transform: scale(0.8); opacity: 0.3; }
+            40%, 60% { transform: scale(1.1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <!-- Single Silhouette -->
+        <g id="figure">
+            <!-- Details separated for 3D stacking below -->
+        </g>
+        
+        <circle id="f-head" cx="0" cy="-60" r="24" />
+        <path id="f-shoulders" d="M -35 15 A 35 35 0 0 1 35 15 Z" />
+
+        <linearGradient id="metal-grad" x1="-100" y1="-100" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="65" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="group-bounce">
+        <!-- Left Figure (Back) -->
+        <g class="side-l" transform="translate(60, 150)">
+            <use href="#f-shoulders" transform="translate(0,6)" fill="#0369A1" />
+            <use href="#f-shoulders" fill="#0EA5E9" />
+            <use href="#f-head" transform="translate(0,6)" fill="#0284C7" />
+            <use href="#f-head" fill="#0EA5E9" />
+            <use href="#f-shoulders" fill="url(#metal-grad)" />
+            <use href="#f-head" fill="url(#metal-grad)" />
+        </g>
+
+        <!-- Right Figure (Back) -->
+        <g class="side-r" transform="translate(140, 150)">
+            <use href="#f-shoulders" transform="translate(0,6)" fill="#047857" />
+            <use href="#f-shoulders" fill="#10B981" />
+            <use href="#f-head" transform="translate(0,6)" fill="#059669" />
+            <use href="#f-head" fill="#10B981" />
+            <use href="#f-shoulders" fill="url(#metal-grad)" />
+            <use href="#f-head" fill="url(#metal-grad)" />
+        </g>
+
+        <!-- Center Figure (Front) -->
+        <g transform="translate(100, 160)">
+            <use href="#f-shoulders" transform="translate(0,6)" fill="#4338CA" />
+            <use href="#f-shoulders" transform="translate(0,3)" fill="#4F46E5" />
+            <use href="#f-shoulders" fill="#6366F1" />
+            
+            <use href="#f-head" transform="translate(0,6)" fill="#3730A3" />
+            <use href="#f-head" transform="translate(0,3)" fill="#4338CA" />
+            <use href="#f-head" fill="#6366F1" />
+            
+            <use href="#f-shoulders" fill="url(#metal-grad)" />
+            <use href="#f-head" fill="url(#metal-grad)" />
+        </g>
+    </g>
+
+</svg>

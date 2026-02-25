@@ -1,0 +1,213 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="heli-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.5" result="shadow" />
+      <feDropShadow dx="2" dy="-5" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <filter id="rotor-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" /> <!-- Amber/Yellow -->
+      <stop offset="60%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Main rotor spins very fast around Y axis (simulated).
+      2. Tail rotor spins very fast around X/Z axis.
+      3. Global flight path: Ground -> Liftoff -> Hover bob -> Descend -> Ground.
+      4. Ground shadow scales based on altitude.
+    */
+
+    /* Flight Path for Helicopter */
+    .flight-path {
+      animation: flyCycle 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Main rotor spin */
+    .main-rotor {
+      transform-origin: 400px 240px; /* Top center mast */
+      /* use scaleY(0.2) to match perspective, then rotate infinitely */
+      animation: spinRotor 0.2s linear infinite;
+    }
+
+    /* Tail rotor spin */
+    .tail-rotor {
+      transform-origin: 150px 330px; /* Tail fin center */
+      animation: spinVertical 0.15s linear infinite;
+    }
+
+    /* Shadow size scaling depending on height */
+    .shadow-scale {
+      transform-origin: 400px 600px;
+      animation: shadowFade 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes flyCycle {
+      0%, 15% { transform: translateY(0px) rotate(0deg); } /* Grounded */
+      25% { transform: translateY(-150px) rotate(3deg); } /* Liftoff (nose down slightly) */
+      30%, 70% { 
+        /* The hover range is handled mostly by keyframes inside here to bob up and down */
+      }
+      /* Hover sequence */
+      35% { transform: translateY(-140px) rotate(-1deg); }
+      45% { transform: translateY(-160px) rotate(2deg); }
+      55% { transform: translateY(-145px) rotate(0deg); }
+      65% { transform: translateY(-155px) rotate(1deg); }
+      
+      75% { transform: translateY(-150px) rotate(-2deg); } /* Prepare to descend */
+      85%, 100% { transform: translateY(0px) rotate(0deg); } /* Touchdown */
+    }
+
+    @keyframes spinRotor {
+      /* Spinning in pseudo-3D space via squash */
+      0% { transform: scaleY(0.15) rotate(0deg); }
+      100% { transform: scaleY(0.15) rotate(360deg); }
+    }
+
+    @keyframes spinVertical {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes shadowFade {
+      0%, 15% { transform: scale(1); opacity: 0.3; }
+      25%, 75% { transform: scale(1.5); opacity: 0.1; } /* Wider and lighter when high up */
+      85%, 100% { transform: scale(1); opacity: 0.3; }
+    }
+  </style>
+
+  <!-- Ground Shadow -->
+  <g class="shadow-scale">
+    <ellipse cx="400" cy="580" rx="180" ry="25" fill="#000000" />
+  </g>
+
+  <!-- The Helicopter Assembly -->
+  <g class="flight-path">
+    
+    <g filter="url(#heli-3d)">
+      <!-- Tail Boom -->
+      <!-- Connects from mid back to the tail fin -->
+      <path d="M 350 380 L 150 350 C 140 348, 140 332, 150 330 L 350 350 Z" fill="url(#body-grad)" />
+
+      <!-- Vertical Tail Fin (Rotor mount) -->
+      <path d="M 180 340 L 140 280 C 130 270, 150 260, 160 270 L 160 380 C 150 390, 130 380, 140 370 L 150 340 Z" fill="url(#body-grad)" />
+
+      <!-- Horizontal Stabilizer on tail -->
+      <polygon points="200,345 220,335 240,345" fill="url(#body-grad)" />
+      
+      <!-- Landing Skids (Left background) -->
+      <path d="M 350 500 L 550 500" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round" opacity="0.6" />
+      <line x1="380" y1="460" x2="380" y2="500" stroke="#94a3b8" stroke-width="8" opacity="0.6" />
+      <line x1="480" y1="460" x2="480" y2="500" stroke="#94a3b8" stroke-width="8" opacity="0.6" />
+
+      <!-- Main Cabin / Body -->
+      <!-- Nose at right, tail at left. -->
+      <path d="M 320 370 C 300 280, 400 260, 500 280 C 600 300, 650 350, 600 440 C 550 480, 380 480, 340 430 C 320 400, 320 380, 320 370 Z" fill="url(#body-grad)" />
+      
+      <!-- Stripe detail -->
+      <path d="M 330 390 C 400 390, 500 380, 580 420 C 590 430, 600 440, 590 450 C 500 400, 400 410, 340 420 Z" fill="#ffffff" opacity="0.8" />
+
+      <!-- Cockpit Glass -->
+      <path d="M 450 280 C 500 280, 580 320, 600 380 L 520 420 C 480 380, 450 380, 450 380 Z" fill="url(#glass-grad)" />
+      <!-- Glass reflection -->
+      <path d="M 470 290 C 510 290, 560 330, 580 360 C 550 340, 520 320, 480 320 Z" fill="#ffffff" opacity="0.3" />
+
+      <!-- Side Door -->
+      <rect x="360" y="320" width="80" height="120" rx="20" fill="url(#metal-grad)" stroke="#b45309" stroke-width="4" />
+      <!-- Door Window -->
+      <rect x="375" y="335" width="50" height="50" rx="10" fill="url(#glass-grad)" />
+
+      <!-- Engine housing / Cowling (Top back of body) -->
+      <path d="M 360 280 C 360 250, 420 250, 440 280 Z" fill="#b45309" />
+      <!-- Exhaust pipe from engine -->
+      <path d="M 370 270 L 350 260 L 350 270 Z" fill="#1e293b" />
+
+      <!-- Main Rotor Mast -->
+      <rect x="390" y="230" width="20" height="50" fill="url(#metal-grad)" />
+
+      <!-- Landing Skids (Right foreground) -->
+      <!-- Struts -->
+      <line x1="400" y1="460" x2="380" y2="520" stroke="url(#metal-grad)" stroke-width="12" stroke-linecap="round" />
+      <line x1="500" y1="460" x2="520" y2="520" stroke="url(#metal-grad)" stroke-width="12" stroke-linecap="round" />
+      <!-- Skid pipe -->
+      <path d="M 320 520 L 580 520" stroke="url(#metal-grad)" stroke-width="16" stroke-linecap="round" />
+      <path d="M 320 520 C 300 520, 300 500, 310 490" fill="none" stroke="url(#metal-grad)" stroke-width="16" stroke-linecap="round" /> <!-- Upturned tip -->
+      <path d="M 580 520 C 600 520, 600 500, 590 490" fill="none" stroke="url(#metal-grad)" stroke-width="16" stroke-linecap="round" /> <!-- Upturned tip front -->
+      
+    </g>
+
+    <!-- Tail Rotor Assembly -->
+    <g transform="translate(150, 330)">
+      <!-- Rotor hub -->
+      <circle cx="0" cy="0" r="10" fill="url(#metal-grad)" filter="url(#heli-3d)" />
+      <!-- Spinning Rotor Blades -->
+      <g class="tail-rotor" filter="url(#rotor-blur)">
+        <!-- 4 blades cross -->
+        <g opacity="0.7">
+          <ellipse cx="0" cy="-35" rx="5" ry="35" fill="#f8fafc" />
+          <ellipse cx="0" cy="35" rx="5" ry="35" fill="#f8fafc" />
+          <ellipse cx="-35" cy="0" rx="35" ry="5" fill="#f8fafc" />
+          <ellipse cx="35" cy="0" rx="35" ry="5" fill="#f8fafc" />
+          
+          <!-- Red tips -->
+          <circle cx="0" cy="-65" r="5" fill="#ef4444" />
+          <circle cx="0" cy="65" r="5" fill="#ef4444" />
+          <circle cx="-65" cy="0" r="5" fill="#ef4444" />
+          <circle cx="65" cy="0" r="5" fill="#ef4444" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Main Rotor Assembly -->
+    <!-- Put inside a group centered at the mast top (400, 240) -->
+    <!-- To apply the squashed 3D look, we use the class and pseudo-3D transforms in CSS -->
+    <!-- The actual drawing is a massive cross/circle shape -->
+    <g class="main-rotor">
+      <!-- A blur filter on the whole rotor to give sense of motion -->
+      <g filter="url(#rotor-blur)">
+        <!-- The rotor disc shadow/blur -->
+        <circle cx="400" cy="240" r="300" fill="#cbd5e1" opacity="0.2" />
+        
+        <!-- Cross blades (4 blades) -->
+        <!-- Since it spins extremely fast, we draw the actual blades heavily blurred -->
+        <g fill="#0f172a" opacity="0.6">
+          <path d="M 390 240 L 400 -60 L 410 240 Z" />
+          <path d="M 390 240 L 400 540 L 410 240 Z" />
+          <path d="M 400 230 L 100 240 L 400 250 Z" />
+          <path d="M 400 230 L 700 240 L 400 250 Z" />
+          
+          <!-- Yellow high vis tips -->
+          <rect x="385" y="-60" width="30" height="20" fill="#facc15" />
+          <rect x="385" y="520" width="30" height="20" fill="#facc15" />
+          <rect x="100" y="225" width="20" height="30" fill="#facc15" />
+          <rect x="680" y="225" width="20" height="30" fill="#facc15" />
+        </g>
+      </g>
+      <!-- Rotor Hub / Swashplate detail -->
+      <circle cx="400" cy="240" r="25" fill="url(#metal-grad)" />
+      <circle cx="400" cy="240" r="10" fill="#1e293b" />
+    </g>
+    
+  </g>
+</svg>

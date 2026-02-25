@@ -1,0 +1,83 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .lid { animation: lid-flip 3s ease-in-out infinite; transform-origin: 100px 70px; }
+        @keyframes lid-flip {
+            0%, 20%, 80%, 100% { transform: translateY(0) rotate(0deg); }
+            35%, 65% { transform: translateY(-30px) rotate(-15deg); }
+        }
+
+        .paper { animation: toss-in 3s cubic-bezier(0.25, 1, 0.5, 1) infinite; opacity: 0; }
+        @keyframes toss-in {
+            0%, 25% { transform: translate(-50px, -50px) scale(0.5); opacity: 0; }
+            35% { transform: translate(0px, -20px) scale(1); opacity: 1; }
+            50%, 100% { transform: translate(5px, 60px) scale(0.8); opacity: 0; } /* Falls in */
+        }
+
+        .can { animation: bump 3s ease-in-out infinite; transform-origin: 100px 160px; }
+        @keyframes bump {
+            0%, 45%, 55%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.95); } /* Compresses slightly when paper hits bottom */
+        }
+
+        #base-shadow { animation: shadow-bump 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-bump {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <path id="bin-body" d="M 65 70 L 135 70 L 125 160 A 6 6 0 0 1 119 165 L 81 165 A 6 6 0 0 1 75 160 Z" />
+        <rect id="bin-lid" x="55" y="55" width="90" height="15" rx="4" />
+        <rect id="lid-handle" x="90" y="45" width="20" height="10" rx="3" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <path id="crumpled" d="M -10 0 C -15 -10, -5 -15, 0 -10 C 10 -15, 15 -5, 10 0 C 15 10, 5 15, 0 10 C -10 15, -15 5, -10 0 Z" fill="#94A3B8" />
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="45" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Animated Paper Ball -->
+    <g class="paper" transform="translate(100, 70)">
+        <use href="#crumpled" transform="scale(1.5)" />
+        <path d="M -5 -5 L 5 5 M 0 -8 L 2 2" stroke="#CBD5E1" stroke-width="2" fill="none" />
+    </g>
+
+    <g class="can">
+        <!-- Body Depth -->
+        <use href="#bin-body" transform="translate(0,6)" fill="#475569" />
+        <use href="#bin-body" transform="translate(0,3)" fill="#64748B" />
+        
+        <!-- Body Front -->
+        <use href="#bin-body" fill="#94A3B8" />
+        
+        <!-- Ribs -->
+        <line x1="85" y1="80" x2="90" y2="150" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+        <line x1="100" y1="80" x2="100" y2="150" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+        <line x1="115" y1="80" x2="110" y2="150" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Interior dark region showing behind the lid -->
+        <ellipse cx="100" cy="70" rx="35" ry="6" fill="#1E293B" opacity="0.6" />
+
+        <use href="#bin-body" fill="url(#metal-grad)" />
+    </g>
+
+    <!-- Animated Lid -->
+    <g class="lid">
+        <use href="#lid-handle" transform="translate(0,6)" fill="#475569" />
+        <use href="#lid-handle" fill="#94A3B8" />
+
+        <use href="#bin-lid" transform="translate(0,6)" fill="#475569" />
+        <use href="#bin-lid" transform="translate(0,3)" fill="#64748B" />
+        
+        <use href="#bin-lid" fill="#94A3B8" />
+
+        <use href="#lid-handle" fill="url(#metal-grad)" />
+        <use href="#bin-lid" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

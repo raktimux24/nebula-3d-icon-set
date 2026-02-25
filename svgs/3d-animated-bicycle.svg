@@ -1,0 +1,223 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="bike-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-3" dy="10" stdDeviation="5" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="1" dy="-1" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+    </filter>
+
+    <filter id="wind-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5 0" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="frame-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="40%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+
+    <linearGradient id="tire-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    
+    <linearGradient id="saddle-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <!-- Wheel Component (Reused) -->
+    <g id="spoked-wheel">
+      <circle cx="0" cy="0" r="100" fill="none" stroke="url(#tire-grad)" stroke-width="15" filter="url(#bike-3d)" />
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#cbd5e1" stroke-width="4" />
+      <circle cx="0" cy="0" r="10" fill="url(#metal-grad)" filter="url(#bike-3d)" />
+      <!-- Spokes (Simplified) -->
+      <g stroke="#94a3b8" stroke-width="2" opacity="0.6">
+        <line x1="0" y1="-85" x2="0" y2="85" />
+        <line x1="-85" y1="0" x2="85" y2="0" />
+        <line x1="-60" y1="-60" x2="60" y2="60" />
+        <line x1="-60" y1="60" x2="60" y2="-60" />
+        <line x1="-32" y1="-78" x2="32" y2="78" />
+        <line x1="-32" y1="78" x2="32" y2="-78" />
+        <line x1="-78" y1="-32" x2="78" y2="32" />
+        <line x1="-78" y1="32" x2="78" y2="-32" />
+      </g>
+    </g>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Wheels spin continuously.
+      2. Pedals rotate continuously.
+      3. Entire bike frame bobs slightly (simulating pedaling rhythm).
+      4. Breeze effect (wind lines moving backwards).
+    */
+
+    /* Bike pedaling bob and leaning into a gentle curve */
+    .bike-body {
+      transform-origin: 400px 500px;
+      animation: pedalingMotion 2s ease-in-out infinite;
+    }
+
+    .wheel-spin {
+      transform-origin: 0px 0px;
+      animation: spin 1s linear infinite;
+    }
+
+    .crank-spin {
+      transform-origin: 0px 0px; /* Crankset center */
+      animation: spin 1.5s linear infinite;
+    }
+
+    /* Reverse rotation for the pedal platforms so they stay flat */
+    .pedal-flat {
+      transform-origin: 0px 0px;
+      animation: spinReverse 1.5s linear infinite;
+    }
+
+    .breeze {
+      animation: blowWind 3s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      100% { transform: rotate(-360deg); }
+    }
+
+    @keyframes pedalingMotion {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      25% { transform: translateY(-3px) rotate(-1deg); } /* Right pedal down */
+      50% { transform: translateY(2px) rotate(0); }
+      75% { transform: translateY(-3px) rotate(1deg); }  /* Left pedal down */
+    }
+
+    @keyframes blowWind {
+      0% { transform: translateX(800px); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateX(-400px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Shadow roughly -->
+  <ellipse cx="400" cy="610" rx="250" ry="15" fill="#000000" opacity="0.1" />
+
+  <!-- Breeze Lines (Wind sweeping over the rider) -->
+  <g class="breeze" filter="url(#wind-blur)">
+    <line x1="200" y1="200" x2="350" y2="200" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" />
+    <line x1="100" y1="300" x2="400" y2="300" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" />
+    <line x1="150" y1="400" x2="250" y2="400" stroke="#93c5fd" stroke-width="5" stroke-linecap="round" />
+    <line x1="-50" y1="250" x2="150" y2="250" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" />
+    <line x1="50" y1="150" x2="100" y2="150" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Entire Bike Assembly -->
+  <g class="bike-body">
+    
+    <!-- Rear Wheel -->
+    <!-- Positioned at X:220, Y:500 -->
+    <g transform="translate(220, 500)">
+      <g class="wheel-spin">
+        <use href="#spoked-wheel" />
+        <!-- Rear Cassette gears -->
+        <circle cx="0" cy="0" r="30" fill="none" stroke="#64748b" stroke-width="4" />
+        <circle cx="0" cy="0" r="20" fill="none" stroke="#64748b" stroke-width="4" />
+      </g>
+    </g>
+
+    <!-- Front Wheel -->
+    <!-- Positioned at X:580, Y:500 -->
+    <g transform="translate(580, 500)">
+      <g class="wheel-spin">
+        <use href="#spoked-wheel" />
+      </g>
+    </g>
+
+    <g filter="url(#bike-3d)">
+      <!-- Chainstay (Rear dropout to bottom bracket) -->
+      <line x1="220" y1="500" x2="360" y2="500" stroke="url(#metal-grad)" stroke-width="12" stroke-linecap="round" />
+      
+      <!-- Seatstay (Rear dropout to seat tube) -->
+      <line x1="220" y1="500" x2="330" y2="300" stroke="url(#frame-grad)" stroke-width="12" stroke-linecap="round" />
+
+      <!-- Bike Chain (Grey loops passing over gears) -->
+      <path d="M 220 485 L 360 485 A 15 15 0 0 1 360 515 L 220 515 A 15 15 0 0 1 220 485 Z" fill="none" stroke="#334155" stroke-width="4" />
+
+      <!-- Down Tube (Bottom bracket to head tube) -->
+      <line x1="360" y1="500" x2="520" y2="300" stroke="url(#frame-grad)" stroke-width="22" stroke-linecap="round" />
+      
+      <!-- Seat Tube (Bottom bracket up to seatpost) -->
+      <line x1="360" y1="500" x2="310" y2="250" stroke="url(#frame-grad)" stroke-width="20" stroke-linecap="round" />
+
+      <!-- Top Tube (Seat tube to head tube) -->
+      <line x1="330" y1="300" x2="520" y2="300" stroke="url(#frame-grad)" stroke-width="18" stroke-linecap="round" />
+
+      <!-- Front Fork -->
+      <line x1="580" y1="500" x2="520" y2="300" stroke="url(#frame-grad)" stroke-width="16" stroke-linecap="round" />
+      
+      <!-- Head Tube (Where fork meets frame) -->
+      <line x1="510" y1="280" x2="530" y2="320" stroke="url(#frame-grad)" stroke-width="24" stroke-linecap="round" />
+
+      <!-- Handlebar Stem -->
+      <line x1="520" y1="300" x2="510" y2="240" stroke="url(#metal-grad)" stroke-width="12" stroke-linecap="round" />
+      <line x1="510" y1="240" x2="550" y2="240" stroke="url(#metal-grad)" stroke-width="10" stroke-linecap="round" />
+      
+      <!-- Handlebars (Drop bars) -->
+      <path d="M 550 240 C 580 240, 590 280, 560 290" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round" />
+      <path d="M 550 240 L 550 240" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" /> <!-- Cap highlight -->
+
+      <!-- Seatpost -->
+      <line x1="315" y1="270" x2="300" y2="220" stroke="url(#metal-grad)" stroke-width="12" stroke-linecap="round" />
+      
+      <!-- Saddle / Seat -->
+      <path d="M 270 220 L 330 220 C 350 220, 360 210, 340 200 L 270 200 C 250 200, 250 220, 270 220 Z" fill="url(#saddle-grad)" />
+
+      <!-- Crankset and Pedals Group -->
+      <g transform="translate(360, 500)">
+        <g class="crank-spin">
+          <!-- Chainring (Large gear attached to crank) -->
+          <circle cx="0" cy="0" r="35" fill="none" stroke="url(#metal-grad)" stroke-width="8" stroke-dasharray="10 5" />
+          <circle cx="0" cy="0" r="25" fill="none" stroke="url(#metal-grad)" stroke-width="4" />
+          <!-- Support arms -->
+          <line x1="0" y1="0" x2="0" y2="25" stroke="url(#metal-grad)" stroke-width="4" />
+          <line x1="0" y1="0" x2="22" y2="-12" stroke="url(#metal-grad)" stroke-width="4" />
+          <line x1="0" y1="0" x2="-22" y2="-12" stroke="url(#metal-grad)" stroke-width="4" />
+
+          <!-- Back Pedal Crank Arm (Darker) -->
+          <line x1="0" y1="0" x2="-40" y2="-40" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <!-- Back Pedal Flat Surface -->
+          <g transform="translate(-40, -40)">
+            <g class="pedal-flat">
+              <rect x="-15" y="-5" width="30" height="10" rx="3" fill="#1e293b" />
+            </g>
+          </g>
+
+          <!-- Front Pedal Crank Arm -->
+          <line x1="0" y1="0" x2="40" y2="40" stroke="url(#metal-grad)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="10" fill="#cbd5e1" />
+          
+          <!-- Front Pedal Flat Surface -->
+          <g transform="translate(40, 40)">
+            <g class="pedal-flat">
+              <rect x="-15" y="-5" width="30" height="10" rx="3" fill="#1e293b" />
+              <!-- Highlight on top -->
+              <rect x="-12" y="-3" width="24" height="2" fill="#cbd5e1" opacity="0.5" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

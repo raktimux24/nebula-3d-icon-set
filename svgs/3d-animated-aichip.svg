@@ -1,0 +1,223 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Chip Filter -->
+    <filter id="chip-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.5" result="shadow" />
+      <feDropShadow dx="-5" dy="-5" stdDeviation="15" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+      <feDropShadow dx="8" dy="8" stdDeviation="10" flood-color="#1e293b" flood-opacity="0.8" inset="true" result="innerShadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="highlight" />
+        <feMergeNode in="innerShadow" />
+      </feMerge>
+    </filter>
+
+    <!-- Glowing Data Stream Filter -->
+    <filter id="data-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" flood-color="#10b981" result="blur1" />
+      <feGaussianBlur stdDeviation="12" flood-color="#34d399" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <!-- Heartbeat Glow Filter -->
+    <filter id="heartbeat-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20" flood-color="#10b981" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="chip-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="core-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="pin-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Chip Floating */
+    .chip-body {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatChip 6s ease-in-out infinite;
+    }
+
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0) rotate(-10deg) rotateX(15deg); }
+      50% { transform: translateY(-20px) rotate(-8deg) rotateX(20deg); }
+    }
+
+    /* Heartbeat Pulse for the AI Core */
+    .ai-core-glow {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: heartbeatPulse 2s infinite;
+    }
+
+    @keyframes heartbeatPulse {
+      0% { filter: url(#heartbeat-glow); transform: scale(1); opacity: 0.8; }
+      15% { filter: url(#heartbeat-glow); transform: scale(1.05); opacity: 1; }
+      30% { filter: url(#heartbeat-glow); transform: scale(1); opacity: 0.8; }
+      45% { filter: url(#heartbeat-glow); transform: scale(1.05); opacity: 1; }
+      100% { filter: url(#heartbeat-glow); transform: scale(1); opacity: 0.5; }
+    }
+
+    /* Data Streams */
+    .data-stream {
+      stroke-dasharray: 40 200;
+      animation: flowData 2s linear infinite;
+    }
+    .data-stream.fast { animation-duration: 1.5s; stroke-dasharray: 20 150; }
+    .data-stream.slow { animation-duration: 3s; stroke-dasharray: 60 250; }
+
+    @keyframes flowData {
+      0% { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <!-- Group for entire chip with 3D rotation applied -->
+  <!-- Note: The floatChip animation handles the base transform and float -->
+  <g class="chip-body">
+    
+    <!-- Golden Pins around the chip -->
+    <g fill="url(#pin-grad)">
+      <!-- Top Pins -->
+      <rect x="220" y="160" width="20" height="40" rx="4" />
+      <rect x="280" y="160" width="20" height="40" rx="4" />
+      <rect x="340" y="160" width="20" height="40" rx="4" />
+      <rect x="400" y="160" width="20" height="40" rx="4" />
+      <rect x="460" y="160" width="20" height="40" rx="4" />
+      <rect x="520" y="160" width="20" height="40" rx="4" />
+      <rect x="580" y="160" width="20" height="40" rx="4" />
+      
+      <!-- Bottom Pins -->
+      <rect x="220" y="600" width="20" height="40" rx="4" />
+      <rect x="280" y="600" width="20" height="40" rx="4" />
+      <rect x="340" y="600" width="20" height="40" rx="4" />
+      <rect x="400" y="600" width="20" height="40" rx="4" />
+      <rect x="460" y="600" width="20" height="40" rx="4" />
+      <rect x="520" y="600" width="20" height="40" rx="4" />
+      <rect x="580" y="600" width="20" height="40" rx="4" />
+
+      <!-- Left Pins -->
+      <rect x="160" y="220" width="40" height="20" rx="4" />
+      <rect x="160" y="280" width="40" height="20" rx="4" />
+      <rect x="160" y="340" width="40" height="20" rx="4" />
+      <rect x="160" y="400" width="40" height="20" rx="4" />
+      <rect x="160" y="460" width="40" height="20" rx="4" />
+      <rect x="160" y="520" width="40" height="20" rx="4" />
+      <rect x="160" y="580" width="40" height="20" rx="4" />
+
+      <!-- Right Pins -->
+      <rect x="600" y="220" width="40" height="20" rx="4" />
+      <rect x="600" y="280" width="40" height="20" rx="4" />
+      <rect x="600" y="340" width="40" height="20" rx="4" />
+      <rect x="600" y="400" width="40" height="20" rx="4" />
+      <rect x="600" y="460" width="40" height="20" rx="4" />
+      <rect x="600" y="520" width="40" height="20" rx="4" />
+      <rect x="600" y="580" width="40" height="20" rx="4" />
+    </g>
+
+    <!-- Main Chip Board -->
+    <rect x="180" y="180" width="440" height="440" rx="30" fill="url(#chip-surface)" filter="url(#chip-3d)" />
+
+    <!-- Static Circuit Traces (Dark Gold/Copper) -->
+    <g fill="none" stroke="#b45309" stroke-width="4" stroke-linejoin="round" opacity="0.6">
+      <!-- Routing from pins to center core -->
+      <!-- Top Left -->
+      <path d="M 230 180 L 230 250 L 320 340 L 350 340" />
+      <path d="M 290 180 L 290 280 L 330 320 L 350 320" />
+      <path d="M 180 230 L 250 230 L 300 280 L 300 350" />
+      
+      <!-- Top Right -->
+      <path d="M 590 180 L 590 250 L 500 340 L 450 340" />
+      <path d="M 530 180 L 530 280 L 470 320 L 450 320" />
+      
+      <!-- Bottom Right -->
+      <path d="M 620 530 L 550 530 L 480 460 L 450 460" />
+      <path d="M 530 620 L 530 550 L 470 490 L 450 490" />
+      <path d="M 590 620 L 590 550 L 500 460 L 450 460" />
+
+      <!-- Bottom Left -->
+      <path d="M 230 620 L 230 550 L 320 460 L 350 460" />
+      <path d="M 290 620 L 290 550 L 330 510 L 350 510" />
+      <path d="M 180 530 L 250 530 L 300 480 L 300 450" />
+      
+      <!-- Decor nodes/contacts -->
+      <circle cx="320" cy="340" r="4" fill="#b45309" />
+      <circle cx="500" cy="340" r="4" fill="#b45309" />
+      <circle cx="500" cy="460" r="4" fill="#b45309" />
+      <circle cx="320" cy="460" r="4" fill="#b45309" />
+    </g>
+
+    <!-- Animated Data Streams (Glowing Green/Neon) -->
+    <g fill="none" stroke="#10b981" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" filter="url(#data-glow)">
+      
+      <path class="data-stream fast" d="M 230 180 L 230 250 L 320 340 L 350 340" />
+      <path class="data-stream" d="M 290 180 L 290 280 L 330 320 L 350 320" />
+      <path class="data-stream slow" d="M 180 230 L 250 230 L 300 280 L 300 350" />
+      
+      <path class="data-stream" d="M 590 180 L 590 250 L 500 340 L 450 340" />
+      <path class="data-stream fast" d="M 530 180 L 530 280 L 470 320 L 450 320" />
+      
+      <path class="data-stream slow" d="M 620 530 L 550 530 L 480 460 L 450 460" />
+      <path class="data-stream fast" d="M 530 620 L 530 550 L 470 490 L 450 490" />
+      <path class="data-stream" d="M 590 620 L 590 550 L 500 460 L 450 460" />
+
+      <path class="data-stream fast" d="M 230 620 L 230 550 L 320 460 L 350 460" />
+      <path class="data-stream slow" d="M 290 620 L 290 550 L 330 510 L 350 510" />
+      <path class="data-stream" d="M 180 530 L 250 530 L 300 480 L 300 450" />
+    </g>
+
+    <!-- Central Processor Core -->
+    <g transform="translate(350, 350)">
+      <!-- Core Bezel / Raised Border -->
+      <rect x="0" y="0" width="100" height="100" rx="15" fill="#334155" />
+      <!-- Core Inner Surface -->
+      <rect x="10" y="10" width="80" height="80" rx="10" fill="url(#core-surface)" />
+      
+      <!-- AI Text inside core -->
+      <text x="50" y="65" font-family="'Courier New', Courier, monospace" font-weight="900" font-size="42px" fill="#1e293b" text-anchor="middle">AI</text>
+      
+      <!-- Overlaid Glowing Text matching heartbeat pulse -->
+      <text x="50" y="65" font-family="'Courier New', Courier, monospace" font-weight="900" font-size="42px" fill="#10b981" text-anchor="middle" class="ai-core-glow">AI</text>
+    </g>
+
+    <!-- Core Connection Pads (Golden squares around the core) -->
+    <g fill="url(#pin-grad)">
+      <rect x="340" y="360" width="10" height="10" />
+      <rect x="340" y="395" width="10" height="10" />
+      <rect x="340" y="430" width="10" height="10" />
+      
+      <rect x="450" y="360" width="10" height="10" />
+      <rect x="450" y="395" width="10" height="10" />
+      <rect x="450" y="430" width="10" height="10" />
+
+      <rect x="360" y="340" width="10" height="10" />
+      <rect x="395" y="340" width="10" height="10" />
+      <rect x="430" y="340" width="10" height="10" />
+
+      <rect x="360" y="450" width="10" height="10" />
+      <rect x="395" y="450" width="10" height="10" />
+      <rect x="430" y="450" width="10" height="10" />
+    </g>
+
+  </g>
+</svg>

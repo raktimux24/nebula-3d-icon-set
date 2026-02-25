@@ -1,0 +1,38 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .arrow-up { animation: float-up 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float-up {
+            0% { transform: translateY(30px) scale(0.6); opacity: 0; }
+            15% { transform: translateY(15px) scale(1.1); opacity: 1; }
+            25% { transform: translateY(15px) scale(1); opacity: 1; }
+            75% { transform: translateY(-15px) scale(1); opacity: 1; }
+            100% { transform: translateY(-40px) scale(0.8); opacity: 0; }
+        }
+        #base-shadow { animation: shadow-pop 2.5s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pop {
+            0% { transform: scale(0.4); opacity: 0; }
+            15% { transform: scale(1.1); opacity: 0.6; }
+            25% { transform: scale(1); opacity: 0.5; }
+            75% { transform: scale(0.8); opacity: 0.3; }
+            100% { transform: scale(0.5); opacity: 0; }
+        }
+    </style>
+    <defs>
+        <path id="arrow" d="M 100 45 L 140 90 L 115 90 L 115 145 L 85 145 L 85 90 L 60 90 Z" />
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    <ellipse id="base-shadow" cx="100" cy="180" rx="45" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+    <g class="arrow-up">
+        <!-- Back Face / Extrusion -->
+        <use href="#arrow" transform="translate(0,12)" fill="#1E293B" stroke="#1E293B" stroke-linejoin="round" stroke-width="14"/>
+        <use href="#arrow" transform="translate(0,6)" fill="#475569" stroke="#475569" stroke-linejoin="round" stroke-width="14"/>
+        
+        <!-- Front Face -->
+        <use href="#arrow" fill="#94A3B8" stroke="#94A3B8" stroke-linejoin="round" stroke-width="14"/>
+        <use href="#arrow" fill="url(#metal-grad)" stroke="url(#metal-grad)" stroke-linejoin="round" stroke-width="14"/>
+    </g>
+</svg>

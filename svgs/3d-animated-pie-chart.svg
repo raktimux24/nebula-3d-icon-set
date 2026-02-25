@@ -1,0 +1,67 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .slice-pull { animation: pull-slice 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 100px; }
+        @keyframes pull-slice {
+            0%, 20%, 80%, 100% { transform: translate(0, 0); }
+            45%, 55% { transform: translate(-10px, -15px); } /* Pulled up/left */
+        }
+
+        .chart { animation: spin-chart 4s ease-in-out infinite; transform-origin: 100px 100px;  }
+        @keyframes spin-chart {
+            0%, 100% { transform: perspective(600px) rotateX(20deg) rotateY(0deg); }
+            50% { transform: perspective(600px) rotateX(20deg) rotateY(180deg); }
+            /* Simple 2D approximation looks better for isometric SVG without real 3D engine: */
+            /* We'll stick to a floating effect and let the slice pop. */
+        }
+
+        .chart-simple { animation: float-chart 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float-chart {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        #base-shadow { animation: shadow-pulse 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- Full Circle Base (The 75% piece) -->
+        <path id="pie-majority" d="M 100 100 L 100 30 A 70 70 0 1 1 30 100 Z" />
+        
+        <!-- Small Slice (The 25% piece) -->
+        <path id="pie-minority" d="M 100 100 L 30 100 A 70 70 0 0 1 100 30 Z" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="65" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="chart-simple">
+        <!-- Majority Slice Depth -->
+        <use href="#pie-majority" transform="translate(0,6)" fill="#4338CA" />
+        <use href="#pie-majority" transform="translate(0,3)" fill="#4F46E5" />
+        <use href="#pie-majority" fill="#6366F1" />
+        <use href="#pie-majority" fill="url(#metal-grad)" />
+
+        <line x1="100" y1="100" x2="100" y2="30" stroke="#FFFFFF" stroke-width="2" opacity="0.5" />
+        <line x1="100" y1="100" x2="30" y2="100" stroke="#FFFFFF" stroke-width="2" opacity="0.5" />
+
+        <!-- Minority Slice (Animates away) -->
+        <g class="slice-pull">
+            <use href="#pie-minority" transform="translate(0,6)" fill="#B91C1C" />
+            <use href="#pie-minority" transform="translate(0,3)" fill="#E11D48" />
+            <use href="#pie-minority" fill="#F43F5E" />
+            <use href="#pie-minority" fill="url(#metal-grad)" />
+            
+            <line x1="100" y1="100" x2="100" y2="30" stroke="#FFFFFF" stroke-width="2" opacity="0.8" />
+            <line x1="100" y1="100" x2="30" y2="100" stroke="#FFFFFF" stroke-width="2" opacity="0.8" />
+        </g>
+    </g>
+
+</svg>

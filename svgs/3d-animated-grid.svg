@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- 3D Shadows -->
+    <filter id="shadow-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.9" result="highlight" />
+    </filter>
+    
+    <filter id="block-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="5" flood-color="#334155" flood-opacity="0.5" />
+    </filter>
+
+    <linearGradient id="primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="secondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <linearGradient id="neutral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Desktop Layout (Default 3-column) -> Tablet (2-column) -> Mobile (1-column stacked) */
+    
+    .grid-stage {
+      transform-origin: 400px 400px;
+      /* Rotate into isometric view */
+      transform: translateY(100px) rotateX(55deg) rotateZ(45deg);
+    }
+    
+    /* 
+      Block initial positions (Desktop: 3 columns)
+      Column 1: x=0. Column 2: x=220. Column 3: x=440.
+      Row 1: y=0. Row 2: y=120. Row 3: y=240
+    */
+    .header-block {
+      animation: reflowHeader 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .hero-block {
+      animation: reflowHero 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .card-1 {
+       animation: reflowCard1 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .card-2 {
+       animation: reflowCard2 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .card-3 {
+       animation: reflowCard3 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    
+    .grid-lines {
+      animation: pulseGrid 9s infinite;
+    }
+
+    /* Reflow animation timings:
+       0-20%: Desktop Layout (3-col)
+       30-50%: Tablet Layout (2-col)
+       60-80%: Mobile Layout (1-col)
+       90-100%: Back to Desktop
+    */
+    
+    /* Center translation based on layout width changes to keep it visually centered */
+    .grid-wrapper {
+       animation: centerWrap 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes centerWrap {
+       0%, 20% { transform: translate(100px, 100px); } /* Desktop centering */
+       30%, 50% { transform: translate(150px, 50px); } /* Tablet */
+       60%, 80% { transform: translate(250px, -100px); } /* Mobile */
+       90%, 100% { transform: translate(100px, 100px); }
+    }
+
+    /* Desktop widths: total 600px */
+    @keyframes reflowHeader {
+      0%, 20% { width: 600px; transform: translate(0, 0); }
+      30%, 50% { width: 420px; transform: translate(0, 0); }
+      60%, 80% { width: 200px; transform: translate(0, 0); }
+      90%, 100% { width: 600px; transform: translate(0, 0); }
+    }
+
+    @keyframes reflowHero {
+      0%, 20% { width: 380px; transform: translate(0, 100px); }
+      30%, 50% { width: 420px; transform: translate(0, 100px); }
+      60%, 80% { width: 200px; transform: translate(0, 100px); }
+      90%, 100% { width: 380px; transform: translate(0, 100px); }
+    }
+
+    /* Cards reflow - Cards are width 200/200/180 etc */
+    @keyframes reflowCard1 {
+      0%, 20% { width: 200px; transform: translate(400px, 100px); } /* Side col desktop */
+      30%, 50% { width: 200px; transform: translate(0, 260px); } /* Row 2 tablet */
+      60%, 80% { width: 200px; transform: translate(0, 260px); } /* Row 2 mobile */
+      90%, 100% { width: 200px; transform: translate(400px, 100px); }
+    }
+
+    @keyframes reflowCard2 {
+      0%, 20% { width: 180px; transform: translate(0, 260px); } /* Bottom row desktop */
+      30%, 50% { width: 200px; transform: translate(220px, 260px); } /* Row 2 tablet */
+      60%, 80% { width: 200px; transform: translate(0, 380px); } /* Row 3 mobile */
+      90%, 100% { width: 180px; transform: translate(0, 260px); }
+    }
+
+    @keyframes reflowCard3 {
+      0%, 20% { width: 180px; transform: translate(200px, 260px); } /* Bottom row desktop */
+      30%, 50% { width: 420px; transform: translate(0, 380px); } /* Full row 3 tablet */
+      60%, 80% { width: 200px; transform: translate(0, 500px); } /* Row 4 mobile */
+      90%, 100% { width: 180px; transform: translate(200px, 260px); }
+    }
+    
+    @keyframes pulseGrid {
+      0%, 20% { stroke-dasharray: 20 20; stroke-width: 2; opacity: 1; stroke: #3b82f6;}
+      25%, 28% { stroke-width: 4; stroke: #ef4444; }
+      30%, 50% { stroke-dasharray: 20 20; stroke-width: 2; opacity: 1; stroke: #3b82f6;}
+      55%, 58% { stroke-width: 4; stroke: #ef4444; }
+      60%, 80% { stroke-dasharray: 20 20; stroke-width: 2; opacity: 1; stroke: #3b82f6;}
+      85%, 88% { stroke-width: 4; stroke: #ef4444; }
+      90%, 100% { stroke-dasharray: 20 20; stroke-width: 2; opacity: 1; stroke: #3b82f6;}
+    }
+
+    /* CSS depth for the blocks (simulated isometric depth) */
+    .block {
+      rx: 15;
+      stroke: #ffffff;
+      stroke-width: 2;
+    }
+  </style>
+
+  <g class="grid-stage">
+    
+    <g class="grid-wrapper">
+
+      <!-- Underlying Grid Lines for reference -->
+      <g class="grid-lines" opacity="0.3">
+        <!-- Vertical grid lines -->
+        <path d="M 0 -100 L 0 800 M 100 -100 L 100 800 M 200 -100 L 200 800 M 300 -100 L 300 800 M 400 -100 L 400 800 M 500 -100 L 500 800 M 600 -100 L 600 800" fill="none" />
+        <!-- Horizontal grid lines -->
+        <path d="M -100 0 L 800 0 M -100 100 L 800 100 M -100 200 L 800 200 M -100 300 L 800 300 M -100 400 L 800 400 M -100 500 L 800 500 M -100 600 L 800 600" fill="none" />
+      </g>
+
+      <!-- Blocks with Drop Shadows simulating 3D -->
+      <g filter="url(#block-shadow)">
+        <!-- Header -->
+        <g class="header-block">
+          <rect class="block" width="100%" height="80" fill="url(#primary)" />
+          <!-- Header Details -->
+          <circle cx="40" cy="40" r="15" fill="#ffffff" opacity="0.8" />
+          <rect x="80" y="30" width="30%" height="20" rx="10" fill="#ffffff" opacity="0.5" />
+        </g>
+        
+        <!-- Hero banner -->
+        <g class="hero-block">
+          <rect class="block" width="100%" height="140" fill="url(#neutral)" />
+          <!-- Inner content representation -->
+          <rect x="20" y="20" width="60%" height="30" rx="15" fill="#94a3b8" />
+          <rect x="20" y="60" width="40%" height="20" rx="10" fill="#cbd5e1" />
+          <rect x="20" y="90" width="80" height="30" rx="15" fill="url(#primary)" />
+        </g>
+        
+        <!-- Sidebar / Card 1 -->
+        <g class="card-1">
+          <rect class="block" width="100%" height="140" fill="url(#secondary)" />
+          <!-- Inner content -->
+          <circle cx="100" cy="50" r="25" fill="#ffffff" opacity="0.6" />
+          <rect x="50" y="90" width="100" height="15" rx="7" fill="#ffffff" opacity="0.6" />
+          <rect x="70" y="115" width="60" height="15" rx="7" fill="#ffffff" opacity="0.6" />
+        </g>
+        
+        <!-- Card 2 -->
+        <g class="card-2">
+          <rect class="block" width="100%" height="100" fill="url(#neutral)" />
+          <rect x="20" y="20" width="40" height="40" rx="10" fill="url(#accent)" />
+          <rect x="80" y="30" width="60%" height="10" rx="5" fill="#94a3b8" />
+          <rect x="80" y="50" width="40%" height="10" rx="5" fill="#cbd5e1" />
+        </g>
+        
+        <!-- Card 3 -->
+        <g class="card-3">
+          <rect class="block" width="100%" height="100" fill="url(#neutral)" />
+          <rect x="20" y="20" width="40" height="40" rx="10" fill="url(#secondary)" />
+          <rect x="80" y="30" width="60%" height="10" rx="5" fill="#94a3b8" />
+          <rect x="80" y="50" width="40%" height="10" rx="5" fill="#cbd5e1" />
+        </g>
+      </g>
+      
+    </g>
+  </g>
+</svg>

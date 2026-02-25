@@ -1,0 +1,101 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .rocket-group { animation: launch-sequence 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 100px 100px; }
+        @keyframes launch-sequence {
+            0%, 15% { transform: translateY(0); }
+            16%, 30% { transform: translateY(2px) translateX(-1px); } /* Vibrate left */
+            17%, 31% { transform: translateY(-2px) translateX(1px); } /* Vibrate right */
+            18%, 28% { transform: translateY(1px) translateX(1px); }
+            19%, 29% { transform: translateY(-1px) translateX(-1px); }
+            35% { transform: translateY(10px); } /* Squat before jump */
+            50%, 70% { transform: translateY(-250px); } /* Launch off screen */
+            71%, 100% { transform: translateY(0); } /* Reset */
+        }
+
+        .exhaust { animation: fire-blast 5s ease-in infinite; transform-origin: 100px 140px; opacity: 0; }
+        @keyframes fire-blast {
+            0%, 34% { opacity: 0; transform: scaleY(0); }
+            35%, 45% { opacity: 1; transform: scaleY(1); }
+            50%, 100% { opacity: 0; transform: scaleY(1.5) translateY(50px); }
+        }
+
+        #base-shadow { animation: shadow-launch 5s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-launch {
+            0%, 30% { transform: scale(1); opacity: 0.5; }
+            35% { transform: scale(1.2); opacity: 0.7; }
+            50%, 70% { transform: scale(0); opacity: 0; }
+            71%, 100% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <!-- Rocket Body (Bullet shape) -->
+        <path id="body-shape" d="M 100 20 C 130 60, 130 110, 130 130 L 70 130 C 70 110, 70 60, 100 20 Z" />
+        
+        <!-- Rocket Fins (Left and Right) -->
+        <path id="fin-left" d="M 70 100 L 40 140 L 70 130 Z" />
+        <path id="fin-right" d="M 130 100 L 160 140 L 130 130 Z" />
+        
+        <!-- Rocket Center Fin (Facing front) -->
+        <path id="fin-center" d="M 98 110 L 102 110 L 100 145 Z" />
+
+        <linearGradient id="body-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2E8F0" />
+            <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+
+        <linearGradient id="fin-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EF4444" />
+            <stop offset="100%" stop-color="#991B1B" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+
+        <!-- Exhaust Flame Base -->
+        <path id="flame" d="M 100 130 C 120 160, 110 180, 100 200 C 90 180, 80 160, 100 130 Z" />
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="40" ry="10" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="rocket-group">
+        <!-- Exhaust Fire -->
+        <g class="exhaust">
+            <use href="#flame" fill="#F97316" transform="scale(1.2) translate(-16, -26)" />
+            <use href="#flame" fill="#FDE047" transform="scale(0.8) translate(25, 40)" />
+        </g>
+
+        <!-- Fins 3D -->
+        <use href="#fin-left" transform="translate(0,6)" fill="#7F1D1D" />
+        <use href="#fin-left" transform="translate(0,3)" fill="#991B1B" />
+        <use href="#fin-left" fill="url(#fin-grad)" />
+        
+        <use href="#fin-right" transform="translate(0,6)" fill="#7F1D1D" />
+        <use href="#fin-right" transform="translate(0,3)" fill="#991B1B" />
+        <use href="#fin-right" fill="url(#fin-grad)" />
+
+        <!-- Body 3D -->
+        <use href="#body-shape" transform="translate(0,6)" fill="#475569" />
+        <use href="#body-shape" transform="translate(0,3)" fill="#64748B" />
+        <use href="#body-shape" fill="url(#body-grad)" />
+
+        <!-- Nose Cone (Red Segment) -->
+        <path d="M 100 20 C 115 40, 122 60, 125 70 L 75 70 C 78 60, 85 40, 100 20 Z" fill="url(#fin-grad)" />
+
+        <!-- Window -->
+        <circle cx="100" cy="90" r="16" fill="#334155" />
+        <circle cx="100" cy="90" r="12" fill="#38BDF8" />
+        <!-- Window reflection -->
+        <path d="M 90 85 A 12 12 0 0 1 110 85 A 10 10 0 0 0 90 85 Z" fill="#FFFFFF" opacity="0.6" />
+
+        <!-- Center Fin -->
+        <use href="#fin-center" fill="#7F1D1D" />
+
+        <!-- Metal/Glass reflection full body -->
+        <use href="#body-shape" fill="url(#metal-grad)" />
+        <path d="M 100 20 C 130 60, 130 110, 130 130 C 110 130, 90 100, 100 20 Z" fill="#FFFFFF" opacity="0.4" />
+    </g>
+
+</svg>

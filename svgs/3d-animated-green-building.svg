@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Wind turbines spinning on top */
+    .turbine-spin {
+      transform-origin: center;
+      animation: spinProp 2s infinite linear;
+    }
+    @keyframes spinProp {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Leaves swaying gently */
+    .leaf-sway {
+      transform-origin: bottom;
+      animation: swayLeaf 4s infinite ease-in-out alternate;
+    }
+    .sway-fast { animation-duration: 3s; animation-delay: 1s; }
+    .sway-slow { animation-duration: 5s; animation-delay: 2s; }
+    
+    @keyframes swayLeaf {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    /* Solar panels glowing slightly with energy generation */
+    .solar-glow {
+      animation: pulseEnergy 3s infinite alternate;
+    }
+    @keyframes pulseEnergy {
+      0% { fill: #0ea5e9; }
+      100% { fill: #38bdf8; }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="700" rx="180" ry="60" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Public Park / Ground Area -->
+    <polygon points="200,600 500,450 700,550 400,700" fill="#dcfce7" />
+    <polygon points="200,600 500,450 700,550 400,700" fill="none" stroke="#bbf7d0" stroke-width="4" />
+    
+    <!-- Pathway -->
+    <polygon points="380,710 420,690 350,600 310,620" fill="#e2e8f0" />
+
+    <g filter="url(#shadow)">
+      
+      <!-- The Eco-Building -->
+      
+      <!-- Base structure / Lower floors -->
+      <polygon points="300,550 400,500 500,550 400,600" fill="#f8fafc" />
+      <!-- Left side face -->
+      <polygon points="300,550 400,600 400,350 300,300" fill="#e2e8f0" />
+      <!-- Right side face -->
+      <polygon points="400,600 500,550 500,300 400,350" fill="#cbd5e1" />
+
+      <!-- Windows (Left Face) -->
+      <g fill="#bae6fd" stroke="#93c5fd" stroke-width="2">
+        <!-- Row 1 (Bottom) -->
+        <polygon points="320,530 350,545 350,515 320,500" />
+        <polygon points="360,550 390,565 390,535 360,520" />
+        <!-- Row 2 -->
+        <polygon points="320,490 350,505 350,475 320,460" />
+        <polygon points="360,510 390,525 390,495 360,480" />
+        <!-- Row 3 -->
+        <polygon points="320,450 350,465 350,435 320,420" />
+        <polygon points="360,470 390,485 390,455 360,440" />
+      </g>
+
+      <!-- Windows (Right Face) -->
+      <g fill="#93c5fd" stroke="#7dd3fc" stroke-width="2">
+        <polygon points="410,565 440,550 440,520 410,535" />
+        <polygon points="450,545 480,530 480,500 450,515" />
+        <polygon points="410,525 440,510 440,480 410,495" />
+        <polygon points="450,505 480,490 480,460 450,475" />
+        <polygon points="410,485 440,470 440,440 410,455" />
+        <polygon points="450,465 480,450 480,420 450,435" />
+      </g>
+
+      <!-- Vertical Garden / Green Wall on the Left Corner -->
+      <!-- Draw overlapping isometric leaf blocks -->
+      <g fill="#22c55e">
+        <polygon points="390,570 410,560 410,360 390,370" />
+        <polygon points="380,560 400,550 400,350 380,360" />
+        <polygon points="370,550 390,540 390,340 370,350" />
+      </g>
+      <!-- Leaf highlights swaying -->
+      <g fill="#4ade80">
+        <circle cx="400" cy="500" r="15" class="leaf-sway" />
+        <circle cx="390" cy="450" r="20" class="leaf-sway sway-fast" />
+        <circle cx="400" cy="400" r="18" class="leaf-sway sway-slow" />
+        <circle cx="390" cy="360" r="12" class="leaf-sway" />
+        <circle cx="380" cy="520" r="16" class="leaf-sway sway-slow" />
+      </g>
+      <!-- Darker shadow leaves -->
+      <g fill="#16a34a">
+        <circle cx="410" cy="480" r="10" />
+        <circle cx="405" cy="420" r="14" />
+      </g>
+
+      <!-- Upper Tower (Twisted or set back) -->
+      <!-- We create a setback terrace -->
+      <polygon points="330,285 400,250 470,285 400,320" fill="#f1f5f9" />
+      <!-- Left side upper -->
+      <polygon points="330,285 400,320 400,150 330,115" fill="#f8fafc" />
+      <!-- Right side upper -->
+      <polygon points="400,320 470,285 470,115 400,150" fill="#e2e8f0" />
+
+      <!-- Rooftop Solar Panels (Upper Roof) -->
+      <!-- Roof surface -->
+      <polygon points="330,115 400,80 470,115 400,150" fill="#cbd5e1" />
+      <!-- Panel Array matching isometric perspective -->
+      <polygon points="340,110 395,85 435,105 380,130" class="solar-glow" stroke="#0284c7" stroke-width="1" />
+      <!-- Grid lines on panel -->
+      <line x1="360" y1="120" x2="415" y2="95" stroke="#bae6fd" stroke-width="1" />
+      <line x1="380" y1="92" x2="395" y2="123" stroke="#bae6fd" stroke-width="1" />
+
+      <!-- Terrace Garden (Middle step) -->
+      <polygon points="310,300 330,290 330,340 310,350" fill="#16a34a" />
+      <polygon points="470,290 490,300 490,350 470,340" fill="#15803d" />
+      <!-- Trees on the terrace -->
+      <g transform="translate(320, 270)">
+        <line x1="0" y1="20" x2="0" y2="0" stroke="#78350f" stroke-width="3" />
+        <circle cx="0" cy="0" r="12" fill="#22c55e" class="leaf-sway" />
+        <circle cx="5" cy="-5" r="8" fill="#4ade80" class="leaf-sway sway-fast" />
+      </g>
+      <g transform="translate(470, 270)">
+        <line x1="0" y1="20" x2="0" y2="0" stroke="#78350f" stroke-width="3" />
+        <circle cx="0" cy="0" r="15" fill="#16a34a" class="leaf-sway sway-slow" />
+        <circle cx="-5" cy="-8" r="10" fill="#4ade80" class="leaf-sway" />
+      </g>
+
+      <!-- Building Integrated Wind Turbines (Roof edge) -->
+      <g transform="translate(450, 90)">
+        <!-- Mast -->
+        <line x1="0" y1="15" x2="0" y2="-20" stroke="#94a3b8" stroke-width="2" />
+        <!-- Turbine Blades -->
+        <g transform="translate(0, -20)" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1">
+           <g class="turbine-spin" style="transform-origin: 0px 0px;">
+             <ellipse cx="0" cy="15" rx="2" ry="15" />
+             <ellipse cx="13" cy="-7" rx="15" ry="2" transform="rotate(30, 13, -7)" />
+             <ellipse cx="-13" cy="-7" rx="15" ry="2" transform="rotate(-30, -13, -7)" />
+             <circle cx="0" cy="0" r="3" fill="#64748b" />
+           </g>
+        </g>
+      </g>
+      
+      <g transform="translate(360, 60)">
+        <!-- Mast -->
+        <line x1="0" y1="15" x2="0" y2="-15" stroke="#94a3b8" stroke-width="2" />
+        <!-- Turbine Blades -->
+        <g transform="translate(0, -15)" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1">
+           <g class="turbine-spin" style="transform-origin: 0px 0px; animation-duration: 2.5s;">
+             <ellipse cx="0" cy="15" rx="2" ry="15" />
+             <ellipse cx="13" cy="-7" rx="15" ry="2" transform="rotate(30, 13, -7)" />
+             <ellipse cx="-13" cy="-7" rx="15" ry="2" transform="rotate(-30, -13, -7)" />
+             <circle cx="0" cy="0" r="3" fill="#64748b" />
+           </g>
+        </g>
+      </g>
+
+      <!-- Entrance Ground Level -->
+      <polygon points="370,580 410,600 410,620 370,600" fill="#94a3b8" />
+      <polygon points="410,600 430,590 430,610 410,620" fill="#64748b" />
+      
+      <!-- Trees on ground level -->
+      <g transform="translate(250, 520)">
+        <line x1="0" y1="40" x2="0" y2="0" stroke="#78350f" stroke-width="4" />
+        <circle cx="0" cy="0" r="25" fill="#22c55e" class="leaf-sway sway-slow" />
+        <circle cx="10" cy="-10" r="15" fill="#4ade80" class="leaf-sway" />
+      </g>
+
+    </g>
+
+  </g>
+</svg>

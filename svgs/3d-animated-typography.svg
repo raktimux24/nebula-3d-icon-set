@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- 3D Shadows -->
+    <filter id="shadow-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-15" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.7" result="highlight" />
+    </filter>
+    
+    <filter id="depth-shadow">
+      <feDropShadow dx="-2" dy="5" stdDeviation="2" flood-color="#1e293b" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Gradients for different typefaces -->
+    <linearGradient id="grad-serif" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <linearGradient id="grad-sans" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+
+    <linearGradient id="grad-script" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <linearGradient id="grad-mono" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#4c1d95" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .typography-stage {
+      transform-origin: 400px 400px;
+      /* Subtle floating 3D rotation */
+      animation: floatRotate 12s ease-in-out infinite;
+    }
+
+    /* Crossfading typefaces */
+    .type-serif  { animation: fadeSerif 16s infinite; }
+    .type-sans   { animation: fadeSans 16s infinite; }
+    .type-script { animation: fadeScript 16s infinite; }
+    .type-mono   { animation: fadeMono 16s infinite; }
+
+    /* Bounding box guides */
+    .type-guides {
+      stroke-dasharray: 10;
+      animation: guideSpin 4s linear infinite;
+    }
+
+    @keyframes floatRotate {
+      0%, 100% { transform: rotateX(15deg) rotateY(-10deg) translateY(0px); }
+      50% { transform: rotateX(5deg) rotateY(10deg) translateY(-20px); }
+    }
+
+    /* Each font gets 4 seconds visible, crossfading into the next */
+    @keyframes fadeSerif {
+      0%, 20% { opacity: 1; transform: scale(1); }
+      25%, 95% { opacity: 0; transform: scale(0.8) rotateZ(-10deg); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeSans {
+      0%, 20% { opacity: 0; transform: scale(0.8) rotateZ(10deg); }
+      25%, 45% { opacity: 1; transform: scale(1); }
+      50%, 100% { opacity: 0; transform: scale(0.8) rotateZ(-10deg); }
+    }
+
+    @keyframes fadeScript {
+      0%, 45% { opacity: 0; transform: scale(0.8) rotateZ(10deg); }
+      50%, 70% { opacity: 1; transform: scale(1); }
+      75%, 100% { opacity: 0; transform: scale(0.8) rotateZ(-10deg); }
+    }
+
+    @keyframes fadeMono {
+      0%, 70% { opacity: 0; transform: scale(0.8) rotateZ(10deg); }
+      75%, 95% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.8) rotateZ(-10deg); }
+    }
+
+    @keyframes guideSpin {
+      0% { stroke-dashoffset: 20; }
+      100% { stroke-dashoffset: 0; }
+    }
+    
+    .text-3d-base {
+        fill: #475569;
+        transform: translate(-10px, 15px);
+    }
+  </style>
+
+  <g class="typography-stage" filter="url(#shadow-3d)">
+    
+    <!-- Design Tooling / Baselines -->
+    <g opacity="0.3">
+      <rect x="200" y="150" width="400" height="500" fill="none" class="type-guides" stroke="#cbd5e1" stroke-width="4" />
+      <line x1="150" y1="150" x2="650" y2="150" stroke="#cbd5e1" stroke-width="2" /> <!-- Cap Height -->
+      <line x1="150" y1="400" x2="650" y2="400" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10" /> <!-- Mean Line -->
+      <line x1="150" y1="650" x2="650" y2="650" stroke="#f87171" stroke-width="2" /> <!-- Baseline -->
+      
+      <!-- Measurement specs -->
+      <path d="M 680 150 L 700 150 M 690 150 L 690 650 M 680 650 L 700 650" stroke="#94a3b8" stroke-width="2" />
+      <text x="710" y="410" font-family="sans-serif" font-size="16" fill="#94a3b8">500px</text>
+    </g>
+
+    <!-- Serif "A" -->
+    <g class="type-serif" transform-origin="400px 400px">
+      <!-- 3D Shadow Layer -->
+      <text x="400" y="650" font-family="Georgia, serif" font-weight="bold" font-size="600" text-anchor="middle" class="text-3d-base">A</text>
+      <!-- Main Letter -->
+      <text x="400" y="650" font-family="Georgia, serif" font-weight="bold" font-size="600" text-anchor="middle" fill="url(#grad-serif)" stroke="#ffffff" stroke-width="8">A</text>
+    </g>
+
+    <!-- Sans-Serif "A" -->
+    <g class="type-sans" transform-origin="400px 400px">
+      <text x="400" y="650" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="600" text-anchor="middle" class="text-3d-base">A</text>
+      <text x="400" y="650" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="600" text-anchor="middle" fill="url(#grad-sans)" stroke="#ffffff" stroke-width="8">A</text>
+    </g>
+
+    <!-- Script "A" -->
+    <g class="type-script" transform-origin="400px 400px">
+      <text x="400" y="650" font-family="'Brush Script MT', cursive" font-weight="normal" font-size="650" text-anchor="middle" class="text-3d-base" font-style="italic">A</text>
+      <text x="400" y="650" font-family="'Brush Script MT', cursive" font-weight="normal" font-size="650" text-anchor="middle" fill="url(#grad-script)" stroke="#ffffff" stroke-width="8" font-style="italic">A</text>
+    </g>
+
+    <!-- Monospace "A" -->
+    <g class="type-mono" transform-origin="400px 400px">
+      <text x="400" y="650" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="600" text-anchor="middle" class="text-3d-base">A</text>
+      <text x="400" y="650" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="600" text-anchor="middle" fill="url(#grad-mono)" stroke="#ffffff" stroke-width="8">A</text>
+    </g>
+    
+    <!-- Interactive Nodes (Blue Squares overlay) -->
+    <g class="type-serif type-sans" opacity="0.8">
+      <rect x="380" y="130" width="20" height="20" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+      <rect x="200" y="640" width="20" height="20" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+      <rect x="580" y="640" width="20" height="20" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+      <rect x="290" y="440" width="20" height="20" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+      <rect x="490" y="440" width="20" height="20" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+    </g>
+
+  </g>
+
+</svg>

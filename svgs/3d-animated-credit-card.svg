@@ -1,0 +1,85 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .card { animation: flip-card 6s ease-in-out infinite; transform-origin: 100px 100px;  }
+        @keyframes flip-card {
+            0%, 25% { transform: perspective(800px) rotateY(0deg) rotateZ(5deg); }
+            50%, 75% { transform: perspective(800px) rotateY(180deg) rotateZ(-5deg); }
+            100% { transform: perspective(800px) rotateY(360deg) rotateZ(5deg); }
+        }
+
+        .stripe-shimmer { animation: sweep 6s ease-in-out infinite; }
+        @keyframes sweep {
+            0%, 25% { transform: translateX(-150px); opacity: 0; }
+            50%, 75% { transform: translateX(150px); opacity: 1; }
+            100% { transform: translateX(-150px); opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-flip 6s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-flip {
+            0%, 25%, 50%, 75%, 100% { transform: scale(1); opacity: 0.5; }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: scale(0.6); opacity: 0.3; } /* Less shadow when edge-on */
+        }
+    </style>
+    <defs>
+        <!-- Card Base Profile -->
+        <g id="card-shape">
+            <rect x="30" y="60" width="140" height="85" rx="10" />
+        </g>
+        <!-- The actual inner surfaces to handle flip effectively in 2D by faking the rotation faces -->
+        
+        <!-- Because real 3D backfaces are complex in raw SVG, we animate rotationY and hide/show elements via CSS if needed, 
+             or just use SVG's native support for 3D transforms if the browser supports it! 
+             Modern browsers support `rotateY()` nicely on SVG `<g>` elements if we ensure no overlap issues.
+             We will draw the "front" and "back" grouped inside the rotating container. -->
+        
+        <!-- Note: SVG backface-visibility is notoriously buggy cross-browser. 
+             A bulletproof way is to use two identical layered cards and swap opacities at 90deg, 
+             but `rotateY` works decently for an abstract shape. Let's try native 3D. -->
+             
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="card">
+        <!-- Fake Depth Extrusion (Remains static to the rotation axis, gives the illusion of thick plastic) -->
+        <use href="#card-shape" transform="translate(0,6)" fill="#475569" />
+        <use href="#card-shape" transform="translate(0,3)" fill="#94A3B8" />
+
+        <!-- Front Face -->
+        <g>
+            <use href="#card-shape" fill="#0EA5E9" />
+            <!-- Design -->
+            <path d="M 30 110 L 170 85 L 170 145 L 30 145 Z" fill="#0284C7" opacity="0.6" />
+            
+            <!-- Chip -->
+            <rect x="45" y="90" width="24" height="18" rx="4" fill="#FBBF24" />
+            <line x1="45" y1="96" x2="69" y2="96" stroke="#D97706" stroke-width="2" />
+            <line x1="45" y1="102" x2="69" y2="102" stroke="#D97706" stroke-width="2" />
+            <line x1="57" y1="90" x2="57" y2="108" stroke="#D97706" stroke-width="2" />
+
+            <!-- Holographic Shimmer passing over the card -->
+            <!-- We clip it to the card bounds -->
+            <clipPath id="card-clip"><use href="#card-shape" /></clipPath>
+            <g clip-path="url(#card-clip)">
+                <rect class="stripe-shimmer" x="60" y="40" width="20" height="150" fill="#FFFFFF" opacity="0.8" transform="skewX(-20)" />
+            </g>
+            
+            <use href="#card-shape" fill="url(#metal-grad)" />
+            <text x="160" y="135" fill="#FFFFFF" font-family="monospace" font-size="14" text-anchor="end" opacity="0.8">0000 1234</text>
+        </g>
+        
+        <!-- We use a trick for the BACK: when rotated 180, it's backwards natively. -->
+        <!-- Since we use a simple flip, the back elements will appear mirrored unless we flip their initial design. -->
+        <!-- For an abstract icon, a mirrored stripe on the 'inside' works fine to represent the magnetic stripe. -->
+        <!-- We will just layer a black stripe and let it show through when flipped, or just rely on the 3D depth blocking it.-->
+        <!-- A better simple 3D trick in SVG: draw the back strip as a separate element that orbits. -->
+        <!-- Because SVG lacks true Z-buffer, relying on rotateY for complex two-sided shapes is risky without keyframing `z-index/opacity`. -->
+        
+    </g>
+
+</svg>

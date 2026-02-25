@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Sharp 3D Shadow -->
+    <filter id="shadow-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-15" dy="30" stdDeviation="20" flood-color="#000000" flood-opacity="0.25" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+
+    <filter id="component-glow">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Figma Colors in Gradients -->
+    <linearGradient id="fig-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f24e1e" />
+      <stop offset="100%" stop-color="#c23910" />
+    </linearGradient>
+
+    <linearGradient id="fig-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7262" />
+      <stop offset="100%" stop-color="#e05445" />
+    </linearGradient>
+
+    <linearGradient id="fig-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a259ff" />
+      <stop offset="100%" stop-color="#7e3bd6" />
+    </linearGradient>
+
+    <linearGradient id="fig-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1abcfe" />
+      <stop offset="100%" stop-color="#1195d1" />
+    </linearGradient>
+
+    <linearGradient id="fig-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0acf83" />
+      <stop offset="100%" stop-color="#08a668" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Isometric Workspace */
+    .ds-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(120px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    /* Global float */
+    .logo-assembly {
+      animation: floatAssembly 12s ease-in-out infinite;
+    }
+
+    @keyframes floatAssembly {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+    }
+
+    /* Individual Shape Explode Animation (pure Z/Y translation) */
+    /* Due to isometric transform, Z axis is roughly vertical visually, but using precise translations simulates explosion. */
+    /* Wait, if the stage is rotated X 60 Z 45, translating Z natively works if SVG allowed it natively but it doesn't cross browser.
+       To simulate exploding "up", we translate X and Y equally negatively.
+       To explode "out" (away from center horizontally), we translate X and Y. */
+    
+    .piece {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    .red-piece    { animation: popRed 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+    .orange-piece { animation: popOrange 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+    .purple-piece { animation: popPurple 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+    .blue-piece   { animation: popBlue 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+    .green-piece  { animation: popGreen 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+
+    /* Keyframes 
+       0-20: Assembled logo
+       30-70: Exploded (Pieces float away from each other and up)
+       80-100: Assembled logo
+    */
+
+    /* Red (Top Left): move up (-Y) and left (-X) */
+    @keyframes popRed {
+      0%, 20% { transform: translate(0, 0) scale(1); }
+      30%, 70% { transform: translate(-80px, -80px) scale(0.9); }
+      80%, 100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Orange (Top Right): move up (-Y) and right (+X) */
+    @keyframes popOrange {
+      0%, 20% { transform: translate(0, 0) scale(1); }
+      30%, 70% { transform: translate(80px, -80px) scale(0.9); }
+      80%, 100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Purple (Middle Left): move left (-X) */
+    @keyframes popPurple {
+      0%, 20% { transform: translate(0, 0) scale(1); }
+      30%, 70% { transform: translate(-100px, 0px) scale(0.9); }
+      80%, 100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Blue (Middle Right): move right (+X) */
+    @keyframes popBlue {
+      0%, 20% { transform: translate(0, 0) scale(1); }
+      30%, 70% { transform: translate(100px, 0px) scale(0.9); }
+      80%, 100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Green (Bottom Left): move down (+Y) and left (-X) */
+    @keyframes popGreen {
+      0%, 20% { transform: translate(0, 0) scale(1); }
+      30%, 70% { transform: translate(-80px, 80px) scale(0.9); }
+      80%, 100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Linking wireframes fade in when exploded */
+    .wireframe-mesh {
+      animation: pulseMesh 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes pulseMesh {
+      0%, 25% { opacity: 0; stroke-dashoffset: 200; }
+      35%, 65% { opacity: 1; stroke-dashoffset: 0; }
+      75%, 100% { opacity: 0; stroke-dashoffset: 200; }
+    }
+
+    /* Cursors */
+    .multiplayer-1 { animation: hoverClick1 12s infinite; }
+    .multiplayer-2 { animation: hoverClick2 12s infinite; }
+
+    @keyframes hoverClick1 {
+      0%, 30% { transform: translate(100px, 600px) scale(0); opacity: 0; }
+      40% { transform: translate(250px, 200px) scale(1); opacity: 1; }
+      45% { transform: translate(250px, 200px) scale(0.8); } /* Click effect */
+      50%, 65% { transform: translate(300px, 150px) scale(1); opacity: 1; }
+      75%, 100% { transform: translate(600px, -100px) scale(0); opacity: 0; }
+    }
+
+    @keyframes hoverClick2 {
+      0%, 35% { transform: translate(600px, 600px) scale(0); opacity: 0; }
+      45% { transform: translate(450px, 400px) scale(1); opacity: 1; }
+      50% { transform: translate(450px, 400px) scale(0.8); } /* Click effect */
+      55%, 65% { transform: translate(400px, 450px) scale(1); opacity: 1; }
+      70%, 100% { transform: translate(100px, -100px) scale(0); opacity: 0; }
+    }
+
+  </style>
+
+  <g class="ds-stage">
+    
+    <!-- Workspace Grid -->
+    <g stroke="#cbd5e1" stroke-width="2" opacity="0.3">
+      <path d="M 0 100 L 800 100 M 0 300 L 800 300 M 0 500 L 800 500 M 0 700 L 800 700" />
+      <path d="M 100 0 L 100 800 M 300 0 L 300 800 M 500 0 L 500 800 M 700 0 L 700 800" />
+    </g>
+
+    <!-- Glass bounding box (the 'Artboard') -->
+    <rect x="200" y="100" width="400" height="600" rx="40" fill="#ffffff" opacity="0.3" stroke="#ffffff" stroke-width="4" filter="url(#shadow-3d)" />
+    
+    <g class="logo-assembly">
+      
+      <!-- Connecting Wireframe Mesh behind the exploded parts -->
+      <g class="wireframe-mesh" stroke="#60a5fa" stroke-width="4" stroke-dasharray="200" fill="none">
+        <line x1="300" y1="200" x2="500" y2="200" />
+        <line x1="300" y1="200" x2="300" y2="400" />
+        <line x1="500" y1="200" x2="500" y2="400" />
+        <line x1="300" y1="400" x2="500" y2="400" />
+        <line x1="300" y1="400" x2="300" y2="600" />
+      </g>
+
+      <!-- The 5 Exact Figma Logo Parts (100x100 blocks at a 200x200 center spacing) -->
+      <!-- Center of logo is at roughly 400, 400. 
+           Top Left (Red): x=300, y=200
+           Top Right (Orange): x=400, y=200
+           Mid Left (Purple): x=300, y=300
+           Mid Right (Blue): x=400, y=300
+           Bot Left (Green): x=300, y=400
+       -->
+
+      <!-- Top Left: Red (D-shape, semi-circle left, square right) -->
+      <!-- Standard path: M100,0 L50,0 A50,50 0 0,0 0,50 A50,50 0 0,0 50,100 L100,100 Z -->
+      <g class="piece red-piece" transform="translate(300, 200)" filter="url(#shadow-3d)">
+        <path d="M 100 0 L 50 0 A 50 50 0 0 0 0 50 A 50 50 0 0 0 50 100 L 100 100 Z" fill="url(#fig-red)" stroke="#ffffff" stroke-width="2" />
+        <!-- Floating sub-icon -->
+        <g transform="translate(50, 50) rotate(-45)">
+           <path d="M -15 0 L 15 0 M 0 -15 L 0 15" stroke="#ffffff" stroke-width="4" opacity="0.8" />
+        </g>
+      </g>
+
+      <!-- Top Right: Orange (Circle) -->
+      <g class="piece orange-piece" transform="translate(400, 200)" filter="url(#shadow-3d)">
+        <circle cx="50" cy="50" r="50" fill="url(#fig-orange)" stroke="#ffffff" stroke-width="2" />
+        <!-- Node points decoration -->
+        <circle cx="20" cy="50" r="6" fill="#ffffff" />
+        <circle cx="80" cy="50" r="6" fill="#ffffff" />
+      </g>
+
+      <!-- Middle Left: Purple (D-shape) -->
+      <g class="piece purple-piece" transform="translate(300, 300)" filter="url(#shadow-3d)">
+        <path d="M 100 0 L 50 0 A 50 50 0 0 0 0 50 A 50 50 0 0 0 50 100 L 100 100 Z" fill="url(#fig-purple)" stroke="#ffffff" stroke-width="2" />
+        <!-- Hover bounding box -->
+        <rect x="25" y="25" width="50" height="50" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5" opacity="0.6" transform="rotate(-45 50 50)" />
+      </g>
+
+      <!-- Middle Right: Blue (Circle) -->
+      <g class="piece blue-piece" transform="translate(400, 300)" filter="url(#shadow-3d)">
+        <circle cx="50" cy="50" r="50" fill="url(#fig-blue)" stroke="#ffffff" stroke-width="2" />
+        <!-- Vector pen path inside circle -->
+        <path d="M 30 30 C 70 30, 20 70, 70 70" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+      </g>
+
+      <!-- Bottom Left: Green (Teardrop / Rotated D-shape) -->
+      <!-- Standard path: A teardrop pointing right. It resembles the D shape but bottom right is sharp? No, top right is flat, bottom right is sharp...
+           Wait. The Figma logo green shape is simply the Red shape rotated -90 degrees!
+           Or more accurately: A half circle on bottom, square on top. But actually the bottom left green is:
+           It's an SVG path: M100,0 L50,0 A50,50 0 0,0 0,50 A50,50 0 0,0 50,100 A50,50 0 0,0 100,50 L100,0 Z 
+           This is a teardrop pointing top-right! -->
+      <g class="piece green-piece" transform="translate(300, 400)" filter="url(#shadow-3d)">
+        <path d="M 100 0 L 50 0 A 50 50 0 0 0 0 50 A 50 50 0 0 0 50 100 A 50 50 0 0 0 100 50 Z" fill="url(#fig-green)" stroke="#ffffff" stroke-width="2" />
+        <polygon points="40,40 60,40 50,60" fill="#ffffff" opacity="0.8" />
+      </g>
+
+    </g>
+
+    <!-- Collaborative Cursors -->
+    <g class="multiplayer-1" filter="url(#shadow-3d)">
+      <!-- Custom Cursor Vector -->
+      <g transform="scale(1.5)">
+        <path d="M0,0 L12,30 L16,18 L30,22 Z" fill="#ec4899" stroke="#ffffff" stroke-width="2" />
+        <rect x="22" y="-12" width="60" height="20" rx="4" fill="#ec4899" />
+        <text x="52" y="2" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Marie</text>
+      </g>
+    </g>
+
+    <g class="multiplayer-2" filter="url(#shadow-3d)">
+      <g transform="scale(1.5)">
+        <path d="M0,0 L12,30 L16,18 L30,22 Z" fill="#3b82f6" stroke="#ffffff" stroke-width="2" />
+        <rect x="22" y="-12" width="50" height="20" rx="4" fill="#3b82f6" />
+        <text x="47" y="2" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Dev</text>
+      </g>
+    </g>
+
+  </g>
+</svg>

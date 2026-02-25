@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(40px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Battery bank levels filling up and discharging */
+    .charge-level {
+      transform-origin: bottom;
+    }
+    .bank1 { animation: charge1 8s infinite ease-in-out; }
+    .bank2 { animation: charge2 8s infinite ease-in-out; animation-delay: 2s; }
+    .bank3 { animation: charge3 8s infinite ease-in-out; animation-delay: 5s; }
+
+    @keyframes charge1 {
+      0%, 10% { transform: scaleY(0.1); fill: #ef4444; }
+      40%, 60% { transform: scaleY(0.9); fill: #22c55e; }
+      90%, 100% { transform: scaleY(0.1); fill: #ef4444; }
+    }
+    @keyframes charge2 {
+      0%, 20% { transform: scaleY(0.5); fill: #eab308; }
+      50%, 80% { transform: scaleY(0.9); fill: #22c55e; }
+      90%, 100% { transform: scaleY(0.2); fill: #ef4444; }
+    }
+    @keyframes charge3 {
+      0%, 30% { transform: scaleY(0.8); fill: #22c55e; }
+      60%, 100% { transform: scaleY(0.3); fill: #eab308; }
+    }
+
+    /* Electrical conduits pulsing energy */
+    .conduit-glow {
+      stroke-dasharray: 20 10;
+      animation: energyFlow 1s infinite linear;
+    }
+    /* Flow out */
+    .conduit-rev {
+      stroke-dasharray: 20 10;
+      animation: energyFlow 1s infinite linear reverse;
+    }
+    @keyframes energyFlow {
+      to { stroke-dashoffset: -30; }
+    }
+
+    /* Cooling fans spinning */
+    .fan-spin {
+      transform-origin: center;
+      animation: spinFan 1s infinite linear;
+    }
+    @keyframes spinFan {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="650" rx="200" ry="60" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <g filter="url(#shadow)">
+
+      <!-- Facility Base Pad -->
+      <polygon points="150,550 450,400 700,500 400,650" fill="#94a3b8" />
+      <polygon points="400,650 700,500 700,520 400,670" fill="#64748b" />
+      <polygon points="150,550 400,650 400,670 150,570" fill="#475569" />
+
+      <!-- Connection Hub / Inverter (Front Left) -->
+      <g transform="translate(250, 520)">
+        <polygon points="0,0 80,-40 120,-20 40,20" fill="#cbd5e1" />
+        <polygon points="0,0 40,20 40,-40 0,-60" fill="#94a3b8" />
+        <polygon points="40,20 120,-20 120,-80 40,-40" fill="#64748b" />
+        
+        <!-- Warning label -->
+        <polygon points="20,-20 30,-30 35,-25 25,-15" fill="#facc15" />
+        
+        <!-- Pipes coming in (Grid connection) -->
+        <polyline points="-100,50 -50,50 10,-10" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round" />
+        <polyline points="-100,50 -50,50 10,-10" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round" class="conduit-glow" />
+      </g>
+
+      <!-- Battery Storage Containers (Mega-packs) -->
+      
+      <!-- Container 1 (Back Left) -->
+      <g transform="translate(300, 350)">
+        <use href="#battery-unit" />
+        <use href="#charge-indicator" class="bank1" />
+      </g>
+      
+      <!-- Container 2 (Back Right) -->
+      <g transform="translate(450, 400)">
+        <use href="#battery-unit" />
+        <use href="#charge-indicator" class="bank2" />
+      </g>
+      
+      <!-- Container 3 (Front Right) -->
+      <g transform="translate(550, 500)">
+        <use href="#battery-unit" />
+        <use href="#charge-indicator" class="bank3" />
+      </g>
+
+      <!-- Conduits connecting modules to Inverter Hub -->
+      <!-- Hub connects at (290, 480) approx -->
+      <g fill="none" stroke-width="6" stroke-linejoin="round">
+        <!-- Lines to Container 1 -->
+        <polyline points="290,480 300,450 350,420" stroke="#334155" />
+        <polyline points="290,480 300,450 350,420" stroke="#facc15" stroke-width="3" class="conduit-rev" />
+        
+        <!-- Lines to Container 2 -->
+        <polyline points="330,500 450,520 500,470" stroke="#334155" />
+        <polyline points="330,500 450,520 500,470" stroke="#facc15" stroke-width="3" class="conduit-glow" />
+        
+        <!-- Lines to Container 3 -->
+        <polyline points="370,520 500,600 600,570" stroke="#334155" />
+        <polyline points="370,520 500,600 600,570" stroke="#facc15" stroke-width="3" class="conduit-rev" style="animation-duration: 2s;"/>
+      </g>
+
+    </g>
+  </g>
+
+  <defs>
+    <!-- Individual Mega-Pack Battery Module -->
+    <g id="battery-unit">
+      <!-- Top -->
+      <polygon points="0,0 80,-40 120,-20 40,20" fill="#e2e8f0" />
+      <!-- Left side -->
+      <polygon points="0,0 40,20 40,80 0,60" fill="#cbd5e1" />
+      <!-- Right side -->
+      <polygon points="40,20 120,-20 120,40 40,80" fill="#94a3b8" />
+      
+      <!-- Cooling Fans on the right side -->
+      <!-- Draw them flush on the isometric face -->
+      <g transform="translate(60, 40)">
+        <ellipse cx="0" cy="0" rx="8" ry="15" fill="#334155" />
+        <g class="fan-spin">
+          <!-- We fake isometric spin with a simple cross -->
+          <line x1="0" y1="-12" x2="0" y2="12" stroke="#94a3b8" stroke-width="2" />
+          <line x1="-5" y1="0" x2="5" y2="0" stroke="#94a3b8" stroke-width="2" />
+        </g>
+      </g>
+      <g transform="translate(90, 25)">
+        <ellipse cx="0" cy="0" rx="8" ry="15" fill="#334155" />
+        <g class="fan-spin">
+          <line x1="0" y1="-12" x2="0" y2="12" stroke="#94a3b8" stroke-width="2" />
+          <line x1="-5" y1="0" x2="5" y2="0" stroke="#94a3b8" stroke-width="2" />
+        </g>
+      </g>
+    </g>
+
+    <!-- The glowing charge indicator bar, to be placed inside the mask -->
+    <g id="charge-indicator">
+      <!-- We use a small isometric "screen" area on the left face -->
+      <polygon points="10,10 30,20 30,60 10,50" fill="#1e293b" />
+      <!-- The fill layer must be clipped so it stays within the screen when scaling -->
+      <g clip-path="url(#screenMask)">
+        <!-- Scale from the bottom to represent battery charge -->
+        <polygon points="10,10 30,20 30,60 10,50" class="charge-level" style="transform-origin: 20px 55px;" />
+      </g>
+    </g>
+    
+    <clipPath id="screenMask">
+      <polygon points="10,10 30,20 30,60 10,50" />
+    </clipPath>
+  </defs>
+</svg>

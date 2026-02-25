@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+
+    <!-- Charger Gradients -->
+    <linearGradient id="chgTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chgFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- Watch Body Gradients -->
+    <linearGradient id="wtchTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="wtchFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="wtchRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+
+    <linearGradient id="glassFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.4)"/>
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)"/>
+    </linearGradient>
+
+    <linearGradient id="strapBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- Neon Glows -->
+    <filter id="neon-green" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="neon-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="neon-pink" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="drop-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="-10" dy="20" stdDeviation="15" flood-color="#000" flood-opacity="0.8" />
+    </filter>
+    <filter id="watch-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="10" flood-color="#000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <style>
+    .stage {
+      transform-origin: 400px 300px;
+      animation: hover-stage 6s ease-in-out infinite alternate;
+    }
+    .iso-scene {
+      transform-origin: 400px 300px;
+      transform: translateY(20px) rotateX(60deg) rotateZ(45deg);
+      
+    }
+
+    .smartwatch {
+      animation: float-watch 4s ease-in-out infinite alternate;
+    }
+    .charge-ring {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 3;
+      filter: url(#neon-green);
+      animation: charge-pulse 2s ease-out infinite;
+    }
+    .ui-graph {
+      stroke-dasharray: 100;
+      animation: draw-graph 3s ease-in-out infinite;
+    }
+    .ui-pulse {
+      animation: heart-beat 1s infinite alternate;
+    }
+    .hologram-ui {
+      animation: holo-flicker 4s infinite, holo-float 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes hover-stage {
+      0% { transform: translateY(0px) rotateZ(-1deg); }
+      100% { transform: translateY(-10px) rotateZ(1deg); }
+    }
+    @keyframes float-watch {
+      0% { transform: translate(-36.7px, -36.7px) translateY(0); }
+      100% { transform: translate(-61.2px, -61.2px) translateY(-5px); }
+    }
+    @keyframes charge-pulse {
+      0% { transform: translate(0.0px, 0.0px); opacity: 1; stroke-width: 5; }
+      100% { transform: translate(-49.0px, -49.0px); opacity: 0; stroke-width: 1; }
+    }
+    @keyframes draw-graph {
+      0% { stroke-dashoffset: 100; }
+      50%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes heart-beat {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.3); opacity: 1; }
+    }
+    @keyframes holo-flicker {
+      0%, 96%, 98%, 100% { opacity: 0.9; }
+      97%, 99% { opacity: 0.2; }
+    }
+    @keyframes holo-float {
+      0% { transform: translate(-73.5px, -73.5px); }
+      100% { transform: translate(-85.7px, -85.7px); }
+    }
+  </style>
+
+  <rect width="800" height="600" fill="url(#bgGlow)" />
+
+  <g class="stage">
+    
+    <g class="iso-scene" filter="url(#drop-shadow)">
+      
+      <!-- Charger Base -->
+      <g>
+        <ellipse cx="0" cy="0" rx="90" ry="90" fill="url(#chgTop)" />
+        <path d="M -90 0 C -90 49.7 0 90 90 90 L 90 110 C 90 160 0 200 -90 110 Z" fill="url(#chgFront)" />
+      </g>
+      <!-- Glowing inner pad -->
+      <ellipse cx="0" cy="0" rx="70" ry="70" fill="#0f172a" />
+      
+      <!-- Charging rings emitting upwards -->
+      <ellipse cx="0" cy="0" rx="80" ry="80" class="charge-ring" />
+      <ellipse cx="0" cy="0" rx="80" ry="80" class="charge-ring" style="animation-delay: 1s;" />
+
+      <!-- Floating Smartwatch -->
+      <g class="smartwatch" filter="url(#watch-shadow)">
+        
+        <!-- Watch Strap Back Curve -->
+        <!-- Just an approximation using a thick curved path to look like a band going behind -->
+        <path d="M -50 -50 C -120 -80 -80 -150 -20 -120 L 20 -80 Z" fill="#0f172a" />
+        <path d="M 50 50 C 120 80 80 150 20 120 L -20 80 Z" fill="#1e293b" />
+
+        <!-- Watch Body Base -->
+        <path d="M -50 -50 L 50 -50 L 50 50 L -50 50 Z" fill="url(#wtchTop)" />
+        <path d="M -50 50 L 50 50 L 50 70 L -50 70 Z" fill="url(#wtchFront)" />
+        <path d="M 50 -50 L 70 -50 L 70 50 L 50 50 Z" fill="url(#wtchRight)" />
+        
+        <!-- Watch Crown (Dial on the side) -->
+        <g transform="translate(60, -20)">
+          <path d="M 0 -10 L 15 -10 L 15 10 L 0 10 Z" fill="#94a3b8" />
+          <path d="M 0 10 L 15 10 L 15 15 L 0 15 Z" fill="#475569" />
+          <path d="M 15 -10 L 20 -10 L 20 10 L 15 10 Z" fill="#64748b" />
+          <path d="M 0 -8 L 20 -8 M 0 -4 L 20 -4 M 0 0 L 20 0 M 0 4 L 20 4 M 0 8 L 20 8" stroke="#1e293b" stroke-width="1.5" />
+        </g>
+
+        <!-- Watch Screen Frame (Bezel) -->
+        <!-- Translating slightly up Z -->
+        <g transform="translate(-2, -2)">
+          <path d="M -40 -40 L 40 -40 L 40 40 L -40 40 Z" fill="#020617" />
+        </g>
+
+        <!-- UI Elements on Watch Face -->
+        <g transform="translate(-2, -2)">
+          <!-- Glass reflection -->
+          <path d="M -40 -40 L 40 -40 L -40 40 Z" fill="url(#glassFace)" />
+          
+          <!-- Outer Activity Rings -->
+          <circle cx="0" cy="0" r="30" fill="none" stroke="#1e293b" stroke-width="4" />
+          <circle cx="0" cy="0" r="30" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="120 200" filter="url(#neon-pink)" />
+          
+          <circle cx="0" cy="0" r="22" fill="none" stroke="#1e293b" stroke-width="4" />
+          <circle cx="0" cy="0" r="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="80 200" stroke-dashoffset="-30" filter="url(#neon-cyan)" />
+
+          <!-- Center Time -->
+          <text x="0" y="5" font-family="monospace" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold" filter="url(#neon-cyan)">10:42</text>
+        </g>
+      </g>
+
+      <!-- Holographic UI Hovering Above Watch -->
+      <g class="hologram-ui">
+        <!-- Connecting beams -->
+        <path d="M -30 -30 L -50 -70 M 30 30 L 50 70 M -30 30 L -50 70" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5" stroke-dasharray="2 4" fill="none" />
+        
+        <!-- Holo Panel -->
+        <g transform="translate(-50, -70)">
+          <path d="M 0 0 L 60 0 L 60 40 L 0 40 Z" fill="rgba(2, 6, 23, 0.6)" stroke="#38bdf8" stroke-width="1" filter="url(#neon-cyan)" />
+          <!-- Graph Line -->
+          <path d="M 5 20 L 15 20 L 25 5 L 35 35 L 45 20 L 55 20" class="ui-graph" fill="none" stroke="#f472b6" stroke-width="2" filter="url(#neon-pink)" />
+          <circle cx="25" cy="5" r="2.5" fill="#fff" filter="url(#neon-pink)" class="ui-pulse" />
+        </g>
+
+        <g transform="translate(50, 70)">
+          <circle cx="0" cy="0" r="15" fill="rgba(2, 6, 23, 0.6)" stroke="#10b981" stroke-width="1" filter="url(#neon-green)" />
+          <path d="M -5 -5 L 5 5 M -5 5 L 5 -5" stroke="#34d399" stroke-width="2" />
+        </g>
+      </g>
+      
+    </g>
+  </g>
+</svg>

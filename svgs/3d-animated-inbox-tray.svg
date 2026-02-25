@@ -1,0 +1,236 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="tray-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+
+    <filter id="paper-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="-5" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+
+    <filter id="stack-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-2" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.15" />
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Translucent mint plastic or sleek wood? Let's do a modern matte black/charcoal tray -->
+    <linearGradient id="tray-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="tray-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Base shadow -->
+    <radialGradient id="base-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline (6s loop):
+      0-15%: Tray empty. Paper 1 drifts in from above and lands.
+      20-35%: Paper 2 drifts in and lands.
+      40-55%: Paper 3 drifts in and lands. (Stack gets higher).
+      60-75%: Pause, papers sit in tray.
+      75-90%: Entire stack slides down and out the front (or gets picked up).
+      90-100%: Tray empty again.
+    */
+
+    .doc-1, .doc-2, .doc-3 {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .doc-1 { animation: floatIn1 6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite; }
+    .doc-2 { animation: floatIn2 6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite; }
+    .doc-3 { animation: floatIn3 6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite; }
+
+    /* Each document has slightly different arrival times and angles */
+    /* Starting point: high above, rotated. Landing point: flat inside tray. */
+    /* Then the whole stack slides left/down out of frame at 75-90% */
+
+    @keyframes floatIn1 {
+      0%, 5% { transform: translateY(-800px) rotate(15deg) scale(1.1); opacity: 0; filter: drop-shadow(-30px 50px 20px rgba(0,0,0,0.1)); }
+      10% { opacity: 1; }
+      20%, 75% { transform: translateY(0px) rotate(-2deg) scale(1) translate(0, 0); opacity: 1; filter: drop-shadow(-2px 5px 4px rgba(0,0,0,0.15)); }
+      85%, 100% { transform: translateY(0px) rotate(-2deg) scale(1) translate(-600px, 300px); opacity: 0; }
+    }
+
+    @keyframes floatIn2 {
+      0%, 25% { transform: translateY(-800px) rotate(-10deg) scale(1.1); opacity: 0; filter: drop-shadow(-30px 50px 20px rgba(0,0,0,0.1)); }
+      30% { opacity: 1; }
+      40%, 75% { transform: translateY(-10px) rotate(3deg) scale(1) translate(10px, -5px); opacity: 1; filter: drop-shadow(-2px 5px 4px rgba(0,0,0,0.15)); }
+      85%, 100% { transform: translateY(-10px) rotate(3deg) scale(1) translate(-600px, 300px); opacity: 0; }
+    }
+
+    @keyframes floatIn3 {
+      0%, 45% { transform: translateY(-800px) rotate(25deg) scale(1.1); opacity: 0; filter: drop-shadow(-30px 50px 20px rgba(0,0,0,0.1)); }
+      50% { opacity: 1; }
+      60%, 75% { transform: translateY(-20px) rotate(0deg) scale(1) translate(-5px, -10px); opacity: 1; filter: drop-shadow(-2px 5px 4px rgba(0,0,0,0.15)); }
+      85%, 100% { transform: translateY(-20px) rotate(0deg) scale(1) translate(-600px, 300px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="650" rx="350" ry="80" fill="url(#base-shadow)" />
+
+  <!-- Isometric/Perspective setup -->
+  <!-- We'll draw the tray from a front-left high angle. 
+       Base plane is tilted. 
+       We'll group the papers between the bottom of the tray and the front lips.
+  -->
+
+  <g filter="url(#tray-3d)">
+    <!-- Tray Bottom Plate -->
+    <!-- Tilt is created using SVG paths -->
+    <!-- Top-left: 200, 350 | Top-right: 700, 200 | Bottom-right: 600, 500 | Bottom-left: 100, 650 -->
+    <path d="M 220 330 
+             L 680 230 
+             L 600 550 
+             L 140 650 Z" fill="url(#tray-dark)" />
+             
+    <!-- Tray inner thickness/wall inside back/right -->
+    <!-- Right Wall Inside -->
+    <path d="M 680 230 
+             L 600 550 
+             L 620 540 
+             L 700 220 Z" fill="#1e293b" />
+    <!-- Back Wall Inside -->
+    <path d="M 220 330 
+             L 680 230 
+             L 700 220 
+             L 240 320 Z" fill="#1e293b" />
+  </g>
+
+  <!-- The Papers Landing Area -->
+  <g>
+    <!-- We'll place papers landing essentially flat on that tilted surface -->
+    <!-- Paper base shape: match tray bottom but smaller -->
+    <defs>
+      <g id="document">
+        <path d="M 260 360 
+                 L 640 280 
+                 L 570 530 
+                 L 190 610 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+        
+        <!-- Text highlights on paper -->
+        <!-- Just some angled lines -->
+        <!-- Need points parallel to paper edge 
+             Vector length X is approx (640-260) = 380, Y is (280-360) = -80
+             We draw strips. -->
+        <g stroke="#cbd5e1" stroke-width="8" stroke-linecap="round">
+          <path d="M 270 400 L 580 330" />
+          <path d="M 265 430 L 510 375" />
+          <path d="M 260 460 L 560 395" />
+          <path d="M 255 490 L 400 455" />
+          <path d="M 250 520 L 530 460" />
+        </g>
+        
+        <!-- Icon like a chart or branding block -->
+        <path d="M 450 490 L 520 475 L 510 515 L 440 530 Z" fill="#3b82f6" opacity="0.8" />
+      </g>
+      
+      <!-- Doc 2 layout -->
+      <g id="document2">
+        <path d="M 260 360 
+                 L 640 280 
+                 L 570 530 
+                 L 190 610 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="350" y="380" width="100" height="80" fill="#fef08a" transform="matrix(0.97 -0.2 0 1 0 0)" opacity="0.8" />
+        <g stroke="#94a3b8" stroke-width="6" stroke-linecap="round">
+          <path d="M 270 410 L 330 395" />
+          <path d="M 265 440 L 325 425" />
+          <path d="M 250 500 L 540 435" />
+          <path d="M 245 530 L 480 480" />
+        </g>
+      </g>
+      
+      <!-- Doc 3 layout -->
+      <g id="document3">
+        <path d="M 260 360 
+                 L 640 280 
+                 L 570 530 
+                 L 190 610 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+        <!-- Big red stamp / urgent -->
+        <circle cx="480" cy="400" r="40" fill="none" stroke="#ef4444" stroke-width="8" transform="scale(1, 0.7)" opacity="0.7" />
+        <g stroke="#94a3b8" stroke-width="8" stroke-linecap="round">
+          <path d="M 270 400 L 420 370" />
+          <path d="M 265 430 L 580 360" />
+          <path d="M 260 460 L 560 395" />
+          <path d="M 255 490 L 400 455" />
+          <path d="M 250 520 L 530 460" />
+        </g>
+      </g>
+    </defs>
+
+    <!-- The actual animated papers -->
+    <g class="doc-1">
+      <use href="#document" />
+    </g>
+    <g class="doc-2">
+      <use href="#document2" />
+    </g>
+    <g class="doc-3">
+      <use href="#document3" />
+    </g>
+  </g>
+
+  <!-- Tray Front and Left Walls -->
+  <!-- These draw over the papers to contain them visually -->
+  <g filter="url(#tray-3d)">
+    <!-- Back Wall (Vertical face) -->
+    <!-- Extrude from 220 330 -> 680 230 up -->
+    <path d="M 220 330 
+             L 680 230 
+             L 680 180 
+             L 220 280 Z" fill="url(#tray-light)" />
+    
+    <!-- Right Wall (Vertical face) -->
+    <!-- Extrude from 680 230 -> 600 550 up -->
+    <path d="M 680 230 
+             L 600 550 
+             L 600 500 
+             L 680 180 Z" fill="url(#tray-light)" />
+
+    <!-- Front Left Lip -->
+    <!-- The tray is open at the front, but has small corner stops so papers don't slide off empty -->
+    <!-- Stop 1: near 140 650 -->
+    <path d="M 140 650
+             L 240 625
+             L 240 595
+             L 140 620 Z" fill="url(#tray-dark)" />
+             
+    <!-- Stop 2: near 600 550 -->
+    <path d="M 500 575
+             L 600 550
+             L 600 500
+             L 500 525 Z" fill="url(#tray-dark)" />
+
+    <!-- Left Wall (Vertical face) -->
+    <path d="M 220 330 
+             L 140 650 
+             L 140 620 
+             L 220 280 Z" fill="#64748b" />
+             
+    <!-- Top edges of the walls for highlights -->
+    <!-- Back edge -->
+    <path d="M 220 280 L 680 180" fill="none" stroke="#f8fafc" stroke-width="4" />
+    <!-- Right edge -->
+    <path d="M 680 180 L 600 500" fill="none" stroke="#f8fafc" stroke-width="4" />
+    <!-- Left edge -->
+    <path d="M 220 280 L 140 620" fill="none" stroke="#cbd5e1" stroke-width="4" />
+    
+    <!-- Stop edges -->
+    <path d="M 140 620 L 240 595" fill="none" stroke="#94a3b8" stroke-width="4" />
+    <path d="M 500 525 L 600 500" fill="none" stroke="#cbd5e1" stroke-width="4" />
+  </g>
+
+</svg>

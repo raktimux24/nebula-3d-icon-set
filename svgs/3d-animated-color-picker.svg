@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <linearGradient id="glass-barrel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="#e2e8f0" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.6" />
+    </linearGradient>
+
+    <linearGradient id="rubber-bulb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="30%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="rainbow-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="25%" stop-color="#8b5cf6" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="75%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <clipPath id="barrel-clip">
+      <path d="M 370 300 L 430 300 L 420 500 C 420 520, 410 550, 400 580 C 390 550, 380 520, 380 500 Z" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .dropper-tool {
+      transform-origin: 400px 300px;
+      animation: dropperAction 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .bulb {
+      transform-origin: 400px 220px;
+      animation: squeezeBulb 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .liquid-fill {
+      transform-origin: 400px 600px;
+      animation: fillLiquid 6s ease-in-out infinite;
+    }
+
+    .color-swatch {
+      animation: popSwatch 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+    
+    .surface-ripple {
+      animation: surfaceRipple 6s infinite;
+      transform-origin: 400px 620px;
+    }
+
+    @keyframes dropperAction {
+      0%, 15% { transform: translateY(-150px) rotate(15deg); }
+      25%, 60% { transform: translateY(0px) rotate(0deg); } /* Descends to surface */
+      75%, 100% { transform: translateY(-150px) rotate(-15deg); } /* Ascends away */
+    }
+
+    @keyframes squeezeBulb {
+      0%, 30% { transform: scaleY(1); }
+      35%, 45% { transform: scaleY(0.7); } /* Squeezed on surface */
+      50%, 100% { transform: scaleY(1); } /* Released to suck up color */
+    }
+
+    @keyframes fillLiquid {
+      0%, 45% { transform: scaleY(0); opacity: 0; }
+      55%, 70% { transform: scaleY(1); opacity: 1; }
+      80%, 100% { transform: scaleY(1); opacity: 1; } /* Stats full */
+    }
+
+    @keyframes popSwatch {
+      0%, 65% { opacity: 0; transform: scale(0) translate(0, 0); }
+      75% { opacity: 1; transform: scale(1) translate(120px, -150px); }
+      90%, 100% { opacity: 1; transform: scale(1) translate(120px, -150px); }
+    }
+    
+    @keyframes surfaceRipple {
+       0%, 35% { transform: scale(0); opacity: 0; stroke-width: 6; }
+       40% { transform: scale(1); opacity: 1; stroke-width: 6; }
+       55%, 100% { transform: scale(3) rotateX(60deg); opacity: 0; stroke-width: 0; }
+    }
+  </style>
+
+  <!-- Colorful Surface -->
+  <g transform="translate(400, 620) scale(1, 0.5) rotate(45)" filter="url(#shadow-3d)">
+    <rect x="-200" y="-200" width="400" height="400" rx="40" fill="url(#rainbow-surface)" />
+    <!-- Center spot where we sample -->
+    <circle cx="0" cy="0" r="30" fill="#ffffff" opacity="0.2" />
+  </g>
+  
+  <circle cx="400" cy="620" r="40" fill="none" stroke="#fff" class="surface-ripple" />
+
+  <!-- Dropper Tool -->
+  <g class="dropper-tool">
+    <!-- Fluid inside barrel (clipped to barrel shape) -->
+    <g clip-path="url(#barrel-clip)">
+      <rect class="liquid-fill" x="375" y="350" width="50" height="230" fill="#8b5cf6" />
+      <path class="liquid-fill" d="M 375 350 C 375 340, 425 340, 425 350 Z" fill="#7c3aed" /> <!-- meniscus -->
+    </g>
+
+    <!-- Glass Barrel -->
+    <path d="M 370 300 L 430 300 L 420 500 C 420 520, 410 550, 400 580 C 390 550, 380 520, 380 500 Z" fill="url(#glass-barrel)" filter="url(#shadow-3d)" stroke="#ffffff" stroke-width="2" />
+    
+    <!-- Barrel Specular Highlight -->
+    <path d="M 380 300 L 390 300 L 385 500 C 385 520, 395 550, 398 570 C 394 540, 380 510, 380 500 Z" fill="#ffffff" />
+    <path d="M 420 300 L 410 300 L 413 450 Z" fill="#ffffff" opacity="0.5" />
+
+    <!-- Rubber Bulb Base ring -->
+    <rect x="365" y="280" width="70" height="20" rx="5" fill="#1e3a8a" filter="url(#shadow-3d)" />
+    <rect x="365" y="285" width="70" height="5" fill="#ffffff" opacity="0.3" />
+
+    <!-- Rubber Bulb -->
+    <g class="bulb" filter="url(#shadow-3d)">
+      <path d="M 370 280 C 350 200, 370 120, 400 120 C 430 120, 450 200, 430 280 Z" fill="url(#rubber-bulb)" />
+      <!-- Bulb Specular Highlight -->
+      <path d="M 380 270 C 365 210, 380 140, 400 130 C 400 130, 385 180, 390 270 Z" fill="#ffffff" opacity="0.4" />
+    </g>
+  </g>
+
+  <!-- Picked Color Swatch -->
+  <g class="color-swatch" filter="url(#shadow-3d)">
+    <path d="M 400 400 L 460 380 L 480 320 Z" fill="#ffffff" opacity="0.9" />
+    <circle cx="480" cy="320" r="40" fill="#ffffff" />
+    <circle cx="480" cy="320" r="30" fill="#8b5cf6" filter="url(#glow)" />
+    <!-- Hex code label -->
+    <rect x="440" y="370" width="80" height="24" rx="12" fill="#ffffff" />
+    <text x="480" y="386" font-family="monospace" font-weight="bold" font-size="14" fill="#334155" text-anchor="middle">#8b5cf6</text>
+  </g>
+
+</svg>

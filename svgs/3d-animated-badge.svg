@@ -1,0 +1,78 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .badge { animation: swing 4s ease-in-out infinite; transform-origin: 100px 30px; }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        .gleam { animation: shine 4s ease-in-out infinite; }
+        @keyframes shine {
+            0%, 40% { transform: translateX(-80px); opacity: 0; }
+            50% { transform: translateX(0); opacity: 0.8; }
+            60%, 100% { transform: translateX(80px); opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-swing 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-swing {
+            0%, 100% { transform: translateX(10px) scale(0.9); opacity: 0.4; }
+            50% { transform: translateX(-10px) scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <path id="ribbon" d="M 80 30 L 120 30 L 120 100 L 100 85 L 80 100 Z" />
+        <circle id="medal-base" cx="100" cy="110" r="40" />
+        <circle id="medal-inner" cx="100" cy="110" r="30" />
+        
+        <!-- The star icon inside the medal -->
+        <path id="star" d="M 100 85 L 105 102 L 122 102 L 108 112 L 114 128 L 100 118 L 86 128 L 92 112 L 78 102 L 95 102 Z" />
+
+        <linearGradient id="gold-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="50%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="ribbon-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#1D4ED8" />
+        </linearGradient>
+
+        <clipPath id="medal-clip">
+            <use href="#medal-base" />
+        </clipPath>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Pin Top -->
+    <rect x="75" y="25" width="50" height="10" rx="2" fill="#94A3B8" />
+
+    <g class="badge">
+        <!-- 3D Ribbon Extrusion -->
+        <use href="#ribbon" transform="translate(0,4)" fill="#1E3A8A" />
+        <use href="#ribbon" transform="translate(0,2)" fill="#1E40AF" />
+        <use href="#ribbon" fill="url(#ribbon-grad)" />
+
+        <path d="M 100 30 L 100 85" fill="none" stroke="#2563EB" stroke-width="2" />
+
+        <!-- 3D Medal Extrusion -->
+        <use href="#medal-base" transform="translate(0,6)" fill="#78350F" />
+        <use href="#medal-base" transform="translate(0,3)" fill="#B45309" />
+        <use href="#medal-base" fill="url(#gold-grad)" />
+        
+        <!-- Inner ring -->
+        <use href="#medal-inner" fill="none" stroke="#FEF08A" stroke-width="4" opacity="0.8" />
+        <use href="#medal-inner" fill="none" stroke="#B45309" stroke-width="2" transform="translate(0,2)" opacity="0.5" />
+
+        <!-- Central Star Extruded -->
+        <use href="#star" transform="translate(0,2)" fill="#D97706" />
+        <use href="#star" fill="#FEF08A" />
+
+        <!-- Shimmering Light across the medal -->
+        <g clip-path="url(#medal-clip)">
+            <rect class="gleam" x="80" y="60" width="15" height="100" fill="#FFFFFF" transform="skewX(-25)" opacity="0.6" />
+        </g>
+    </g>
+
+</svg>

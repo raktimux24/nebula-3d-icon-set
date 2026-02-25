@@ -1,0 +1,67 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .triangle { animation: rock-warning 2.5s ease-in-out infinite; transform-origin: 100px 140px; }
+        @keyframes rock-warning {
+            0%, 10% { transform: rotate(0deg); }
+            15% { transform: rotate(-10deg); }
+            25% { transform: rotate(8deg); }
+            35% { transform: rotate(-5deg); }
+            45% { transform: rotate(2deg); }
+            55%, 100% { transform: rotate(0deg); }
+        }
+
+        .exclamation { animation: pulse-exclamation 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes pulse-exclamation {
+            0%, 10% { fill: #B45309; filter: none; }
+            20%, 40% { fill: #FFFFFF; filter: drop-shadow(0 0 10px #FFFFFF); }
+            55%, 100% { fill: #B45309; filter: none; }
+        }
+
+        #base-shadow { animation: shadow-rock 2.5s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-rock {
+            0%, 55%, 100% { transform: scale(1) translateX(0); opacity: 0.5; }
+            15% { transform: scale(1.05) translateX(5px); opacity: 0.6; }
+            25% { transform: scale(0.95) translateX(-5px); opacity: 0.4; }
+            35% { transform: scale(1.02) translateX(3px); opacity: 0.55; }
+            45% { transform: scale(0.98) translateX(-2px); opacity: 0.45; }
+        }
+    </style>
+    <defs>
+        <path id="tri-bg" d="M 100 30 L 170 150 A 10 10 0 0 1 160 160 L 40 160 A 10 10 0 0 1 30 150 Z" stroke-linejoin="round" />
+
+        <linearGradient id="yellow-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE047" />
+            <stop offset="50%" stop-color="#EAB308" />
+            <stop offset="100%" stop-color="#A16207" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="triangle">
+        <!-- 3D Extrusion -->
+        <!-- Since SVG stroke-linejoin="round" doesn't easily translate to 3D offsets cleanly, we use path points with rx simulating -->
+        <use href="#tri-bg" transform="translate(0,8)" fill="#713F12" />
+        <use href="#tri-bg" transform="translate(0,4)" fill="#854D0E" />
+        
+        <!-- Front Face -->
+        <use href="#tri-bg" fill="url(#yellow-grad)" />
+
+        <!-- Exclamation Mark -->
+        <g class="exclamation">
+            <rect x="92" y="70" width="16" height="40" rx="8" />
+            <circle cx="100" cy="130" r="8" />
+        </g>
+
+        <!-- Reflection / Bevel overlay -->
+        <!-- A lighter triangle sliced at top -->
+        <path d="M 100 30 L 135 90 L 65 90 Z" fill="#FFFFFF" opacity="0.3" />
+        <use href="#tri-bg" fill="url(#metal-grad)" />
+    </g>
+</svg>

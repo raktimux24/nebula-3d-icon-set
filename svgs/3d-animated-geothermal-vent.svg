@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Heat rising from the vent */
+    .heat-wave {
+      stroke-dasharray: 20 15;
+      animation: riseUp 1.5s infinite linear;
+    }
+    @keyframes riseUp {
+      to { stroke-dashoffset: -35; }
+    }
+
+    /* Magma pulsing below */
+    .magma-pulse {
+      animation: pulseHeat 4s infinite alternate ease-in-out;
+    }
+    @keyframes pulseHeat {
+      0% { fill: #ef4444; filter: drop-shadow(0 0 5px #ef4444); }
+      50% { fill: #f97316; filter: drop-shadow(0 0 10px #f97316); transform: scale(1.02); }
+      100% { fill: #facc15; filter: drop-shadow(0 0 15px #facc15); transform: scale(1.05); }
+    }
+
+    /* Steam plumes emerging */
+    .steam {
+      animation: exhaustSteam 3s infinite ease-out;
+      opacity: 0;
+    }
+    .s2 { animation-delay: 1s; }
+    .s3 { animation-delay: 2s; }
+    
+    @keyframes exhaustSteam {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-80px) scale(2); opacity: 0; }
+    }
+
+    /* Pipe fluid movement */
+    .pipe-flow-down {
+      stroke-dasharray: 10 10;
+      animation: flowDown 1s infinite linear;
+    }
+    .pipe-flow-up {
+      stroke-dasharray: 10 10;
+      animation: flowUp 0.8s infinite linear;
+    }
+    @keyframes flowDown { to { stroke-dashoffset: 20; } }
+    @keyframes flowUp { to { stroke-dashoffset: -20; } }
+    
+    /* Small turbine spinning */
+    .turbine-spin {
+      transform-origin: center;
+      animation: spinBlade 1s infinite linear;
+    }
+    @keyframes spinBlade { 100% { transform: rotate(360deg); } }
+
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="700" rx="180" ry="50" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Isometric Earth Cross Section -->
+    <g filter="url(#shadow)">
+      
+      <!-- Top surface (ground) -->
+      <polygon points="200,350 400,250 600,350 400,450" fill="#4ade80" />
+      <polygon points="200,350 400,250 600,350 400,450" fill="none" stroke="#22c55e" stroke-width="4" />
+      
+      <!-- Left side (crust/mantle) -->
+      <polygon points="200,350 400,450 400,750 200,650" fill="#78350f" />
+      <polygon points="200,350 400,450 400,380 200,280" fill="#a16207" /> <!-- Topsoil -->
+      <polygon points="200,550 400,650 400,750 200,650" fill="#451a03" /> <!-- Deep rock -->
+
+      <!-- Right side (crust/mantle) -->
+      <polygon points="400,450 600,350 600,650 400,750" fill="#451a03" />
+      <polygon points="400,450 600,350 600,280 400,380" fill="#854d0e" /> <!-- Topsoil -->
+
+      <!-- Magma Chamber (Cutout at the bottom) -->
+      <g transform="translate(400, 680)">
+        <polygon points="0,50 -70,20 -70,-30 0,-60 70,-30 70,20" fill="#1c1917" />
+        <polygon points="0,40 -60,15 -60,-20 0,-50 60,-20 60,15" class="magma-pulse" style="transform-origin: 0px 0px;" />
+        
+        <!-- Rising heat waves from magma -->
+        <path d="M -30,-20 Q -40,-60 -20,-100" fill="none" stroke="#f97316" stroke-width="4" opacity="0.6" class="heat-wave" />
+        <path d="M 30,-20 Q 40,-60 20,-100" fill="none" stroke="#f97316" stroke-width="4" opacity="0.6" class="heat-wave" style="animation-delay: -0.5s;" />
+      </g>
+
+      <!-- Drilling Pipes intersecting magma chamber -->
+      
+      <!-- Cold water injection pipe (Blue) -->
+      <g transform="translate(350, 200)">
+        <polygon points="0,150 20,140 20,440 0,450" fill="#1e3a8a" />
+        <polygon points="20,140 30,145 30,445 20,440" fill="#1e40af" />
+        <line x1="15" y1="150" x2="15" y2="440" stroke="#bfdbfe" stroke-width="4" class="pipe-flow-down" />
+      </g>
+      
+      <!-- Hot steam extraction pipe (Red) -->
+      <g transform="translate(420, 200)">
+        <polygon points="0,150 20,140 20,410 0,420" fill="#dc2626" />
+        <polygon points="20,140 30,145 30,415 20,410" fill="#ef4444" />
+        <line x1="15" y1="410" x2="15" y2="150" stroke="#fca5a5" stroke-width="4" class="pipe-flow-up" />
+      </g>
+
+      <!-- Surface Plant / Generator Facility -->
+      <g transform="translate(400, 280)">
+        
+        <!-- Base Platform -->
+        <polygon points="-80,70 20,120 100,80 0,30" fill="#cbd5e1" />
+        <polygon points="-80,70 20,120 20,140 -80,90" fill="#64748b" />
+        <polygon points="20,120 100,80 100,100 20,140" fill="#475569" />
+
+        <!-- Generator Building -->
+        <polygon points="-50,40 10,70 10,-30 -50,-60" fill="#94a3b8" />
+        <polygon points="10,70 70,40 70,-60 10,-30" fill="#e2e8f0" />
+        <polygon points="-50,-60 10,-30 70,-60 10,-90" fill="#f1f5f9" />
+        
+        <!-- Cooling Tower on building -->
+        <g transform="translate(20, -50)">
+          <polygon points="-20,0 20,-20 30,0 -10,20" fill="#f8fafc" />
+          <polygon points="-10,20 30,0 30,-30 -10,-10" fill="#cbd5e1" />
+          <polygon points="-20,0 -10,20 -10,-10 -20,-30" fill="#94a3b8" />
+          <!-- Exhaust opening -->
+          <polygon points="-15,-25 -5,-5 25,-20 15,-40" fill="#1e293b" />
+          
+          <!-- Steam plumes exiting tower -->
+          <g fill="#fff">
+            <circle cx="5" cy="-30" r="10" class="steam" />
+            <circle cx="0" cy="-40" r="15" class="steam s2" />
+            <circle cx="10" cy="-50" r="12" class="steam s3" />
+          </g>
+        </g>
+
+        <!-- Turbine Housing (Side attached) -->
+        <g transform="translate(-40, 20)">
+          <polygon points="0,0 30,15 30,-15 0,-30" fill="#38bdf8" />
+          <polygon points="0,0 -20,-10 -20,-40 0,-30" fill="#0284c7" />
+          <polygon points="-20,-10 10,5 30,15 0,0" fill="#7dd3fc" />
+          <!-- Spinning symbol on casing -->
+          <g transform="translate(-10, -20)">
+            <ellipse cx="0" cy="0" rx="6" ry="12" fill="#0f172a" />
+            <g class="turbine-spin">
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#facc15" stroke-width="2" />
+              <line x1="-3" y1="0" x2="3" y2="0" stroke="#facc15" stroke-width="2" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Connecting Surface Pipes -->
+        <path d="M -50,70 L -40,30 L -10,45" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 20,70 L 30,30 L 0,15" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        
+      </g>
+      
+    </g>
+
+  </g>
+</svg>

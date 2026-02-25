@@ -1,0 +1,69 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .photo { 
+            animation: slide-photo 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; 
+            transform-origin: 100px 100px;
+        }
+        @keyframes slide-photo {
+            0%, 15% { transform: translateY(12px) scale(0.9) rotate(0deg); opacity: 0; }
+            25%, 35% { transform: translateY(-80px) scale(1) rotate(-4deg); opacity: 1; }
+            45%, 85% { transform: translateY(0) scale(1) rotate(6deg); opacity: 1; }
+            100% { transform: translateY(12px) scale(0.9) rotate(0deg); opacity: 0; }
+        }
+
+        .photo-shadow { 
+            animation: grow-shadow 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; 
+            transform-origin: 100px 180px;
+        }
+        @keyframes grow-shadow {
+            0%, 15% { transform: scale(0.6); opacity: 0; }
+            25%, 35% { transform: scale(0.8); opacity: 0.3; }
+            45%, 85% { transform: scale(1.1); opacity: 0.6; }
+            100% { transform: scale(0.6); opacity: 0; }
+        }
+    </style>
+    <defs>
+        <g id="frame">
+            <rect x="50" y="30" width="100" height="120" rx="8" />
+        </g>
+        <!-- Stack to show depth behind the main sliding photo -->
+        <g id="photo-stack">
+            <use href="#frame" transform="translate(-10, 10) rotate(-10 100 100)" fill="#64748B" />
+            <use href="#frame" transform="translate(10, 15) rotate(5 100 100)" fill="#475569" />
+            <rect x="40" y="40" width="100" height="120" rx="8" transform="rotate(-10 100 100)" fill="#F1F5F9" />
+            <rect x="60" y="45" width="100" height="120" rx="8" transform="rotate(5 100 100)" fill="#E2E8F0" />
+        </g>
+        
+        <clipPath id="inner-pic">
+            <rect x="58" y="38" width="84" height="80" rx="4" />
+        </clipPath>
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse class="photo-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+    
+    <!-- Static Stack -->
+    <use href="#photo-stack" />
+
+    <!-- Animated main photo -->
+    <g class="photo">
+        <!-- 3D Frame Frame -->
+        <use href="#frame" transform="translate(0,6)" fill="#475569" />
+        <use href="#frame" fill="#FFFFFF" />
+        <use href="#frame" fill="url(#metal-grad)" />
+        
+        <!-- Inside Picture Elements -->
+        <g clip-path="url(#inner-pic)">
+            <rect x="58" y="38" width="84" height="80" fill="#0EA5E9" opacity="0.8" />
+            <circle cx="120" cy="60" r="14" fill="#FBBF24" />
+            <polygon points="40,120 100,60 160,120" fill="#3B82F6" opacity="0.9" />
+            <polygon points="100,120 140,80 180,120" fill="#1D4ED8" />
+        </g>
+    </g>
+
+</svg>

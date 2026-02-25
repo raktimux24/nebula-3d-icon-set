@@ -1,0 +1,67 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .pencil-move { animation: write 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        @keyframes write {
+            0% { transform: translate(-30px, -20px) rotate(-10deg); opacity: 0; }
+            10% { transform: translate(-30px, -20px) rotate(0deg); opacity: 1; }
+            30% { transform: translate(10px, 0px) rotate(5deg); }
+            50% { transform: translate(-10px, 10px) rotate(-5deg); }
+            70% { transform: translate(40px, -10px) rotate(5deg); }
+            90% { transform: translate(40px, -10px) rotate(0deg); opacity: 1; }
+            100% { transform: translate(60px, -30px) rotate(10deg); opacity: 0; }
+        }
+
+        .scribble { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw-line 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        @keyframes draw-line {
+            0%, 10% { stroke-dashoffset: 200; opacity: 1; }
+            70%, 90% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+    </style>
+    <defs>
+        <g id="pencil">
+            <!-- Pencil Body (Rotated to point roughly down-left) -->
+            <g transform="translate(100, 100) rotate(45) translate(-100, -100)">
+                <!-- Eraser -->
+                <rect x="80" y="30" width="40" height="20" rx="4" fill="#F43F5E" />
+                <rect x="85" y="30" width="10" height="20" fill="#E11D48" opacity="0.5" />
+                <!-- Metal Band -->
+                <rect x="80" y="50" width="40" height="15" fill="#94A3B8" />
+                <line x1="90" y1="50" x2="90" y2="65" stroke="#CBD5E1" stroke-width="4" />
+                <line x1="110" y1="50" x2="110" y2="65" stroke="#64748B" stroke-width="4" />
+                <!-- Yellow Wood Shaft -->
+                <rect x="80" y="65" width="40" height="70" fill="#F59E0B" />
+                <rect x="95" y="65" width="10" height="70" fill="#FDE047" opacity="0.6" />
+                <rect x="115" y="65" width="5" height="70" fill="#D97706" opacity="0.6" />
+                <!-- Wood Tip -->
+                <polygon points="80,135 120,135 100,165" fill="#FCD34D" />
+                <polygon points="95,135 105,135 100,165" fill="#FEF08A" opacity="0.6" />
+                <!-- Lead -->
+                <polygon points="95,158 105,158 100,165" fill="#1E293B" />
+            </g>
+        </g>
+
+        <!-- 3D Extrusion Gradient -->
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.3" />
+        </linearGradient>
+    </defs>
+    
+    <!-- Drawn line on the background -->
+    <path class="scribble" d="M 60 140 Q 80 120 100 150 T 140 130" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" />
+
+    <g class="pencil-move">
+        <!-- Drop Shadow for 3D realism -->
+        <use href="#pencil" transform="translate(10, 20) scale(0.95)" opacity="0.3" />
+
+        <!-- 3D Depth Layer (Offset) -->
+        <use href="#pencil" transform="translate(-2, 2)" fill="url(#metal-grad)" />
+
+        <use href="#pencil" />
+        
+        <use href="#pencil" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

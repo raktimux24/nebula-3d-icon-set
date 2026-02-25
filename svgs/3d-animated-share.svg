@@ -1,0 +1,69 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .node { animation: float 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .pulse { animation: flow 3s ease-in-out infinite; stroke-dasharray: 100; stroke-dashoffset: 100; }
+        @keyframes flow {
+            0%, 20% { stroke-dashoffset: 100; opacity: 1; }
+            40%, 80% { stroke-dashoffset: 0; opacity: 1; }
+            90%, 100% { stroke-dashoffset: -100; opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-float 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-float {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(0.9); opacity: 0.3; }
+        }
+    </style>
+    <defs>
+        <circle id="dot" cx="0" cy="0" r="16" />
+        
+        <linearGradient id="metal-grad" x1="-20" y1="-20" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="node">
+        <!-- Connecting Lines (Thick 3D style) -->
+        <!-- Shadow lines -->
+        <line x1="60" y1="100" x2="140" y2="60" stroke="#475569" stroke-width="12" stroke-linecap="round" transform="translate(0,4)" />
+        <line x1="60" y1="100" x2="140" y2="140" stroke="#475569" stroke-width="12" stroke-linecap="round" transform="translate(0,4)" />
+        <!-- Main lines -->
+        <line x1="60" y1="100" x2="140" y2="60" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" />
+        <line x1="60" y1="100" x2="140" y2="140" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" />
+
+        <!-- Pulsing Energy Paths on lines -->
+        <!-- Center to Top Right -->
+        <path class="pulse" d="M 60 100 L 140 60" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" />
+        <!-- Center to Bottom Right -->
+        <path class="pulse" d="M 60 100 L 140 140" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Nodes 3D Effect -->
+        <g id="nodes-depth" transform="translate(0,4)" fill="#0369A1">
+            <use href="#dot" x="60" y="100" />
+            <use href="#dot" x="140" y="60" />
+            <use href="#dot" x="140" y="140" />
+        </g>
+        
+        <g id="nodes-top" fill="#0EA5E9">
+            <use href="#dot" x="60" y="100" />
+            <use href="#dot" x="140" y="60" />
+            <use href="#dot" x="140" y="140" />
+        </g>
+        
+        <g id="nodes-gloss" fill="url(#metal-grad)">
+            <use href="#dot" x="60" y="100" />
+            <use href="#dot" x="140" y="60" />
+            <use href="#dot" x="140" y="140" />
+        </g>
+    </g>
+
+</svg>

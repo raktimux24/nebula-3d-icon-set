@@ -1,0 +1,74 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .camera { animation: recoil 3s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes recoil {
+            0%, 5%, 95%, 100% { transform: scale(1) rotate(0deg); }
+            10% { transform: scale(0.98) rotate(-4deg); }
+            20% { transform: scale(1.02) rotate(2deg); }
+            30% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .flash { animation: flash-burst 3s ease-in-out infinite; transform-origin: 60px 50px; opacity: 0; }
+        @keyframes flash-burst {
+            0%, 5%, 15%, 100% { opacity: 0; transform: scale(0); }
+            7% { opacity: 1; transform: scale(2.5); }
+            10% { opacity: 0.8; transform: scale(1.5); }
+        }
+
+        #base-shadow { animation: shadow-recoil 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-recoil {
+            0%, 5%, 95%, 100% { transform: scale(1); opacity: 0.5; }
+            10% { transform: scale(0.95); opacity: 0.4; }
+            30% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <g id="cam-body">
+            <!-- Main Body -->
+            <rect x="40" y="60" width="120" height="80" rx="16" />
+            <!-- Flash Bump -->
+            <rect x="50" y="45" width="40" height="20" rx="8" />
+            <!-- Viewfinder Bump -->
+            <rect x="130" y="50" width="20" height="10" rx="4" />
+        </g>
+        <g id="lens">
+            <circle cx="100" cy="100" r="32" />
+        </g>
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="camera">
+        <!-- Body 3D Extrusion -->
+        <use href="#cam-body" transform="translate(0,12)" fill="#1E293B" color="#1E293B" />
+        <use href="#cam-body" transform="translate(0,6)" fill="#475569" color="#475569" />
+        <use href="#cam-body" fill="#94A3B8" color="#94A3B8" />
+        <use href="#cam-body" fill="url(#metal-grad)" color="url(#metal-grad)" />
+        <rect x="40" y="60" width="120" height="80" rx="16" fill="#334155" opacity="0.6" />
+
+        <!-- Lens 3D Extrusion -->
+        <use href="#lens" fill="#1E293B" color="#1E293B" />
+        <circle cx="100" cy="100" r="36" fill="none" stroke="#475569" stroke-width="6" />
+        <circle cx="100" cy="100" r="34" fill="#0F172A" />
+        <circle cx="100" cy="100" r="28" fill="#1E293B" />
+        
+        <!-- Lens Glare -->
+        <path d="M 80 85 Q 100 70 115 85" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+        <circle cx="100" cy="100" r="14" fill="#020617" />
+        <circle cx="105" cy="95" r="4" fill="#FFFFFF" opacity="0.8" />
+
+        <!-- Flash Effect -->
+        <circle cx="70" cy="55" r="4" fill="#E2E8F0" />
+        <!-- Huge Starburst -->
+        <g class="flash">
+            <path d="M 70 20 L 73 50 L 100 55 L 73 60 L 70 90 L 67 60 L 40 55 L 67 50 Z" fill="#FFFFFF" opacity="0.9" />
+            <circle cx="70" cy="55" r="15" fill="#FFFFFF" opacity="0.8" />
+        </g>
+    </g>
+
+</svg>

@@ -1,0 +1,61 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .circle { animation: pulse-circle 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 100px; }
+        @keyframes pulse-circle {
+            0%, 20% { transform: scale(0.9); filter: drop-shadow(0 0 0px #22C55E); }
+            30% { transform: scale(1.05); filter: drop-shadow(0 0 15px #4ADE80); }
+            50%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #22C55E); }
+        }
+
+        .check-path { 
+            stroke-dasharray: 100; 
+            stroke-dashoffset: 100; 
+            animation: draw-check 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; 
+        }
+        @keyframes draw-check {
+            0%, 10% { stroke-dashoffset: 100; }
+            30%, 80% { stroke-dashoffset: 0; }
+            90%, 100% { stroke-dashoffset: -100; }
+        }
+
+        #base-shadow { animation: shadow-pulse 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pulse {
+            0%, 20% { transform: scale(0.9); opacity: 0.4; }
+            30% { transform: scale(1.1); opacity: 0.6; }
+            50%, 100% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <circle id="base-bg" cx="100" cy="100" r="60" />
+
+        <linearGradient id="green-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4ADE80" />
+            <stop offset="50%" stop-color="#16A34A" />
+            <stop offset="100%" stop-color="#14532D" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="circle">
+        <!-- 3D Extrusion -->
+        <use href="#base-bg" transform="translate(0,6)" fill="#064E3B" />
+        <use href="#base-bg" transform="translate(0,3)" fill="#14532D" />
+        
+        <!-- Front Face -->
+        <use href="#base-bg" fill="url(#green-grad)" />
+
+        <!-- Checkmark Line -->
+        <path class="check-path" d="M 70 100 L 90 120 L 135 75" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Reflection / Bevel overlay -->
+        <path d="M 50 60 A 50 50 0 0 1 150 60 A 60 60 0 0 0 50 60 Z" fill="#FFFFFF" opacity="0.3" />
+        <use href="#base-bg" fill="url(#metal-grad)" />
+    </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .note { animation: hop 1.5s cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate; transform-origin: 100px 140px; }
+        @keyframes hop {
+            0% { transform: translateY(0) scale(1.05, 0.9); }
+            100% { transform: translateY(-40px) scale(0.95, 1.05) rotate(15deg); }
+        }
+        
+        .sparkle { animation: float-away 3s linear infinite; opacity: 0; transform-origin: 100px 100px; }
+        .s1 { animation-delay: 0.2s; }
+        .s2 { animation-delay: 1.5s; }
+        
+        @keyframes float-away {
+            0% { transform: translate(0, 0) scale(0.5) rotate(-10deg); opacity: 0; }
+            20% { transform: translate(-20px, -20px) scale(1) rotate(-20deg); opacity: 0.8; }
+            80% { transform: translate(-40px, -60px) scale(1.2) rotate(-40deg); opacity: 0; }
+            100% { transform: translate(-40px, -60px) scale(1.2) rotate(-40deg); opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-hop 1.5s cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate; transform-origin: 100px 180px; }
+        @keyframes shadow-hop {
+            0% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(0.7) translateX(10px); opacity: 0.3; }
+        }
+    </style>
+    <defs>
+        <g id="music-note">
+            <!-- Stem and Flag -->
+            <path d="M 124 135 L 124 50 Q 124 40 134 40 C 150 40, 160 55, 160 70 A 10 10 0 0 1 145 75 C 145 65, 140 55, 134 55 L 134 110" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Head -->
+            <ellipse cx="100" cy="135" rx="26" ry="18" fill="currentColor" transform="rotate(-15 100 135)" />
+        </g>
+        
+        <g id="sparkle">
+            <!-- Mini Note -->
+            <path d="M 80 80 L 80 50 Q 80 47 83 47 C 90 47, 95 53, 95 60" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" />
+            <circle cx="72" cy="80" r="10" fill="#FBBF24" />
+        </g>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="106" cy="180" rx="40" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Sparkles -->
+    <use href="#sparkle" class="sparkle s1" />
+    <use href="#sparkle" class="sparkle s2" />
+
+    <g class="note">
+        <use href="#music-note" transform="translate(0,6)" fill="#475569" color="#475569" />
+        <use href="#music-note" fill="#94A3B8" color="#94A3B8" />
+        <use href="#music-note" fill="url(#metal-grad)" color="url(#metal-grad)" />
+        <!-- Glossy highlight on the sphere head -->
+        <ellipse cx="94" cy="126" rx="8" ry="4" fill="#FFFFFF" opacity="0.6" transform="rotate(-15 94 126)" />
+    </g>
+
+</svg>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .tag { animation: swing 4s ease-in-out infinite; transform-origin: 100px 30px; }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .dollar { animation: flash 4s ease-in-out infinite; }
+        @keyframes flash {
+            0%, 40%, 60%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); fill: #FBBF24; }
+        }
+
+        #base-shadow { animation: shadow-swing 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-swing {
+            0%, 100% { transform: translateX(10px) scale(0.9); opacity: 0.4; }
+            50% { transform: translateX(-10px) scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <!-- The tag shape -->
+        <path id="tag-shape" d="M 85 50 L 115 50 L 140 85 L 140 160 A 10 10 0 0 1 130 170 L 70 170 A 10 10 0 0 1 60 160 L 60 85 Z" />
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Static top ring representing hook point -->
+    <ellipse cx="100" cy="30" rx="15" ry="5" fill="none" stroke="#94A3B8" stroke-width="4" />
+
+    <g class="tag">
+        <!-- String connecting tag to hook -->
+        <path d="M 100 35 L 100 65" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+        
+        <!-- Tag 3D Extrusion -->
+        <use href="#tag-shape" transform="translate(0,6)" fill="#B91C1C" />
+        <use href="#tag-shape" transform="translate(0,3)" fill="#E11D48" />
+        <use href="#tag-shape" fill="#F43F5E" />
+        <use href="#tag-shape" fill="url(#metal-grad)" />
+
+        <!-- Hole -->
+        <circle cx="100" cy="65" r="8" fill="#1E293B" />
+        <circle cx="100" cy="65" r="12" fill="none" stroke="#FDA4AF" stroke-width="2" />
+
+        <!-- Flashing Dollar Sign inside a circle -->
+        <circle cx="100" cy="120" r="24" fill="#BE123C" />
+        <text class="dollar" x="100" y="132" font-family="sans-serif" font-weight="bold" font-size="34" fill="#FFFFFF" text-anchor="middle" transform-origin="100px 120px">$</text>
+    </g>
+
+</svg>

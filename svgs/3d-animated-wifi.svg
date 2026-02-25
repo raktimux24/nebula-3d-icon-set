@@ -1,0 +1,107 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base 3D Filter for Dot and Arcs -->
+    <filter id="base-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="15" flood-color="#000000" flood-opacity="0.5" />
+      <feDropShadow dx="0" dy="-3" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.3" />
+    </filter>
+
+    <!-- Neon Glow Filter -->
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#38bdf8" flood-opacity="0.7" result="glow1" />
+      <feDropShadow dx="0" dy="0" stdDeviation="20" flood-color="#0ea5e9" flood-opacity="0.5" result="glow2" />
+      <!-- Inner top highlight -->
+      <feDropShadow dx="0" dy="-2" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+      <feMerge>
+        <feMergeNode in="glow2" />
+        <feMergeNode in="glow1" />
+        <feMergeNode in="highlight" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Checkered Gradients for 3D effect -->
+    <linearGradient id="dot-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+
+    <!-- Arc Gradients -->
+    <linearGradient id="arc-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="50%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Transform origin at the center of the dot (400, 550) */
+    .arc {
+      transform-origin: 400px 550px;
+      fill: none;
+      stroke: url(#arc-grad);
+      stroke-width: 45;
+      stroke-linecap: round;
+      filter: url(#neon-glow);
+    }
+    
+    .dot {
+      transform-origin: 400px 550px;
+      fill: url(#dot-grad);
+      filter: url(#neon-glow);
+      animation: dotPulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .arc-1 { animation: ripple1 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .arc-2 { animation: ripple2 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .arc-3 { animation: ripple3 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes dotPulse {
+      0%, 40% { transform: scale(1); opacity: 0.8; }
+      10% { transform: scale(1.15); opacity: 1; }
+      20% { transform: scale(0.95); opacity: 0.9; }
+      30% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    @keyframes ripple1 {
+      0%, 5% { opacity: 0; transform: scale(0.5) translateY(20px); }
+      15% { opacity: 1; transform: scale(1) translateY(0); }
+      25%, 35% { opacity: 1; transform: scale(1) translateY(0); }
+      45%, 100% { opacity: 0; transform: scale(1.1) translateY(-5px); }
+    }
+
+    @keyframes ripple2 {
+      0%, 20% { opacity: 0; transform: scale(0.7) translateY(20px); }
+      30% { opacity: 1; transform: scale(1) translateY(0); }
+      40%, 50% { opacity: 1; transform: scale(1) translateY(0); }
+      60%, 100% { opacity: 0; transform: scale(1.1) translateY(-5px); }
+    }
+
+    @keyframes ripple3 {
+      0%, 35% { opacity: 0; transform: scale(0.8) translateY(20px); }
+      45% { opacity: 1; transform: scale(1) translateY(0); }
+      55%, 65% { opacity: 1; transform: scale(1) translateY(0); }
+      75%, 100% { opacity: 0; transform: scale(1.1) translateY(-5px); }
+    }
+  </style>
+
+  <g filter="url(#base-3d)">
+    <!-- Arc 3 (Outer) - r=260 -->
+    <!-- M(400-260*sin45) (550-260*cos45) = 216 366 -->
+    <!-- A 260 260 0 0 1 584 366 -->
+    <path class="arc arc-3" d="M 216 366 A 260 260 0 0 1 584 366" />
+
+    <!-- Arc 2 (Middle) - r=180 -->
+    <!-- M(400-180*sin45) (550-180*cos45) = 273 423 -->
+    <path class="arc arc-2" d="M 273 423 A 180 180 0 0 1 527 423" />
+
+    <!-- Arc 1 (Inner) - r=100 -->
+    <!-- M(400-100*sin45) (550-100*cos45) = 329 479 -->
+    <path class="arc arc-1" d="M 329 479 A 100 100 0 0 1 471 479" />
+
+    <!-- Base Dot -->
+    <circle class="dot" cx="400" cy="550" r="45" />
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .bolt { animation: strike 3s ease-out infinite; transform-origin: 100px 100px; }
+        @keyframes strike {
+            0%, 5% { transform: scale(1.1); fill: #FFFFFF; filter: drop-shadow(0 0 20px #FDE047); opacity: 1; }
+            10% { transform: scale(1); fill: url(#yellow-grad); filter: drop-shadow(0 0 5px #FDE047); opacity: 1; }
+            80% { opacity: 1; transform: scale(1); }
+            90%, 100% { opacity: 0; transform: scale(1); }
+        }
+
+        .secondary-bolt { stroke-dasharray: 100; stroke-dashoffset: 100; animation: strike-arc 3s ease-out infinite; }
+        @keyframes strike-arc {
+            0%, 12% { stroke-dashoffset: 100; opacity: 1; }
+            15% { stroke-dashoffset: 0; opacity: 1; }
+            30%, 100% { opacity: 0; }
+        }
+
+        .cloud { animation: cloud-float 3s ease-in-out infinite; transform-origin: 100px 60px; }
+        @keyframes cloud-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        #base-shadow { animation: shadow-flash 3s ease-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-flash {
+            0%, 5% { transform: scale(1.1); opacity: 0.7; }
+            10%, 80% { transform: scale(1); opacity: 0.5; }
+            90%, 100% { transform: scale(1); opacity: 0; }
+        }
+    </style>
+    <defs>
+        <!-- The Main Lightning Bolt -->
+        <polygon id="bolt-shape" points="110,40 60,110 95,110 85,170 140,90 105,90" />
+
+        <!-- Cloud shape -->
+        <path id="cloud" d="M 70 70 A 25 25 0 0 1 100 40 A 30 30 0 0 1 145 65 A 20 20 0 0 1 140 100 L 60 100 A 20 20 0 0 1 70 70 Z" />
+
+        <linearGradient id="yellow-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="30%" stop-color="#FEF08A" />
+            <stop offset="100%" stop-color="#EAB308" />
+        </linearGradient>
+
+        <linearGradient id="cloud-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#94A3B8" />
+            <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="40" ry="10" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- 3D Cloud Base (Static or floating) -->
+    <g class="cloud">
+        <use href="#cloud" transform="translate(0,6)" fill="#1E293B" />
+        <use href="#cloud" transform="translate(0,3)" fill="#334155" />
+        <use href="#cloud" fill="url(#cloud-grad)" />
+        <use href="#cloud" fill="url(#metal-grad)" />
+    </g>
+
+    <!-- 3D Lightning Bolt -->
+    <g class="bolt">
+        <use href="#bolt-shape" transform="translate(0,6)" fill="#713F12" />
+        <use href="#bolt-shape" transform="translate(0,3)" fill="#A16207" />
+        
+        <!-- Front Face -->
+        <use href="#bolt-shape" /> <!-- Coloring is handled by CSS animation for the flash -->
+        
+        <!-- Extrusion Highlight -->
+        <use href="#bolt-shape" fill="url(#metal-grad)" />
+    </g>
+
+    <!-- Secondary Arc -->
+    <!-- Starts from the knee of the bolt -->
+    <path class="secondary-bolt" d="M 130 95 L 160 85 L 150 120" fill="none" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="secondary-bolt" d="M 70 115 L 40 105 L 50 140" fill="none" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+</svg>

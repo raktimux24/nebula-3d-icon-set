@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- Space Background -->
+    <radialGradient id="bgSpace" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="60%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <!-- Metallic Body Gradients -->
+    <linearGradient id="bodyTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="bodyFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    
+    <!-- Gold Foil Gradients -->
+    <linearGradient id="foilTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="foilFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+
+    <!-- Solar Panel Gradients -->
+    <linearGradient id="panelBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="panelFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+
+    <!-- Signal Glow -->
+    <radialGradient id="signalGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.8)"/>
+      <stop offset="50%" stop-color="rgba(56, 189, 248, 0.4)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="neon-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="drop-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="40" stdDeviation="25" flood-color="#000" flood-opacity="0.9" />
+    </filter>
+
+    <pattern id="solar-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 20 0 L 20 20 L 0 20 Z" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+      <path d="M 0 10 L 20 10 M 10 0 L 10 20" stroke="#0284c7" stroke-width="0.5" opacity="0.5"/>
+    </pattern>
+
+    <!-- Solar Panel Template -->
+    <g id="solar-panel">
+      <!-- Base structure -->
+      <path d="M 0 -80 L 160 -80 L 160 80 L 0 80 Z" fill="url(#panelBase)" />
+      <!-- Grid overlay -->
+      <path d="M 0 -80 L 160 -80 L 160 80 L 0 80 Z" fill="url(#solar-grid)" />
+      <!-- Edges -->
+      <path d="M 0 80 L 160 80 L 160 85 L 0 85 Z" fill="url(#panelFront)" />
+      <path d="M 160 -80 L 165 -80 L 165 80 L 160 80 Z" fill="url(#panelRight)" />
+      <!-- Frame highlight -->
+      <path d="M 0 -80 L 160 -80 L 160 80 L 0 80 Z" fill="none" stroke="#7dd3fc" stroke-width="2" />
+    </g>
+  </defs>
+
+  <style>
+    .stage {
+      transform-origin: 400px 300px;
+      animation: orbit-float 8s ease-in-out infinite alternate;
+    }
+    .iso-scene {
+      transform-origin: 400px 300px;
+      transform: translateY(20px) rotateX(60deg) rotateZ(45deg);
+      
+    }
+
+    .signal-ring {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 4;
+      opacity: 0;
+      animation: broadcast 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+    }
+    .signal-ring-2 {
+      animation: broadcast 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite 1s;
+    }
+    .signal-ring-3 {
+      animation: broadcast 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite 2s;
+    }
+
+    .blink-light-red {
+      animation: blink 1.5s step-end infinite;
+    }
+    .blink-light-green {
+      animation: blink 1s step-end infinite 0.5s;
+    }
+
+    .star {
+      animation: twinkle 4s ease-in-out infinite;
+    }
+    .star-fast {
+      animation: twinkle 2s ease-in-out infinite 1s;
+    }
+
+    @keyframes orbit-float {
+      0% { transform: translateY(0px) rotateZ(-1deg); }
+      100% { transform: translateY(-30px) rotateZ(1deg); }
+    }
+    @keyframes broadcast {
+      0% { r: 0px; opacity: 1; stroke-width: 6; transform: translate(-61.2px, -61.2px); }
+      100% { r: 150px; opacity: 0; stroke-width: 1; transform: translate(-244.9px, -244.9px); }
+    }
+    @keyframes blink {
+      0%, 40% { opacity: 1; filter: url(#neon-blue); }
+      50%, 90% { opacity: 0.2; filter: none; }
+      100% { opacity: 1; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+  </style>
+
+  <rect width="800" height="600" fill="url(#bgSpace)" />
+
+  <!-- Background Stars -->
+  <g fill="#fff">
+    <circle cx="100" cy="150" r="1.5" class="star" />
+    <circle cx="250" cy="80" r="2" class="star-fast" />
+    <circle cx="650" cy="200" r="1" class="star" style="animation-delay: 2s;" />
+    <circle cx="700" cy="450" r="2" class="star-fast" />
+    <circle cx="150" cy="400" r="1.5" class="star" style="animation-delay: 1s;" />
+  </g>
+
+  <g class="stage">
+    <g class="iso-scene" filter="url(#drop-shadow)">
+      
+      <!-- Right Solar Panel Offset (X-axis extension) -->
+      <g transform="translate(60, 0)">
+        <!-- Arm extension -->
+        <path d="M 0 -10 L 40 -10 L 40 10 L 0 10 Z" fill="url(#bodyTop)" />
+        <path d="M 0 10 L 40 10 L 40 20 L 0 20 Z" fill="url(#bodyFront)" />
+        <!-- Actual Panel Array -->
+        <g transform="translate(40, 0)">
+          <use href="#solar-panel" />
+        </g>
+      </g>
+
+      <!-- Left Solar Panel Offset (-X-axis extension) -->
+      <!-- We flip it horizontally relative to the body by translating and then modifying its draw direction or mirroring using rotation -->
+      <!-- But we can just use the same panel flipped -->
+      <g transform="translate(-60, 0) scale(-1, 1)">
+        <!-- Arm extension -->
+        <path d="M 0 -10 L 40 -10 L 40 10 L 0 10 Z" fill="url(#bodyTop)" />
+        <path d="M 0 10 L 40 10 L 40 20 L 0 20 Z" fill="url(#bodyFront)" />
+        <!-- Actual Panel Array -->
+        <g transform="translate(40, 0)">
+          <use href="#solar-panel" />
+        </g>
+      </g>
+
+      <!-- Main Central Satellite Body -->
+      <g>
+        <!-- Gold Foil Lower Base (Hexagon/Cylinder approximation) -->
+        <g transform="translate(0, 0)">
+          <path d="M -40 -40 L 40 -40 L 40 40 L -40 40 Z" fill="url(#foilTop)" />
+          <path d="M -40 40 L 40 40 L 40 60 L -40 60 Z" fill="url(#foilFront)" />
+          <path d="M 40 -40 L 60 -40 L 60 40 L 40 40 Z" fill="url(#foilTop)" /> <!-- using foilTop for right side -->
+          <!-- Detailed foil grid lines -->
+          <path d="M -40 45 L 40 45 M -40 50 L 40 50 M -40 55 L 40 55" stroke="#78350f" stroke-width="1" />
+        </g>
+
+        <!-- Main Metallic Cylinder Stack -->
+        <g transform="translate(0, 0)">
+          <!-- We draw it as a block to fit the isometric style easily, or a circle projected. Let's use an extruded circle (ellipse) -->
+          <!-- Cylinder Base -->
+          <ellipse cx="0" cy="0" rx="30" ry="30" fill="url(#bodyTop)" transform="translate(-73.5px, -73.5px)" />
+          <!-- Cylinder Wall -->
+          <path d="M -30 0 C -30 16.5 0 30 30 30 L 30 -60 C 30 -43.5 0 -30 -30 -30 Z" fill="url(#bodyFront)" />
+          <!-- Cylinder Top -->
+          <ellipse cx="0" cy="-60" rx="30" ry="30" fill="url(#bodyTop)" />
+          
+          <path d="M -30 -10 C -30 6.5 0 20 30 20" stroke="#cbd5e1" stroke-width="2" fill="none" />
+          <path d="M -30 -30 C -30 -13.5 0 0 30 0" stroke="#cbd5e1" stroke-width="2" fill="none" />
+          <path d="M -30 -50 C -30 -33.5 0 -20 30 -20" stroke="#cbd5e1" stroke-width="2" fill="none" />
+
+          <!-- Blinking Lights -->
+          <circle cx="0" cy="-10" r="3" fill="#ef4444" class="blink-light-red" />
+          <circle cx="15" cy="-30" r="2.5" fill="#10b981" class="blink-light-green" />
+        </g>
+      </g>
+
+      <!-- Satellite Dish / Antenna -->
+      <g transform="translate(0, -60)">
+        <!-- Dish Stem -->
+        <path d="M -5 -30 L 5 -30 L 5 0 L -5 0 Z" fill="url(#bodyTop)" />
+        <path d="M -5 0 L 5 0 L 5 10 L -5 10 Z" fill="#475569" />
+
+        <!-- Dish Bowl (Angled to face top-right Z) -->
+        <!-- In an isometric view, a circle flipped up flat and rotated looks like an ellipse -->
+        <g transform="translate(0, -30) rotate(-20)">
+          <ellipse cx="0" cy="0" rx="40" ry="20" fill="url(#bodyTop)" />
+          <!-- Inner dish bowl -->
+          <ellipse cx="0" cy="-5" rx="35" ry="15" fill="#334155" />
+          <!-- Center Antenna Spike -->
+          <path d="M -2 -5 L 2 -5 L 0 -25 Z" fill="#94a3b8" />
+          <!-- Neon center node -->
+          <circle cx="0" cy="-25" r="3" fill="#38bdf8" filter="url(#neon-blue)" />
+          
+          <!-- Transmitting Signals (3D Circles radiating outwards) -->
+          <circle cx="0" cy="-25" r="0" class="signal-ring" filter="url(#neon-blue)" />
+          <circle cx="0" cy="-25" r="0" class="signal-ring signal-ring-2" filter="url(#neon-blue)" />
+          <circle cx="0" cy="-25" r="0" class="signal-ring signal-ring-3" filter="url(#neon-blue)" />
+        </g>
+      </g>
+      
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .speaker-body { animation: vibe 2s ease-in-out infinite; transform-origin: 75px 100px; }
+        @keyframes vibe {
+            0%, 100% { transform: scale(1) translateX(0); }
+            50% { transform: scale(1.02) translateX(-2px); }
+        }
+        
+        .wave { opacity: 0; animation: wave-emit 2s linear infinite; transform-origin: 100px 100px; }
+        .w1 { animation-delay: 0s; }
+        .w2 { animation-delay: 0.2s; }
+        .w3 { animation-delay: 0.4s; }
+        
+        @keyframes wave-emit {
+            0% { transform: scale(0.8) translateX(-10px); opacity: 0; }
+            10% { opacity: 1; }
+            40% { transform: scale(1.1) translateX(10px); opacity: 0.8; }
+            70% { transform: scale(1.3) translateX(25px); opacity: 0; }
+            100% { transform: scale(1.3) translateX(25px); opacity: 0; }
+        }
+        
+        #base-shadow { animation: shadow-vibe 2s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-vibe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+    <defs>
+        <path id="speaker" d="M 75 60 L 45 80 L 45 120 L 75 140 L 115 160 Q 120 160 120 155 L 120 45 Q 120 40 115 40 Z" stroke-linejoin="round"/>
+        
+        <path id="arc1" d="M 135 75 Q 150 100 135 125" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+        <path id="arc2" d="M 155 60 Q 180 100 155 140" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+        <path id="arc3" d="M 175 45 Q 210 100 175 155" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="speaker-body">
+        <use href="#speaker" transform="translate(0,12)" fill="#1E293B" stroke="#1E293B" stroke-width="8"/>
+        <use href="#speaker" transform="translate(0,6)" fill="#475569" stroke="#475569" stroke-width="8"/>
+        <use href="#speaker" fill="#94A3B8" stroke="#94A3B8" stroke-width="8"/>
+        <use href="#speaker" fill="url(#metal-grad)" stroke="url(#metal-grad)" stroke-width="8"/>
+    </g>
+    
+    <!-- Sound Waves -->
+    <g class="wave w3">
+        <use href="#arc3" transform="translate(0,8)" color="#1E293B" opacity="0.4" />
+        <use href="#arc3" fill="url(#metal-grad)" color="url(#metal-grad)" />
+    </g>
+    <g class="wave w2">
+        <use href="#arc2" transform="translate(0,8)" color="#1E293B" opacity="0.4" />
+        <use href="#arc2" fill="url(#metal-grad)" color="url(#metal-grad)" />
+    </g>
+    <g class="wave w1">
+        <use href="#arc1" transform="translate(0,8)" color="#1E293B" opacity="0.4" />
+        <use href="#arc1" fill="url(#metal-grad)" color="url(#metal-grad)" />
+    </g>
+
+</svg>

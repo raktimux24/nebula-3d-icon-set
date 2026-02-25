@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Ocean waves heaving */
+    .ocean-wave {
+      animation: waveMotion 5s infinite ease-in-out alternate;
+    }
+    .w2 { animation-delay: 1.5s; }
+    .w3 { animation-delay: 3s; }
+
+    @keyframes waveMotion {
+      0% { transform: translateY(10px) translateX(-10px); }
+      100% { transform: translateY(-10px) translateX(10px); }
+    }
+
+    /* Bouy bobbing and pitching */
+    .buoy-bob {
+      transform-origin: 400px 400px;
+      animation: bobPitch 5s infinite ease-in-out alternate;
+    }
+    @keyframes bobPitch {
+      0% { transform: translateY(10px) rotate(-10deg); }
+      100% { transform: translateY(-15px) rotate(10deg); }
+    }
+
+    /* Piston extending/compressing */
+    .piston {
+      animation: pistonPump 5s infinite ease-in-out alternate;
+    }
+    @keyframes pistonPump {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-30px); }
+    }
+
+    /* Energy flowing from converter to floor anchor */
+    .energy-flow {
+      stroke-dasharray: 20 15;
+      animation: energyTransfer 1s infinite linear;
+    }
+    @keyframes energyTransfer {
+      to { stroke-dashoffset: -35; }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Seafloor Shadow / Base -->
+    <ellipse cx="400" cy="700" rx="150" ry="40" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Ocean Water Volume (Background cross section) -->
+    <!-- We'll draw flat polygons for water planes -->
+    <g class="ocean-wave w1">
+      <path d="M 150,550 Q 300,530 450,550 T 750,550 L 700,750 L 200,750 Z" fill="#1e40af" opacity="0.4" />
+    </g>
+    <g class="ocean-wave w2">
+      <path d="M 100,600 Q 250,570 400,600 T 700,600 L 650,750 L 150,750 Z" fill="#2563eb" opacity="0.3" />
+    </g>
+
+    <g filter="url(#shadow)">
+
+      <!-- Seafloor Anchor -->
+      <polygon points="350,700 450,700 470,720 330,720" fill="#475569" />
+      <polygon points="330,720 470,720 470,740 330,740" fill="#334155" />
+      
+      <!-- Power Cable taking energy away -->
+      <path d="M 400,730 Q 550,750 700,700" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 400,730 Q 550,750 700,700" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" class="energy-flow"/>
+
+      <!-- Tether / Fixed Cylinder Base extending up -->
+      <!-- Draw as flat overlapping polygons -->
+      <polygon points="380,450 420,450 420,700 380,700" fill="#94a3b8" />
+      <!-- Shadow side -->
+      <polygon points="400,450 420,450 420,700 400,700" fill="#64748b" />
+      
+      <polygon points="360,450 440,450 440,470 360,470" fill="#475569" />
+
+      <!-- The moving Piston Shaft -->
+      <g class="piston">
+        <!-- Inner rod -->
+        <polygon points="390,350 410,350 410,480 390,480" fill="#e2e8f0" />
+        <polygon points="400,350 410,350 410,480 400,480" fill="#cbd5e1" />
+      </g>
+
+    </g>
+
+    <!-- The actual Buoy/Float that sits on the water surface -->
+    <g class="buoy-bob" filter="url(#shadow)">
+      
+      <!-- Connects to the piston rod -->
+      <polygon points="370,300 430,300 430,380 370,380" fill="#1e293b" />
+      
+      <!-- Float Body (Large bright geometric shape) -->
+      <!-- Flat isometric wedge -->
+      <polygon points="300,250 500,230 450,300 250,320" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
+      <!-- Side profile dipping into water -->
+      <polygon points="250,320 450,300 450,350 250,370" fill="#ca8a04" />
+      <!-- Other side profile (mostly hidden, just an edge) -->
+      <polygon points="450,300 500,230 500,280 450,350" fill="#a16207" />
+      
+      <!-- Top module (Generator/Sensors) -->
+      <polygon points="350,220 450,200 400,250 300,270" fill="#cbd5e1" />
+      <polygon points="300,270 400,250 400,300 300,320" fill="#94a3b8" />
+      <polygon points="400,250 450,200 450,250 400,300" fill="#64748b" />
+
+      <!-- Flashing beacon / Antenna on top -->
+      <line x1="375" y1="210" x2="375" y2="150" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="375" cy="150" r="8" fill="#ef4444" />
+      
+      <!-- Water splash ring where buoy hits water -->
+      <!-- Added to the bobbing group so it moves with it -->
+      <ellipse cx="400" cy="350" rx="100" ry="30" fill="none" stroke="#fff" stroke-width="4" opacity="0.6"/>
+    </g>
+
+    <!-- Foreground Ocean Waves (Hides the piston crossing the surface) -->
+    <g class="ocean-wave w3">
+      <path d="M 200,600 Q 350,570 500,600 T 800,600 L 750,750 L 250,750 Z" fill="#3b82f6" opacity="0.6" />
+      <!-- Wave crest highlights -->
+      <path d="M 250,590 Q 350,570 450,590" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 550,590 Q 650,570 750,590" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+  </g>
+</svg>

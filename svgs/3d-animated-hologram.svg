@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#021c33"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+
+    <!-- Projector Base Gradients -->
+    <linearGradient id="baseTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="baseFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <linearGradient id="lensGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+
+    <!-- Holographic Light Beam Gradients -->
+    <linearGradient id="holoBeam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="rgba(14, 165, 233, 0.8)"/>
+      <stop offset="60%" stop-color="rgba(14, 165, 233, 0.1)"/>
+      <stop offset="100%" stop-color="rgba(14, 165, 233, 0)"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="neon-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="hologram-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="drop-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#000" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Holographic Wireframe Cube Primitive -->
+    <g id="holo-cube">
+      <!-- Front Face -->
+      <path d="M -40 -40 L 40 -40 L 40 40 L -40 40 Z" fill="rgba(14, 165, 233, 0.1)" stroke="#38bdf8" stroke-width="2" />
+      <!-- Back Face -->
+      <path d="M -20 -60 L 60 -60 L 60 20 L -20 20 Z" fill="rgba(14, 165, 233, 0.1)" stroke="#0ea5e9" stroke-width="1.5" />
+      <!-- Connecting Edges -->
+      <line x1="-40" y1="-40" x2="-20" y2="-60" stroke="#38bdf8" stroke-width="1.5" />
+      <line x1="40" y1="-40" x2="60" y2="-60" stroke="#38bdf8" stroke-width="1.5" />
+      <line x1="40" y1="40" x2="60" y2="20" stroke="#38bdf8" stroke-width="1.5" />
+      <line x1="-40" y1="40" x2="-20" y2="20" stroke="#38bdf8" stroke-width="1.5" />
+      <!-- Inner Node Lights -->
+      <circle cx="-40" cy="-40" r="3" fill="#fff" />
+      <circle cx="40" cy="-40" r="3" fill="#fff" />
+      <circle cx="40" cy="40" r="3" fill="#fff" />
+      <circle cx="-40" cy="40" r="3" fill="#fff" />
+      <circle cx="-20" cy="-60" r="2" fill="#fff" />
+      <circle cx="60" cy="-60" r="2" fill="#fff" />
+      <circle cx="60" cy="20" r="2" fill="#fff" />
+      <circle cx="-20" cy="20" r="2" fill="#fff" />
+    </g>
+  </defs>
+
+  <style>
+    .stage {
+      transform-origin: 400px 300px;
+      animation: hover-stage 6s ease-in-out infinite alternate;
+    }
+    .iso-scene {
+      transform-origin: 400px 300px;
+      transform: translateY(40px) rotateX(60deg) rotateZ(45deg);
+      
+    }
+
+    .projector-ring {
+      stroke: #0ea5e9;
+      stroke-width: 2;
+      fill: none;
+      animation: spin-ring 10s linear infinite;
+    }
+    .projector-ring-reverse {
+      stroke: #38bdf8;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 10 5;
+      animation: spin-ring-reverse 8s linear infinite;
+    }
+
+    .beam-pulse {
+      animation: pulse-beam 3s ease-in-out infinite alternate;
+    }
+
+    .hologram-flicker {
+      animation: 
+        flicker-holo 4s infinite, 
+        spin-holo 8s linear infinite,
+        float-holo 3s ease-in-out infinite alternate;
+    }
+
+    .data-particle {
+      fill: #fff;
+      animation: float-up 3s linear infinite;
+    }
+    .dp-1 { animation-delay: 0.5s; }
+    .dp-2 { animation-delay: 1.2s; }
+    .dp-3 { animation-delay: 2.1s; }
+    .dp-4 { animation-delay: 0.8s; }
+
+    @keyframes hover-stage {
+      0% { transform: translateY(0px) rotateZ(-1deg); }
+      100% { transform: translateY(-10px) rotateZ(1deg); }
+    }
+    @keyframes spin-ring {
+      0% { transform: rotateZ(0deg); }
+      100% { transform: rotateZ(360deg); }
+    }
+    @keyframes spin-ring-reverse {
+      0% { transform: rotateZ(360deg) scale(0.9); }
+      100% { transform: rotateZ(0deg) scale(0.9); }
+    }
+    @keyframes pulse-beam {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 0.9; }
+    }
+    @keyframes flicker-holo {
+      0%, 94%, 98%, 100% { opacity: 1; transform: scale(1); filter: url(#hologram-glow); }
+      95% { opacity: 0.2; transform: scale(1.05) translate(5px, 0); filter: none; }
+      99% { opacity: 0.4; transform: scale(0.95); filter: none; }
+    }
+    @keyframes spin-holo {
+      /* Spinning a flat projection in iso space */
+      0% { transform: rotateY(0deg) rotateX(0deg); }
+      100% { transform: rotateY(360deg) rotateX(360deg); }
+    }
+    @keyframes float-holo {
+      0% { transform: translate(-147.0px, -147.0px) translateY(0); }
+      100% { transform: translate(-171.5px, -171.5px) translateY(-10px); }
+    }
+    @keyframes float-up {
+      0% { transform: translate(-24.5px, -24.5px) scale(1); opacity: 0; }
+      10% { opacity: 1; filter: url(#neon-cyan); }
+      80% { opacity: 1; }
+      100% { transform: translate(-220.4px, -220.4px) scale(0); opacity: 0; }
+    }
+  </style>
+
+  <rect width="800" height="600" fill="url(#bgGlow)" />
+
+  <g class="stage">
+    
+    <g class="iso-scene" filter="url(#drop-shadow)">
+      
+      <!-- Projector Platform Base -->
+      <g>
+        <ellipse cx="0" cy="0" rx="100" ry="100" fill="url(#baseTop)" />
+        <path d="M -100 0 C -100 55 0 100 100 100 L 100 120 C 100 175 0 220 -100 120 Z" fill="url(#baseFront)" />
+        
+        <!-- Extruded Rim -->
+        <ellipse cx="0" cy="0" rx="80" ry="80" fill="#020617" />
+        <path d="M -80 0 C -80 44 0 80 80 80 L 80 85 C 80 125 0 165 -80 85 Z" fill="#1e293b" />
+        
+        <!-- Center Lens Core -->
+        <ellipse cx="0" cy="0" rx="40" ry="40" fill="url(#lensGlow)" filter="url(#neon-cyan)" />
+      </g>
+
+      <!-- Mechanical Tech Rings -->
+      <g>
+        <ellipse cx="0" cy="0" rx="60" ry="60" class="projector-ring" />
+        <!-- We use path or circle rotated to show spin on the disk face -->
+        <!-- Because we are using ellipse we can't spin it visually without it wobbling unless it's a circle rotated logically before the iso transform, which we are! The parent is iso-scene. -->
+        <circle cx="0" cy="0" r="60" class="projector-ring" />
+        <circle cx="0" cy="0" r="70" class="projector-ring-reverse" />
+      </g>
+
+      <!-- Upward Hologram Beams -->
+      <!-- Draw as triangles/cones radiating up in Z. In straight isometric preserving 3D, translateZ scales/moves it up. -->
+      <!-- Since preserve-3d is on we build 3D geometry -->
+      <g class="beam-pulse">
+        <!-- Upward beams drawn as polygons shooting up the local Z axis equivalent (towards -Y, -X) -->
+        <path d="M -20 -20 L 20 20 L -80 -280 L -280 -80 Z" fill="url(#holoBeam)" opacity="0.4" />
+        <path d="M 20 -20 L -20 20 L -280 80 L -80 -280 Z" fill="url(#holoBeam)" opacity="0.4" />
+        <circle cx="0" cy="0" r="30" fill="url(#lensGlow)" filter="url(#neon-cyan)" opacity="0.4" />
+      </g>
+
+      <!-- Floating Data Particles escaping the beams -->
+      <circle cx="-10" cy="15" r="2" class="data-particle" />
+      <circle cx="20" cy="-10" r="1.5" class="data-particle dp-1" />
+      <circle cx="-25" cy="-20" r="2" class="data-particle dp-2" />
+      <circle cx="10" cy="25" r="3" class="data-particle dp-3" />
+      <circle cx="0" cy="0" r="1.5" class="data-particle dp-4" />
+
+    </g>
+
+    <!-- The Hologram Projection -->
+    <!-- We put it AFTER iso-scene but with its own flat isometric projection so we can spin it easily as a flat 3D object without breaking the stage -->
+    <g class="iso-scene" style="" filter="url(#hologram-glow)">
+      <!-- Positioned up high -->
+      <g class="hologram-flicker">
+        <!-- We rotate around the 2D projected center -->
+        <!-- Just an abstract 3D looking shape that spins -->
+        <g transform="translate(0, -180)">
+          <!-- Glowing Core Matrix -->
+          <circle cx="0" cy="0" r="20" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="2" />
+          
+          <!-- Abstract wireframe rings spinning -->
+          <g>
+            <ellipse cx="0" cy="0" rx="50" ry="15" fill="none" class="projector-ring" />
+            <ellipse cx="0" cy="0" rx="15" ry="50" fill="none" class="projector-ring" />
+            <path d="M -35 -35 L 35 35 M -35 35 L 35 -35" stroke="#38bdf8" stroke-width="2" class="projector-ring" stroke-dasharray="5 5" />
+          </g>
+
+          <use href="#holo-cube" x="0" y="0" style="animation: spin-holo 6s infinite alternate;" />
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

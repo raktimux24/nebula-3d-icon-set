@@ -1,0 +1,301 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="key-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.6" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+    </filter>
+
+    <filter id="spark-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#eab308" flood-opacity="1" />
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#facc15" flood-opacity="0.8" />
+    </filter>
+    
+    <filter id="wire-glow">
+      <feGaussianBlur stdDeviation="3" flood-color="#3b82f6" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Rich Wood Base -->
+    <linearGradient id="wood-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="50%" stop-color="#92400e" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="wood-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+
+    <!-- Brass / Gold for mechanisms -->
+    <linearGradient id="brass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="30%" stop-color="#eab308" />
+      <stop offset="70%" stop-color="#a16207" />
+      <stop offset="100%" stop-color="#713f12" />
+    </linearGradient>
+
+    <!-- Round knob -->
+    <radialGradient id="knob-grad" cx="40%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="80%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+
+    <radialGradient id="base-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline:
+      A sequence representing S-O-S (... --- ...)
+      1. Lever presses down (contacting the anvil).
+      2. Spark flashes.
+      3. Tape/Wave rolls out with dots and dashes.
+    */
+
+    /* The lever tapping sequence */
+    .lever-tap {
+      transform-origin: 350px 395px; /* Pivot point of the mechanism */
+      animation: tapSOS 6s linear infinite;
+    }
+
+    /* Sparks happen only when pressed down */
+    .spark {
+      transform-origin: 0px 0px;
+      opacity: 0;
+      animation: flashSpark 6s linear infinite;
+    }
+
+    /* Emitting signal travelling down wire */
+    .wire-signal {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: transferSignal 6s linear infinite;
+    }
+
+    /* The ticker tape scrolling with dots and dashes */
+    .ticker-tape {
+      animation: scrollTape 6s linear infinite;
+    }
+
+
+    /* 
+      S.O.S Timing over 6 seconds:
+      3 short taps (. . .)
+      3 long taps (- - -)
+      3 short taps (. . .)
+      Pause
+      Resting state = rotate(0)
+      Pressed state = rotate(4deg) (knob goes down, back goes up)
+    */
+    @keyframes tapSOS {
+      /* S: ... */
+      0% { transform: rotate(0); }
+      3% { transform: rotate(4deg); } 6% { transform: rotate(0); } /* Dot 1 */
+      9% { transform: rotate(4deg); } 12% { transform: rotate(0); } /* Dot 2 */
+      15% { transform: rotate(4deg); } 18% { transform: rotate(0); } /* Dot 3 */
+
+      /* O: --- */
+      25% { transform: rotate(4deg); } 33% { transform: rotate(0); } /* Dash 1 */
+      36% { transform: rotate(4deg); } 44% { transform: rotate(0); } /* Dash 2 */
+      47% { transform: rotate(4deg); } 55% { transform: rotate(0); } /* Dash 3 */
+
+      /* S: ... */
+      62% { transform: rotate(4deg); } 65% { transform: rotate(0); } /* Dot 1 */
+      68% { transform: rotate(4deg); } 71% { transform: rotate(0); } /* Dot 2 */
+      74% { transform: rotate(4deg); } 77% { transform: rotate(0); } /* Dot 3 */
+
+      100% { transform: rotate(0); }
+    }
+
+    @keyframes flashSpark {
+      /* Syncs exactly with the 4deg down positions */
+      0% { opacity: 0; transform: scale(0.5); }
+      3% { opacity: 1; transform: scale(1.5); } 6% { opacity: 0; transform: scale(0.5); }
+      9% { opacity: 1; transform: scale(1.5); } 12% { opacity: 0; transform: scale(0.5); }
+      15% { opacity: 1; transform: scale(1.5); } 18% { opacity: 0; transform: scale(0.5); }
+
+      25% { opacity: 1; transform: scale(2); } 33% { opacity: 0; transform: scale(0.5); }
+      36% { opacity: 1; transform: scale(2); } 44% { opacity: 0; transform: scale(0.5); }
+      47% { opacity: 1; transform: scale(2); } 55% { opacity: 0; transform: scale(0.5); }
+
+      62% { opacity: 1; transform: scale(1.5); } 65% { opacity: 0; transform: scale(0.5); }
+      68% { opacity: 1; transform: scale(1.5); } 71% { opacity: 0; transform: scale(0.5); }
+      74% { opacity: 1; transform: scale(1.5); } 77% { opacity: 0; transform: scale(0.5); }
+
+      100% { opacity: 0; transform: scale(0.5); }
+    }
+
+    @keyframes scrollTape {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-600px); } /* Slides left revealing the message */
+    }
+
+    @keyframes transferSignal {
+      /* Follows the tapping pattern roughly */
+      0%, 100% { stroke-dashoffset: 600; }
+      10% { stroke-dashoffset: 400; }
+      40% { stroke-dashoffset: 100; }
+      80% { stroke-dashoffset: -600; }
+    }
+  </style>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="700" rx="350" ry="40" fill="url(#base-shadow)" />
+
+  <!-- Output Wires running off the device -->
+  <g fill="none" stroke-width="8" stroke-linecap="round">
+    <!-- Wiring -->
+    <path d="M 600 450 Q 700 450 780 700" stroke="#0f172a" />
+    <path d="M 640 400 Q 730 400 750 750" stroke="#334155" />
+    
+    <!-- Signal pulse overlay -->
+    <path class="wire-signal" d="M 600 450 Q 700 450 780 700" stroke="#eab308" filter="url(#wire-glow)" opacity="0.8" />
+  </g>
+
+  <!-- Wooden Base Box Layer -->
+  <g filter="url(#key-3d)">
+    <!-- Base block. Front angle pseudo 3D -->
+    <!-- Front Face -->
+    <path d="M 100 550 L 700 550 L 650 630 L 150 630 Z" fill="url(#wood-side)" stroke="#451a03" stroke-width="2" />
+    <!-- Top Face -->
+    <!-- The key rests on this large plinth -->
+    <path d="M 150 480 L 650 480 L 700 550 L 100 550 Z" fill="url(#wood-top)" stroke="#78350f" stroke-width="2" />
+    
+    <!-- Base bevel / thickness below -->
+    <rect x="150" y="630" width="500" height="20" rx="5" fill="#451a03" />
+
+    <!-- Corner brass ornaments -->
+    <ellipse cx="120" cy="545" rx="15" ry="5" fill="url(#brass-grad)" />
+    <ellipse cx="680" cy="545" rx="15" ry="5" fill="url(#brass-grad)" />
+    <ellipse cx="170" cy="490" rx="10" ry="3" fill="url(#brass-grad)" />
+    <ellipse cx="630" cy="490" rx="10" ry="3" fill="url(#brass-grad)" />
+  </g>
+
+  <!-- Ticker Tape / Waveform Display -->
+  <!-- Let's put a cool retro ticker tape scrolling out from behind the key to visualize the morse code, like a stock ticker -->
+  <g transform="translate(150, 200)">
+    <!-- Paper strip framing -->
+    <rect x="-100" y="0" width="600" height="60" fill="#f8fafc" opacity="0.9" filter="url(#key-3d)" />
+    
+    <!-- Mask to clip moving text -->
+    <clipPath id="tape-mask">
+      <rect x="-100" y="0" width="600" height="60" />
+    </clipPath>
+    
+    <!-- The dots and dashes -->
+    <!-- Taps are fed in sequentially. Let's arrange them spaced over ~800px so it scrolls through over 6 seconds -->
+    <g clip-path="url(#tape-mask)">
+      <g class="ticker-tape" fill="#0f172a">
+        <!-- We map positions to appear right as the key taps -->
+        <!-- Start at right edge (+600) and scroll left -->
+        <!-- Dot Dot Dot (S) -->
+        <circle cx="550" cy="30" r="10" />
+        <circle cx="500" cy="30" r="10" />
+        <circle cx="450" cy="30" r="10" />
+        
+        <!-- Dash Dash Dash (O) -->
+        <rect x="350" y="20" width="30" height="20" rx="10" />
+        <rect x="290" y="20" width="30" height="20" rx="10" />
+        <rect x="230" y="20" width="30" height="20" rx="10" />
+        
+        <!-- Dot Dot Dot (S) -->
+        <circle cx="150" cy="30" r="10" />
+        <circle cx="100" cy="30" r="10" />
+        <circle cx="50" cy="30" r="10" />
+
+        <!-- Repeat padding for smooth look -->
+        <circle cx="-100" cy="30" r="10" />
+      </g>
+    </g>
+
+    <!-- Brass strip holding the tape -->
+    <rect x="480" y="-10" width="20" height="80" rx="5" fill="url(#brass-grad)" />
+    <rect x="-120" y="-10" width="20" height="80" rx="5" fill="url(#brass-grad)" />
+  </g>
+
+  <!-- Telegraph Key Mechanism Assembly -->
+  <!-- Center is around (400, 520) -->
+
+  <!-- Rear spring/tension mount -->
+  <g filter="url(#key-3d)">
+    <rect x="580" y="440" width="40" height="60" rx="10" fill="url(#brass-grad)" />
+    <!-- Coil spring -->
+    <g fill="none" stroke="#94a3b8" stroke-width="4">
+      <ellipse cx="600" cy="460" rx="15" ry="5" />
+      <ellipse cx="600" cy="470" rx="15" ry="5" />
+      <ellipse cx="600" cy="480" rx="15" ry="5" />
+    </g>
+  </g>
+
+  <!-- Center Pivot Block (Fulcrum) -->
+  <g filter="url(#key-3d)">
+    <!-- Base footprint -->
+    <ellipse cx="350" cy="510" rx="50" ry="20" fill="url(#brass-grad)" />
+    <!-- Pillars -->
+    <path d="M 320 400 L 335 510 L 305 510 Z" fill="url(#brass-grad)" />
+    <path d="M 380 400 L 395 510 L 365 510 Z" fill="url(#brass-grad)" stroke="#a16207" stroke-width="2" />
+    <!-- Axle rod bridging pillars -->
+    <rect x="310" y="385" width="80" height="15" rx="5" fill="#fef08a" />
+  </g>
+
+  <!-- The Anvil (Front Contact Point resting on wood) -->
+  <g filter="url(#key-3d)">
+    <ellipse cx="200" cy="530" rx="30" ry="15" fill="url(#brass-grad)" />
+    <rect x="185" y="500" width="30" height="30" fill="url(#brass-grad)" />
+    <ellipse cx="200" cy="500" rx="15" ry="5" fill="#f8fafc" /> <!-- Platinum/Silver contact point -->
+  </g>
+
+  <!-- The Moving Lever arm -->
+  <!-- Pivot is at (350, 395) -->
+  <!-- Left side goes down to hit Anvil at (200, 480) -->
+  <!-- Right side goes up against tension spring at (600, 440) -->
+  <g class="lever-tap">
+    
+    <g filter="url(#key-3d)">
+      <!-- Main Brass Arm -->
+      <!-- Draw from left to right covering the axle -->
+      <!-- Curved thick brass bar -->
+      <path d="M 180 440 
+               C 250 440, 300 400, 350 400
+               C 450 400, 550 430, 620 430
+               L 620 410
+               C 550 410, 450 380, 350 380
+               C 300 380, 250 420, 180 420 Z" 
+            fill="url(#brass-grad)" />
+
+      <!-- Tension screw rear -->
+      <rect x="590" y="380" width="20" height="40" fill="url(#brass-grad)" />
+      
+      <!-- Contact Hammer Front -->
+      <rect x="190" y="440" width="20" height="40" fill="url(#brass-grad)" />
+      <!-- Silver contact -->
+      <ellipse cx="200" cy="480" rx="10" ry="3" fill="#f8fafc" />
+
+      <!-- Large Knob Handle (Where fingers tap) -->
+      <rect x="135" y="425" width="50" height="10" fill="url(#brass-grad)" />
+      <ellipse cx="100" cy="425" rx="40" ry="20" fill="url(#knob-grad)" /> <!-- Big black finger disc -->
+      <!-- Highlight -->
+      <ellipse cx="90" cy="415" rx="15" ry="5" fill="#ffffff" opacity="0.3" />
+    </g>
+
+    <!-- Electric Spark Effect perfectly placed between the arm hammer and the anvil -->
+    <!-- When lever rotate(4deg) around 350,350 -> hammer drops from 480 to 495 approx -->
+    <!-- Place spark at contact point approx (200, 495) -->
+    <!-- Needs to rotate too so attach to lever -->
+    <g transform="translate(200, 490) scale(1.5)">
+      <g class="spark" filter="url(#spark-glow)">
+        <!-- Jagged electric star -->
+        <polygon points="0,-15 5,-5 20,-5 8,5 15,20 0,10 -15,20 -8,5 -20,-5 -5,-5" fill="#fef08a" />
+        <circle cx="0" cy="2" r="6" fill="#ffffff" />
+      </g>
+    </g>
+
+  </g>
+
+</svg>

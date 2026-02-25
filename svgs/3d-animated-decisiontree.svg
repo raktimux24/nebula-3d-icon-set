@@ -1,0 +1,195 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Node filters -->
+    <filter id="node-base" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="-3" dy="-3" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="highlight" />
+      </feMerge>
+    </filter>
+
+    <filter id="active-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feGaussianBlur stdDeviation="15" flood-color="#f59e0b" result="glow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <!-- Path Line Filters -->
+    <filter id="path-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" flood-color="#fbbf24" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="node-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <linearGradient id="active-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Entire tree float */
+    .tree-group {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatTree 6s ease-in-out infinite;
+    }
+
+    @keyframes floatTree {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Sequential Path Illumination */
+    /* Total cycle: 6s */
+    
+    /* Root Node (Layer 1) - Always starts active then fades */
+    .node-l1 {
+      animation: nodeActivate 6s infinite;
+    }
+    
+    /* Layer 1 to Layer 2 Path */
+    .path-1-2 {
+      stroke-dasharray: 200 400; /* Long dash, long gap to hide initially */
+      animation: tracePath1 6s infinite;
+    }
+
+    /* Layer 2 Node (Right branch) */
+    .node-l2 {
+      animation: nodeActivate 6s infinite;
+      animation-delay: 1.5s; /* Wait for path to reach */
+    }
+
+    /* Layer 2 to Layer 3 Path */
+    .path-2-3 {
+      stroke-dasharray: 180 400;
+      animation: tracePath2 6s infinite;
+    }
+
+    /* Layer 3 Leaf Node (Success) */
+    .node-l3 {
+      animation: leafActivate 6s infinite;
+      animation-delay: 3s; /* Wait for final path */
+    }
+    
+    /* Pop animation for decision text */
+    .decision-text {
+      opacity: 0;
+      animation: textPop 6s infinite;
+    }
+    .text-1 { animation-delay: 1.5s; }
+    .text-2 { animation-delay: 3.0s; }
+
+    @keyframes nodeActivate {
+      0%, 80% { fill: url(#active-grad); filter: url(#active-glow); transform: scale(1.1); transform-origin: center; transform-box: fill-box; }
+      85%, 100% { fill: url(#node-grad); filter: url(#node-base); transform: scale(1); transform-origin: center; transform-box: fill-box; }
+    }
+    
+    @keyframes leafActivate {
+      0%, 15% { fill: url(#node-grad); filter: url(#node-base); transform: scale(1); transform-origin: center; transform-box: fill-box; }
+      20%, 80% { fill: url(#active-grad); filter: url(#active-glow); transform: scale(1.3); transform-origin: center; transform-box: fill-box; }
+      85%, 100% { fill: url(#node-grad); filter: url(#node-base); transform: scale(1); transform-origin: center; transform-box: fill-box; }
+    }
+
+    @keyframes tracePath1 {
+      0% { stroke-dashoffset: 400; opacity: 0; }
+      5% { opacity: 1; }
+      25%, 80% { stroke-dashoffset: 200; opacity: 1; }
+      85%, 100% { opacity: 0; stroke-dashoffset: 200; }
+    }
+    
+    @keyframes tracePath2 {
+      0%, 25% { stroke-dashoffset: 400; opacity: 0; }
+      30% { opacity: 1; }
+      50%, 80% { stroke-dashoffset: 220; opacity: 1; }
+      85%, 100% { opacity: 0; stroke-dashoffset: 220; }
+    }
+
+    @keyframes textPop {
+      0%, 5% { opacity: 0; transform: translateY(10px) scale(0.8); transform-origin: center; transform-box: fill-box; }
+      10%, 80% { opacity: 1; transform: translateY(0) scale(1); transform-origin: center; transform-box: fill-box; }
+      85%, 100% { opacity: 0; transform: translateY(-10px) scale(0.8); transform-origin: center; transform-box: fill-box; }
+    }
+  </style>
+
+  <g class="tree-group">
+    
+    <!-- Base Static Lines (Unlit paths) -->
+    <g fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+      <!-- Root to Level 2 -->
+      <path d="M 400 150 L 200 350" />
+      <path d="M 400 150 L 600 350" />
+      
+      <!-- Level 2 Left to Level 3 -->
+      <path d="M 200 350 L 100 550" />
+      <path d="M 200 350 L 300 550" />
+
+      <!-- Level 2 Right to Level 3 -->
+      <path d="M 600 350 L 500 550" />
+      <path d="M 600 350 L 700 550" />
+    </g>
+
+    <!-- Animated Active Paths (Glowing tracing lines) -->
+    <g fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" filter="url(#path-glow)">
+      <!-- Traces from Root to Right Node -->
+      <path class="path-1-2" d="M 400 150 L 600 350" />
+      <!-- Traces from Right Node to Inner Left Leaf -->
+      <path class="path-2-3" d="M 600 350 L 500 550" />
+    </g>
+
+    <!-- Nodes (Hexagons) -->
+    <!-- Level 3 (Leaves) -->
+    <g>
+      <!-- LL -->
+      <polygon points="100,530 140,550 140,580 100,600 60,580 60,550" fill="url(#node-grad)" filter="url(#node-base)" />
+      <!-- LR -->
+      <polygon points="300,530 340,550 340,580 300,600 260,580 260,550" fill="url(#node-grad)" filter="url(#node-base)" />
+      <!-- RL (The winning path leaf) -->
+      <polygon points="500,530 540,550 540,580 500,600 460,580 460,550" fill="url(#node-grad)" filter="url(#node-base)" class="node-l3" />
+      <!-- RR -->
+      <polygon points="700,530 740,550 740,580 700,600 660,580 660,550" fill="url(#node-grad)" filter="url(#node-base)" />
+    </g>
+
+    <!-- Level 2 Nodes -->
+    <g>
+      <!-- Left (Inactive) -->
+      <polygon points="200,320 250,350 250,400 200,430 150,400 150,350" fill="url(#node-grad)" filter="url(#node-base)" />
+      <!-- Right (Active pulse path) -->
+      <polygon points="600,320 650,350 650,400 600,430 550,400 550,350" fill="url(#node-grad)" filter="url(#node-base)" class="node-l2" />
+      
+      <!-- Check/Cross logic markers -->
+      <!-- Appears when path hits Node 2 -->
+      <g class="decision-text text-1" transform="translate(680, 270)">
+        <rect x="-30" y="-20" width="60" height="40" rx="10" fill="#22c55e" opacity="0.2" />
+        <path d="M -10 0 L -5 10 L 15 -10" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    <!-- Level 1 Node (Root) -->
+    <g>
+      <!-- Root always starts active then dissipates slightly to let leaves glow -->
+      <polygon points="400,100 460,130 460,190 400,220 340,190 340,130" fill="url(#node-grad)" filter="url(#node-base)" class="node-l1" />
+    </g>
+    
+    <!-- Final Decision text marker at the final leaf -->
+    <g class="decision-text text-2" transform="translate(430, 620)">
+      <rect x="0" y="0" width="140" height="40" rx="20" fill="#f59e0b" opacity="0.2" />
+      <text x="70" y="25" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="20px" fill="#f59e0b" text-anchor="middle">Prediction</text>
+    </g>
+
+  </g>
+</svg>

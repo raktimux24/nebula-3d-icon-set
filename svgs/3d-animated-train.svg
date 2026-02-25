@@ -1,0 +1,166 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="train-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.6" result="highlight" />
+    </filter>
+
+    <!-- Speed/Motion blur filter -->
+    <filter id="motion-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="30 0" />
+    </filter>
+
+    <linearGradient id="body-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <!-- Red Racing Stripe -->
+    <linearGradient id="red-stripe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+
+    <!-- Window Glass Gradient -->
+    <linearGradient id="window-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Train zooms in from offscreen left at high speed.
+      2. Brakes hard (squashes horizontally to simulate extreme deceleration + pitches down a tiny bit).
+      3. Rests in center.
+      4. Stretches out (simulating high acceleration) and zooms off to the right.
+    */
+
+    /* Position of the train */
+    .train-vehicle {
+      animation: driveTrain 6s cubic-bezier(0.25, 1, 0.4, 1) infinite;
+    }
+
+    /* Motion Blur Trail */
+    .speed-lines {
+      animation: flashSpeed 6s ease-in-out infinite;
+    }
+
+    /* Train Body Stretch and Squish */
+    .train-body-stretch {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: momentumStretch 6s cubic-bezier(0.25, 1, 0.4, 1) infinite;
+    }
+
+    /* Fast driving translate */
+    @keyframes driveTrain {
+      0%, 10% { transform: translateX(-1500px); } /* Offscreen far left */
+      20%, 65% { transform: translateX(0px); } /* Stopped in center */
+      75%, 100% { transform: translateX(1500px); } /* Offscreen right */
+    }
+
+    /* Squash and stretch for cartoony high-speed physics */
+    @keyframes momentumStretch {
+      0%, 10% { transform: scaleX(1.3) skewX(-15deg); } /* Stretched out from entering fast */
+      20% { transform: scaleX(0.85) skewX(5deg); } /* Squashed from hard braking */
+      25% { transform: scaleX(1.05) skewX(-2deg); } /* Rubber band rebound */
+      30%, 60% { transform: scaleX(1) skewX(0deg); } /* Rest */
+      65% { transform: scaleX(0.9) skewX(10deg); } /* Anticipation squash before launch */
+      75%, 100% { transform: scaleX(1.5) skewX(-20deg); } /* Stretched out from exiting fast */
+    }
+
+    /* Speed lines / motion blur fades based on speed */
+    @keyframes flashSpeed {
+      0%, 12% { opacity: 0.8; transform: translateX(-800px); } /* Coming in fast */
+      18%, 68% { opacity: 0; transform: translateX(0); } /* Invisible when stopped */
+      72%, 100% { opacity: 0.8; transform: translateX(500px); } /* Exiting fast */
+    }
+  </style>
+
+  <!-- Track/Rail Reference -->
+  <g filter="url(#train-3d)" opacity="0.6">
+    <!-- Elevated Platform / Concrete Bed -->
+    <path d="M 0 500 L 800 500 L 800 520 L 0 520 Z" fill="#94a3b8" />
+    <path d="M 0 520 L 800 520 L 800 540 L 0 540 Z" fill="#64748b" />
+    <!-- Single magnetic rail line -->
+    <rect x="0" y="490" width="800" height="10" fill="#cbd5e1" />
+    <rect x="0" y="495" width="800" height="5" fill="#475569" />
+  </g>
+
+  <!-- Speed Lines / Motion Blur (Behind Train) -->
+  <g class="speed-lines" filter="url(#motion-blur)">
+    <!-- Long streak following the train body -->
+    <rect x="100" y="320" width="600" height="150" rx="30" fill="#f8fafc" opacity="0.8" />
+    <rect x="100" y="420" width="600" height="30" rx="15" fill="#ef4444" opacity="0.7" />
+  </g>
+
+  <!-- High-Speed Train Container -->
+  <g class="train-vehicle">
+    <g class="train-body-stretch">
+      <g filter="url(#train-3d)">
+        
+        <!-- Rear Carriage -->
+        <g transform="translate(-320, 0)">
+          <!-- Body -->
+          <rect x="250" y="320" width="300" height="170" fill="url(#body-white)" />
+          <!-- Gap / Articulation -->
+          <rect x="550" y="340" width="20" height="130" fill="#334155" />
+          <!-- Red Stripe -->
+          <rect x="250" y="420" width="300" height="20" fill="url(#red-stripe)" />
+          <!-- Windows -->
+          <rect x="270" y="350" width="60" height="40" rx="10" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+          <rect x="350" y="350" width="60" height="40" rx="10" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+          <rect x="430" y="350" width="60" height="40" rx="10" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+          <!-- Window Specular Highlights -->
+          <path d="M 280 355 L 320 355 L 300 385 L 270 385 Z" fill="#ffffff" opacity="0.1" />
+          <path d="M 360 355 L 400 355 L 380 385 L 350 385 Z" fill="#ffffff" opacity="0.1" />
+          <path d="M 440 355 L 480 355 L 460 385 L 430 385 Z" fill="#ffffff" opacity="0.1" />
+          <!-- Lower cover (Skirts covering wheels) -->
+          <rect x="250" y="470" width="300" height="20" fill="#94a3b8" />
+        </g>
+        
+        <!-- Main Leading Carriage with Sleek Nose -->
+        <!-- Starts around X:250 and goes to X:650 -->
+        <path d="M 250 320 L 520 320 C 620 320, 700 380, 720 480 C 720 490, 700 490, 680 490 L 250 490 Z" fill="url(#body-white)" />
+        
+        <!-- Black/Dark Glass Cockpit / Windshield -->
+        <!-- Sweeps back elegantly -->
+        <path d="M 480 320 C 560 320, 630 370, 660 410 C 620 390, 560 370, 480 370 Z" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+        <!-- Cockpit Reflection -->
+        <path d="M 490 325 C 550 325, 610 370, 630 395 C 600 380, 550 365, 490 365 Z" fill="#ffffff" opacity="0.2" />
+        
+        <!-- Driver seat shadow inside -->
+        <path d="M 540 370 L 560 370 L 570 390 L 530 390 Z" fill="#020617" opacity="0.8" />
+
+        <!-- Red Racing Stripe on nose -->
+        <!-- Follows the contour of the lower body -->
+        <path d="M 250 420 L 580 420 C 640 420, 680 440, 710 470 L 690 480 C 660 450, 620 440, 580 440 L 250 440 Z" fill="url(#red-stripe)" />
+        
+        <!-- Passenger Windows (Front Carriage) -->
+        <rect x="270" y="350" width="60" height="40" rx="10" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+        <rect x="350" y="350" width="60" height="40" rx="10" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+        <rect x="430" y="350" width="60" height="40" rx="10" fill="url(#window-dark)" stroke="#0f172a" stroke-width="2" />
+        
+        <!-- Window Specular Highlights -->
+        <path d="M 280 355 L 320 355 L 300 385 L 270 385 Z" fill="#ffffff" opacity="0.1" />
+        <path d="M 360 355 L 400 355 L 380 385 L 350 385 Z" fill="#ffffff" opacity="0.1" />
+        <path d="M 440 355 L 480 355 L 460 385 L 430 385 Z" fill="#ffffff" opacity="0.1" />
+
+        <!-- Headlight / Laser Light in Nose -->
+        <ellipse cx="690" cy="480" rx="12" ry="5" fill="#f8fafc" transform="rotate(-15 690 480)" />
+        <ellipse cx="690" cy="480" rx="6" ry="3" fill="#60a5fa" transform="rotate(-15 690 480)" />
+
+        <!-- Lower cover (Skirts covering wheels) -->
+        <rect x="250" y="470" width="460" height="20" fill="#94a3b8" />
+        
+        <!-- Joint seam/door line -->
+        <line x1="510" y1="365" x2="510" y2="470" stroke="#cbd5e1" stroke-width="2" />
+      </g>
+    </g>
+  </g>
+
+</svg>

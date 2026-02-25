@@ -1,0 +1,75 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .shackle-open { animation: pop-open 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 125px 90px; }
+        @keyframes pop-open {
+            0%, 20%, 80%, 100% { transform: translateY(0) rotate(0deg); }
+            30%, 70% { transform: translateY(-15px) rotate(15deg); }
+        }
+
+        .sparkle { animation: pop-sparkle 3s ease-out infinite; transform-origin: center; opacity: 0; }
+        @keyframes pop-sparkle {
+            0%, 25% { transform: scale(0); opacity: 0; }
+            35% { transform: scale(1); opacity: 1; }
+            50%, 100% { transform: scale(0) rotate(45deg); opacity: 0; }
+        }
+
+        .lock-body { animation: body-bounce 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 120px; }
+        @keyframes body-bounce {
+            0%, 20%, 80%, 100% { transform: translateY(0); }
+            30%, 70% { transform: translateY(5px); }
+        }
+
+        #base-shadow { animation: shadow-pop 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pop {
+            0%, 20%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+            30%, 70% { transform: scale(1.05); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <rect id="body" x="65" y="90" width="70" height="60" rx="8" />
+        
+        <!-- Shackle open: The left leg is shorter to represent being pulled out -->
+        <path id="shackle-opened" d="M 75 75 L 75 60 A 25 25 0 0 1 125 60 L 125 90" fill="none" stroke-width="14" stroke-linecap="round" />
+
+        <linearGradient id="gold-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4ADE80" />
+            <stop offset="50%" stop-color="#10B981" />
+            <stop offset="100%" stop-color="#047857" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <path id="star" d="M 0 -10 Q 0 0 10 0 Q 0 0 0 10 Q 0 0 -10 0 Q 0 0 0 -10 Z" fill="#FEF08A" />
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Open Shackle (Animates up and away) -->
+    <g class="shackle-open">
+        <use href="#shackle-opened" transform="translate(0,6)" stroke="#475569" />
+        <use href="#shackle-opened" transform="translate(0,3)" stroke="#64748B" />
+        <use href="#shackle-opened" stroke="#94A3B8" />
+        <use href="#shackle-opened" stroke="url(#metal-grad)" />
+    </g>
+
+    <!-- Lock Body (Bounces down slightly in reaction) -->
+    <g class="lock-body">
+        <use href="#body" transform="translate(0,6)" fill="#064E3B" />
+        <use href="#body" transform="translate(0,3)" fill="#047857" />
+        <use href="#body" fill="url(#gold-grad)" />
+        
+        <!-- Keyhole -->
+        <circle cx="100" cy="115" r="6" fill="#1E293B" />
+        <path d="M 96 118 L 104 118 L 106 130 L 94 130 Z" fill="#1E293B" />
+        <circle cx="100" cy="115" r="4" fill="#0F172A" />
+
+        <use href="#body" fill="url(#metal-grad)" />
+    </g>
+
+    <use href="#star" x="80" y="80" class="sparkle" />
+
+</svg>

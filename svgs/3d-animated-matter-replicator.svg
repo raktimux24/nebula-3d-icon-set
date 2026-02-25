@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(40px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Object materializing from bottom up (clipping path equivalent or simple opacity mask) */
+    .materialize {
+      animation: buildUp 5s infinite;
+    }
+    @keyframes buildUp {
+      0%, 10% { opacity: 0; transform: translateY(20px); clip-path: inset(100% 0 0 0); }
+      50%, 80% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+      90%, 100% { opacity: 0; filter: blur(10px); }
+    }
+
+    /* Laser beams etching the object */
+    .laser-beam {
+      animation: laserSweep 5s infinite;
+    }
+    @keyframes laserSweep {
+      0%, 10% { opacity: 0; stroke-dashoffset: 100; }
+      15%, 45% { opacity: 1; stroke-dashoffset: 0; }
+      50%, 100% { opacity: 0; stroke-dashoffset: -100; }
+    }
+    /* Move laser contact point */
+    .laser-node {
+      animation: nodeSweep 5s infinite;
+    }
+    @keyframes nodeSweep {
+      0%, 10% { transform: translateY(20px) scale(0); opacity: 0; }
+      15%, 45% { transform: translateY(0) scale(1); opacity: 1; }
+      50%, 100% { transform: translateY(-20px) scale(0); opacity: 0; }
+    }
+
+    /* Base plate ring glow */
+    .ring-glow {
+      animation: padGlow 2.5s infinite alternate;
+      transform-origin: 400px 580px;
+    }
+    @keyframes padGlow {
+      0% { scale: 1; opacity: 0.5; }
+      100% { scale: 1.1; opacity: 0.9; }
+    }
+
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="580" rx="160" ry="40" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <g filter="url(#shadow)">
+      
+      <!-- Replicator Base Pad -->
+      <ellipse cx="400" cy="580" rx="160" ry="40" fill="#64748b" />
+      <ellipse cx="400" cy="560" rx="160" ry="40" fill="#cbd5e1" stroke="#94a3b8" stroke-width="4" />
+      <ellipse cx="400" cy="560" rx="130" ry="30" fill="#f8fafc" />
+      
+      <!-- Glowing inner pad rings -->
+      <ellipse cx="400" cy="560" rx="100" ry="22" fill="none" stroke="#e0f2fe" stroke-width="6" class="ring-glow" />
+      <ellipse cx="400" cy="560" rx="100" ry="22" fill="none" stroke="#38bdf8" stroke-width="2" class="ring-glow" style="animation-duration: 1s;" />
+      
+      <!-- Back Replicator Arch/Casing -->
+      <!-- Draw it standing up behind the pad -->
+      <path d="M 240,560 L 240,300 A 160 160 0 0 1 560,300 L 560,560 L 520,560 L 520,300 A 120 120 0 0 0 280,300 L 280,560 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+      
+      <path d="M 280,300 A 120 120 0 0 1 520,300" fill="none" stroke="#cbd5e1" stroke-width="20" />
+      <path d="M 280,300 A 120 120 0 0 1 520,300" fill="none" stroke="#f8fafc" stroke-width="4" />
+
+      <!-- Energy Emitters (Nodes on the arch) -->
+      <!-- Left emitter -->
+      <polygon points="270,350 310,350 300,380 280,380" fill="#475569" />
+      <circle cx="290" cy="385" r="5" fill="#38bdf8" />
+      <!-- Top emitter -->
+      <polygon points="380,180 420,180 410,220 390,220" fill="#475569" />
+      <circle cx="400" cy="225" r="5" fill="#38bdf8" />
+      <!-- Right emitter -->
+      <polygon points="530,350 490,350 500,380 520,380" fill="#475569" />
+      <circle cx="510" cy="385" r="5" fill="#38bdf8" />
+
+      <!-- The Object being replicated (e.g. an Apple or geometric shape) -->
+      <!-- Let's do a complex isometric cube / crystal -->
+      <g class="materialize">
+        <g transform="translate(400, 480)">
+          <!-- Crystal shape -->
+          <polygon points="0,-80 40,-40 0,60 -40,-40" fill="#38bdf8" opacity="0.8" />
+          <polygon points="0,-80 40,-40 0,0" fill="#7dd3fc" />
+          <polygon points="0,-80 -40,-40 0,0" fill="#e0f2fe" />
+          <polygon points="0,0 40,-40 0,60" fill="#0ea5e9" />
+          <polygon points="0,0 -40,-40 0,60" fill="#bae6fd" />
+        </g>
+      </g>
+
+      <!-- Laser beams building the object -->
+      <!-- Track up and down the crystal -->
+      <g class="laser-beam" stroke-dasharray="200" stroke="#0ea5e9" stroke-width="3" fill="none">
+        <line x1="290" y1="385" x2="380" y2="480" />
+        <line x1="400" y1="225" x2="400" y2="400" />
+        <line x1="510" y1="385" x2="420" y2="480" />
+      </g>
+
+      <!-- Sparkles at contact point -->
+      <g class="laser-node" transform="translate(400, 440)">
+        <circle cx="0" cy="0" r="10" fill="#7dd3fc" opacity="0.8" />
+        <circle cx="-20" cy="40" r="8" fill="#e0f2fe" opacity="0.8" />
+        <circle cx="20" cy="40" r="8" fill="#bae6fd" opacity="0.8" />
+      </g>
+
+    </g>
+
+  </g>
+</svg>

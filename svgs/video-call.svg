@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="camera-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-opacity="0.3" flood-color="#0f172a" />
+    </filter>
+  </defs>
+  <style>
+    @keyframes nod {
+      0%, 40% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-4px) rotate(-6deg); }
+      60% { transform: translateY(4px) rotate(4deg); }
+      70% { transform: translateY(-2px) rotate(-2deg); }
+      80%, 100% { transform: translateY(0) rotate(0); }
+    }
+    @keyframes blink {
+      0%, 49% { fill: #ef4444; filter: drop-shadow(0 0 4px #ef4444); }
+      50%, 100% { fill: #450a0a; filter: none; }
+    }
+    .camera { transform-origin: 90px 90px; animation: nod 4s infinite ease-in-out; filter: url(#camera-shadow); }
+    .rec-dot { animation: blink 1s infinite alternate; }
+  </style>
+
+  <g class="camera">
+    <!-- Right side hood/flash (Bottom layer for 3D) -->
+    <polygon points="130,105 170,85 170,145 130,125" fill="#1e293b" />
+    
+    <!-- Main Body Box (Bottom layer for 3D) -->
+    <rect x="40" y="75" width="100" height="60" rx="15" fill="#334155" />
+
+    <!-- Right side hood/flash (Front layer) -->
+    <polygon points="130,90 170,70 170,130 130,110" fill="#475569" />
+
+    <!-- Main Body Box (Front layer) -->
+    <rect x="40" y="60" width="100" height="60" rx="15" fill="#64748b" />
+
+    <!-- Details on the hood -->
+    <circle class="rec-dot" cx="150" cy="100" r="5" />
+    <circle cx="150" cy="85" r="3" fill="#cbd5e1" opacity="0.5" />
+
+    <!-- The Lens Assembly -->
+    <ellipse cx="90" cy="90" rx="25" ry="25" fill="#0f172a" />
+    <ellipse cx="88" cy="88" rx="18" ry="18" fill="#1e293b" />
+    <!-- Lens Highlight -->
+    <ellipse cx="82" cy="82" rx="7" ry="7" fill="#f8fafc" opacity="0.3" />
+  </g>
+</svg>

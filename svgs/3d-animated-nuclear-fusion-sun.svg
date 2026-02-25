@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Magnetic field toroid spinning */
+    .containment-ring {
+      transform-origin: 400px 400px;
+      animation: spinRing 4s infinite linear;
+    }
+    .containment-ring-rev {
+      transform-origin: 400px 400px;
+      animation: spinRing 5s infinite linear reverse;
+    }
+    @keyframes spinRing {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* The 'Sun' pulsing and glowing in the center */
+    .fusion-core {
+      animation: pulseCore 2s infinite alternate ease-in-out;
+    }
+    @keyframes pulseCore {
+      0% { transform: scale(1); fill: #facc15; filter: drop-shadow(0 0 10px #facc15); stroke-width: 2; }
+      100% { transform: scale(1.1); fill: #fef08a; filter: drop-shadow(0 0 30px #fef08a); stroke-width: 6; }
+    }
+
+    /* High energy plasma streams */
+    .plasma {
+      stroke-dasharray: 20 20;
+      animation: plasmaFlow 1s infinite linear;
+    }
+    .plasma.reverse {
+      animation: plasmaFlowRev 1s infinite linear;
+    }
+    @keyframes plasmaFlow { to { stroke-dashoffset: -40; } }
+    @keyframes plasmaFlowRev { to { stroke-dashoffset: 40; } }
+
+    /* Floating energy orbs */
+    .orb {
+      animation: orbitParticle 3s infinite linear;
+      transform-origin: center;
+    }
+    .orb2 { animation-duration: 2s; animation-direction: reverse; }
+    
+    @keyframes orbitParticle {
+      0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="650" rx="150" ry="40" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <g filter="url(#shadow)">
+      
+      <!-- Base Structure (Tokamak reactor base) -->
+      <!-- Draw as an isometric hex base -->
+      <polygon points="300,600 400,550 500,600 500,650 400,700 300,650" fill="#475569" />
+      <polygon points="300,600 400,550 500,600 500,620 400,670 300,620" fill="#334155" />
+      <polygon points="300,600 400,650 400,700 300,650" fill="#64748b" />
+      <polygon points="400,650 500,600 500,650 400,700" fill="#1e293b" />
+
+      <!-- Center Pillar / Core mount -->
+      <polygon points="370,450 430,450 430,550 370,550" fill="#e2e8f0" />
+      <polygon points="370,450 400,465 400,565 370,550" fill="#94a3b8" />
+      <polygon points="400,465 430,450 430,550 400,565" fill="#64748b" />
+
+      <!-- Back Half of Magnetic Toroid / Containment Rings -->
+      <g stroke="#38bdf8" stroke-width="6" opacity="0.4" fill="none">
+         <ellipse cx="400" cy="400" rx="150" ry="50" transform="rotate(-20 400 400)" />
+         <ellipse cx="400" cy="400" rx="150" ry="50" transform="rotate(20 400 400)" />
+      </g>
+      <g stroke="#0ea5e9" stroke-width="3" opacity="0.6" fill="none" class="containment-ring">
+         <ellipse cx="400" cy="400" rx="200" ry="80" />
+      </g>
+      
+      <!-- Energy streams pulling in (Back layer) -->
+      <path d="M 400,200 Q 500,300 400,400" stroke="#fcd34d" stroke-width="4" fill="none" class="plasma reverse" opacity="0.5" />
+      <path d="M 200,400 Q 300,500 400,400" stroke="#f87171" stroke-width="4" fill="none" class="plasma" opacity="0.5" />
+
+      <!-- The Core "Star" / Fusion Plasma -->
+      <g transform="translate(400, 400)">
+        
+        <!-- Corona Glow -->
+        <circle cx="0" cy="0" r="70" fill="#fb923c" opacity="0.3" filter="blur(5px)" />
+        <circle cx="0" cy="0" r="50" fill="#facc15" opacity="0.5" filter="blur(2px)" />
+        
+        <!-- Core body -->
+        <!-- We'll make it an isometric star/diamond shape slowly pulsing -->
+        <g class="fusion-core" stroke="#fef08a">
+          <polygon points="0,-40 25,-15 40,0 25,15 0,40 -25,15 -40,0 -25,-15" />
+          <circle cx="0" cy="0" r="20" fill="#ffffff" />
+        </g>
+
+        <!-- Orbiting Particles (Isotopes fusing) -->
+        <g fill="#bfdbfe">
+          <!-- The container translates them, orbit particle rotates them -->
+          <circle cx="0" cy="0" r="5" class="orb" />
+          <circle cx="0" cy="0" r="8" class="orb orb2" fill="#fca5a5" />
+        </g>
+      </g>
+
+      <!-- Front Half of Magnetic Toroid / Containment Rings -->
+      <g stroke="#38bdf8" stroke-width="6" fill="none">
+         <!-- Clipped so only front half shows -->
+         <path d="M 258,452 A 150 50 0 0 0 542,348" transform="rotate(-20 400 400)" />
+         <path d="M 258,348 A 150 50 0 0 0 542,452" transform="rotate(20 400 400)" />
+      </g>
+      
+      <g stroke="#0ea5e9" stroke-width="3" fill="none" class="containment-ring-rev">
+         <ellipse cx="400" cy="400" rx="180" ry="60" stroke-dasharray="40 20" />
+      </g>
+
+      <!-- Energy streams pulling in (Front layer) -->
+      <path d="M 600,400 Q 500,300 400,400" stroke="#fcd34d" stroke-width="4" fill="none" class="plasma" />
+      <path d="M 400,600 Q 300,500 400,400" stroke="#f87171" stroke-width="4" fill="none" class="plasma reverse" />
+
+      <!-- Front Structural Supports for the Toroid -->
+      <!-- Arm Left -->
+      <polygon points="250,450 300,380 320,390 270,460" fill="#e2e8f0" />
+      <polygon points="270,460 320,390 320,410 270,480" fill="#64748b" />
+      <polygon points="250,450 270,480 270,460 250,430" fill="#94a3b8" />
+      
+      <!-- Arm Right -->
+      <polygon points="550,450 500,380 480,390 530,460" fill="#cbd5e1" />
+      <polygon points="530,460 480,390 480,410 530,480" fill="#475569" />
+      <polygon points="550,450 530,480 530,460 550,430" fill="#64748b" />
+
+    </g>
+
+  </g>
+</svg>

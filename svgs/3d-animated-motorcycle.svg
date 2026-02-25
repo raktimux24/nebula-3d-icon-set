@@ -1,0 +1,237 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="moto-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-4" dy="15" stdDeviation="8" flood-color="#000000" flood-opacity="0.5" result="shadow" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <filter id="smoke-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="fairing-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" /> <!-- Emerald Green -->
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+
+    <linearGradient id="tire-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    
+    <linearGradient id="exhaust-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <linearGradient id="windshield-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Sport Bike Wheel Component -->
+    <g id="moto-wheel">
+      <!-- Dark Tire -->
+      <circle cx="0" cy="0" r="80" fill="#1e293b" stroke="url(#tire-grad)" stroke-width="25" filter="url(#moto-3d)" />
+      <!-- Rim -->
+      <circle cx="0" cy="0" r="65" fill="none" stroke="#ef4444" stroke-width="4" />
+      <!-- Hub -->
+      <circle cx="0" cy="0" r="15" fill="url(#metal-grad)" filter="url(#moto-3d)" />
+      <!-- Brake Rotor -->
+      <circle cx="0" cy="0" r="45" fill="none" stroke="#cbd5e1" stroke-width="15" stroke-dasharray="10 5" opacity="0.8" />
+      <!-- Spokes (3-spoke split design) -->
+      <g stroke="url(#metal-grad)" stroke-width="16" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="-65" />
+        <line x1="0" y1="0" x2="56" y2="33" />
+        <line x1="0" y1="0" x2="-56" y2="33" />
+      </g>
+    </g>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Idle revving (constant high frequency tiny shake).
+      2. Large rev up (bigger shake).
+      3. Acceleration tilt (mini wheelie, body tilts backwards and squashes rear suspension).
+      4. Exhaust puffs sync with revving and acceleration.
+    */
+
+    .moto-body {
+      transform-origin: 250px 550px; /* Pivot around rear wheel contact patch */
+      animation: revAndLaunch 5s infinite;
+    }
+
+    .shaker {
+      animation: chassisShake 0.1s infinite alternate; /* V-twin vibration */
+    }
+
+    .wheel-spin {
+      animation: fastSpin 5s ease-in-out infinite;
+    }
+
+    .exhaust-puff {
+      animation: puffOut 5s infinite;
+      transform-origin: 200px 480px; /* Exhaust pipe tip */
+    }
+    
+    .exhaust-puff-2 {
+      animation: puffOut 5s 0.2s infinite;
+      transform-origin: 200px 480px;
+    }
+
+    /* Rotation matches the wheel spin, but starts slow and speeds up on launch */
+    @keyframes fastSpin {
+      0%, 20% { transform: rotate(0deg); }
+      100% { transform: rotate(1440deg); } /* Fast spin on launch */
+    }
+
+    /* Engine vibration */
+    @keyframes chassisShake {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(1.5px) rotate(0.2deg); }
+    }
+
+    /* The main cycle: wait, rev, launch, return */
+    @keyframes revAndLaunch {
+      0%, 20% { transform: rotate(0deg) scaleY(1); } /* Idle */
+      25% { transform: rotate(-2deg) scaleY(0.98); } /* Tiny rev */
+      30% { transform: rotate(0deg) scaleY(1); }
+      35% { transform: rotate(-4deg) scaleY(0.95); } /* Big rev */
+      40% { transform: rotate(0deg) scaleY(1); }
+      50% { transform: rotate(-15deg) scaleY(0.9) translateX(30px); } /* Hard Launch! Rear squats, body tilts back */
+      70% { transform: rotate(-5deg) scaleY(0.98) translateX(100px); } /* Airborne/moving forward */
+      85% { transform: rotate(0deg) scaleY(1) translateX(120px); opacity: 1; }
+      95% { transform: rotate(0deg) scaleY(1) translateX(150px); opacity: 0; }
+      96% { transform: rotate(0deg) scaleY(1) translateX(-200px); opacity: 0; } /* Reset invisibly */
+      100% { transform: rotate(0deg) scaleY(1) translateX(0px); opacity: 1; }
+    }
+
+    /* Exhaust smoke expands and fades */
+    @keyframes puffOut {
+      0%, 24% { transform: scale(0); opacity: 0; }
+      25% { transform: scale(0.5) translateX(-20px); opacity: 0.8; } /* Small puff on rev */
+      30% { transform: scale(1) translateX(-50px) translateY(-10px); opacity: 0; }
+      34% { transform: scale(0); opacity: 0; }
+      35% { transform: scale(0.8) translateX(-30px); opacity: 0.9; } /* Big puff on big rev */
+      42% { transform: scale(1.5) translateX(-80px) translateY(-20px); opacity: 0; }
+      49% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2) translateX(-40px); opacity: 1; } /* Massive puff on launch */
+      60% { transform: scale(3) translateX(-150px) translateY(-40px); opacity: 0; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="650" rx="300" ry="20" fill="#000000" opacity="0.15" />
+
+  <!-- Exhaust Smoke -->
+  <g filter="url(#smoke-blur)" opacity="0.8">
+    <circle cx="180" cy="460" r="30" fill="#64748b" class="exhaust-puff" />
+    <circle cx="150" cy="480" r="40" fill="#94a3b8" class="exhaust-puff-2" />
+    <circle cx="120" cy="450" r="50" fill="#cbd5e1" class="exhaust-puff" style="animation-delay: 0.1s" />
+  </g>
+
+  <!-- Complete Motorcycle -->
+  <g class="moto-body">
+    <g class="shaker">
+      
+      <!-- Rear Wheel -->
+      <g transform="translate(250, 550)">
+        <g class="wheel-spin">
+          <use href="#moto-wheel" />
+        </g>
+      </g>
+
+      <!-- Front Wheel -->
+      <g transform="translate(600, 550)">
+        <g class="wheel-spin">
+          <use href="#moto-wheel" />
+        </g>
+      </g>
+
+      <!-- 3D Body & Fairings -->
+      <g filter="url(#moto-3d)">
+        <!-- Swingarm (Connects rear wheel to frame) -->
+        <polygon points="250,550 380,500 400,520" fill="url(#metal-grad)" />
+        <circle cx="390" cy="510" r="15" fill="#1e293b" /> <!-- Pivot -->
+
+        <!-- Front Forks -->
+        <line x1="600" y1="550" x2="520" y2="350" stroke="url(#metal-grad)" stroke-width="20" stroke-linecap="round" />
+        <!-- Gold Fork stanchions (racing suspension) -->
+        <line x1="600" y1="550" x2="560" y2="450" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" />
+        <!-- Front Fender -->
+        <path d="M 520 450 C 600 420, 680 480, 670 500 C 650 490, 600 450, 520 460 Z" fill="url(#fairing-grad)" />
+
+        <!-- Main Frame / Engine Case -->
+        <path d="M 380 500 L 460 520 C 480 520, 500 480, 480 440 L 440 380 L 380 400 Z" fill="#1e293b" />
+        <!-- Engine detail -->
+        <circle cx="430" cy="470" r="35" fill="url(#metal-grad)" />
+        <rect x="410" y="440" width="40" height="30" rx="4" fill="#64748b" />
+        <line x1="410" y1="445" x2="450" y2="445" stroke="#334155" stroke-width="3" />
+        <line x1="410" y1="455" x2="450" y2="455" stroke="#334155" stroke-width="3" />
+        <line x1="410" y1="465" x2="450" y2="465" stroke="#334155" stroke-width="3" />
+
+        <!-- Exhaust Pipe -->
+        <path d="M 430 500 C 400 560, 300 550, 200 480" fill="none" stroke="url(#exhaust-grad)" stroke-width="22" stroke-linecap="round" />
+        <!-- Exhaust Canister -->
+        <rect x="180" y="450" width="100" height="35" rx="10" transform="rotate(-30 200 480)" fill="url(#metal-grad)" stroke="#0f172a" stroke-width="2" />
+        <ellipse cx="180" cy="467" rx="8" ry="17" transform="rotate(-30 180 467)" fill="#0f172a" /> <!-- Hole -->
+
+        <!-- Side Fairing (Main colored body covering engine) -->
+        <path d="M 500 350 C 580 370, 550 500, 460 520 C 440 500, 400 400, 500 350 Z" fill="url(#fairing-grad)" />
+        <!-- Fairing cutouts / vents -->
+        <polygon points="480,420 520,410 500,480" fill="#0f172a" opacity="0.8" />
+        <polygon points="460,370 490,360 470,410" fill="#0f172a" opacity="0.8" />
+
+        <!-- Gas Tank -->
+        <path d="M 400 380 C 420 300, 500 310, 520 350 C 520 350, 450 420, 400 380 Z" fill="url(#fairing-grad)" />
+        <!-- Tank Highlight -->
+        <path d="M 420 350 C 430 310, 480 320, 500 340" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.4" />
+
+        <!-- Rider Seat -->
+        <path d="M 330 380 L 400 380 C 420 380, 400 350, 380 350 L 330 350 Z" fill="#0f172a" />
+        
+        <!-- Pillion (Passenger) Seat & Tail Section -->
+        <path d="M 230 300 L 330 350 L 360 410 L 250 350 Z" fill="url(#fairing-grad)" />
+        <path d="M 250 310 L 320 340 L 300 350 L 240 330 Z" fill="#1e293b" /> <!-- Seat pad -->
+        
+        <!-- Tail Light -->
+        <polygon points="230,300 240,320 220,320" fill="#ef4444" />
+
+        <!-- Front Cowl / Nose -->
+        <path d="M 520 350 C 560 300, 600 320, 620 370 C 620 370, 580 400, 500 350 Z" fill="url(#fairing-grad)" />
+        <!-- Headlight -->
+        <polygon points="580,350 620,370 590,380" fill="#f8fafc" />
+        <polygon points="590,355 615,368 595,372" fill="#60a5fa" />
+
+        <!-- Windshield -->
+        <path d="M 500 320 C 530 270, 580 290, 600 320 L 520 350 Z" fill="url(#windshield-grad)" />
+        <!-- Windshield Highlight -->
+        <path d="M 520 290 C 540 270, 570 290, 580 310" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+
+        <!-- Handlebars / Clip-ons -->
+        <circle cx="500" cy="330" r="10" fill="url(#metal-grad)" />
+        <line x1="500" y1="330" x2="480" y2="300" stroke="#1e293b" stroke-width="12" stroke-linecap="round" />
+        <circle cx="480" cy="300" r="12" fill="#0f172a" /> <!-- Grip -->
+        <line x1="480" y1="300" x2="520" y2="290" stroke="url(#metal-grad)" stroke-width="4" stroke-linecap="round" /> <!-- Brake lever -->
+
+        <!-- Details / Decals -->
+        <!-- White Racing Stripe -->
+        <path d="M 280 340 L 400 380 C 430 390, 460 420, 480 450 L 500 450 C 480 410, 440 370, 410 360 L 290 320 Z" fill="#ffffff" opacity="0.9" />
+
+      </g>
+    </g>
+  </g>
+
+</svg>

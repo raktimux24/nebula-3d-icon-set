@@ -1,0 +1,189 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D filter for the hammer -->
+    <filter id="hammer-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+    </filter>
+
+    <filter id="wood-3d" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Metal head left/right -->
+    <linearGradient id="metal-horiz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="20%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="80%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    <linearGradient id="wood-handle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="red-grip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="50%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+
+    <!-- Wood block gradient -->
+    <linearGradient id="wood-block" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Hammer pulls back (rotates right).
+      2. Swings down hard to hit nail.
+      3. Recoil bounce.
+      4. Nail sinks on impact.
+      5. Impact dust ring expands on hit.
+    */
+
+    /* Pivot point near the user's hand at bottom right */
+    .hammer-swing {
+      transform-origin: 600px 700px;
+      animation: swingImpact 4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    .nail-sink {
+      transform-origin: 400px 600px;
+      animation: strikeSink 4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    .impact-wave {
+      transform-origin: 400px 580px;
+      animation: ringExpand 4s ease-out infinite;
+    }
+
+    .dust-spark {
+      transform-origin: 400px 580px;
+      animation: sparkFly 4s ease-out infinite;
+    }
+
+    @keyframes swingImpact {
+      0%, 15% { transform: rotate(45deg); } /* Pulled way back */
+      20% { transform: rotate(-5deg); } /* The Strike */
+      25% { transform: rotate(10deg); } /* Recoil 1 */
+      30% { transform: rotate(0deg); }   /* Recoil settle */
+      35%, 55% { transform: rotate(0deg); } /* Rest on nail */
+      /* Pull back for next strike */
+      70%, 100% { transform: rotate(45deg); } 
+    }
+
+    @keyframes strikeSink {
+      0%, 19% { transform: translateY(-30px); } /* High before hit */
+      20%, 65% { transform: translateY(10px); } /* Driven in */
+      70%, 100% { transform: translateY(-30px); } /* Reset instantly, mostly obscured during pull back */
+    }
+
+    @keyframes ringExpand {
+      0%, 19% { transform: scale(0) scaleY(0.3); opacity: 0; stroke-width: 10px; }
+      20% { transform: scale(0.2) scaleY(0.3); opacity: 0.8; stroke-width: 15px; }
+      35%, 100% { transform: scale(2) scaleY(0.3); opacity: 0; stroke-width: 2px; }
+    }
+
+    @keyframes sparkFly {
+      0%, 19% { transform: translate(0, 0) scale(0); opacity: 0; }
+      20% { opacity: 1; transform: translate(0, 0) scale(1.5); }
+      35%, 100% { opacity: 0; transform: translate(-80px, -50px) scale(0); }
+    }
+  </style>
+
+  <!-- Background Wood Base -->
+  <g filter="url(#wood-3d)">
+    <rect x="250" y="600" width="300" height="60" rx="5" fill="url(#wood-block)" />
+    <!-- Wood grain line -->
+    <path d="M 250 615 Q 400 600 550 620 M 250 635 Q 400 650 550 630" fill="none" stroke="#78350f" stroke-width="2" opacity="0.6" />
+    <!-- Dimple where nail goes -->
+    <ellipse cx="400" cy="595" rx="10" ry="3" fill="#451a03" />
+  </g>
+
+  <!-- The Nail -->
+  <!-- Target X: 400, Surface Y: 600 -->
+  <!-- Before strike: Y=-30 (Head at 510). After strike: Y=10 (Head at 550) -->
+  <g class="nail-sink">
+    <g filter="url(#hammer-3d)">
+      <!-- Standard nail shaft -->
+      <polygon points="396,540 404,540 402,640 400,650 398,640" fill="url(#metal-grad)" />
+      <!-- Horizontal grip ridges -->
+      <line x1="396" y1="560" x2="404" y2="560" stroke="#64748b" stroke-width="2" />
+      <line x1="396" y1="570" x2="404" y2="570" stroke="#64748b" stroke-width="2" />
+      <line x1="396" y1="580" x2="404" y2="580" stroke="#64748b" stroke-width="2" />
+      <line x1="396" y1="590" x2="404" y2="590" stroke="#64748b" stroke-width="2" />
+      <!-- Flat nail head -->
+      <ellipse cx="400" cy="540" rx="14" ry="4" fill="url(#metal-grad)" />
+      <path d="M 386 540 L 414 540" stroke="#94a3b8" stroke-width="2" />
+    </g>
+  </g>
+
+  <!-- Impact Effects (Drawn over wood and nail) -->
+  <g>
+    <!-- Expanding shockwave ring that scales horizontally -->
+    <circle class="impact-wave" cx="400" cy="580" r="80" fill="none" stroke="#e2e8f0" />
+    <circle class="impact-wave" cx="400" cy="580" r="50" fill="none" stroke="#cbd5e1" style="animation-delay: 0.1s;" />
+    
+    <!-- Spark shooting off left on hit -->
+    <polygon class="dust-spark" points="390,570 380,565 385,575 375,580 385,585 380,595 390,590 395,600 400,590 410,595 405,585 415,580 405,575 410,565 400,570 395,560" fill="#fef08a" />
+  </g>
+
+  <!-- The Hammer -->
+  <!-- Initially held straight to align with target -->
+  <!-- Target X for strike face: 400, Target Y: 535 (hits the nail head before it sinks) -->
+  <g class="hammer-swing">
+    <g filter="url(#hammer-3d)">
+      <!-- Handle Base (Wood) -->
+      <!-- Held roughly horizontally initially, head to the left -->
+      <!-- Center line Y=450, goes from X:420 out to right X:750 -->
+      <path d="M 420 440 L 720 440 Q 740 450 720 460 L 420 460 Q 410 450 420 440 Z" fill="url(#wood-handle)" />
+      
+      <!-- Rubber Grip Section -->
+      <rect x="580" y="438" width="140" height="24" rx="5" fill="url(#red-grip)" />
+      <!-- Grip bands -->
+      <g stroke="#7f1d1d" stroke-width="3" opacity="0.6">
+        <line x1="600" y1="438" x2="600" y2="462" />
+        <line x1="620" y1="438" x2="620" y2="462" />
+        <line x1="640" y1="438" x2="640" y2="462" />
+        <line x1="660" y1="438" x2="660" y2="462" />
+        <line x1="680" y1="438" x2="680" y2="462" />
+        <line x1="700" y1="438" x2="700" y2="462" />
+      </g>
+      <!-- Base knob of handle -->
+      <ellipse cx="730" cy="450" rx="10" ry="16" fill="url(#red-grip)" />
+
+      <!-- The Metal Hammer Head -->
+      <!-- Positioned on left end of handle around X:400 -->
+      <!-- Main center block, connects to wooden stick -->
+      <rect x="360" y="420" width="80" height="60" rx="10" fill="url(#metal-grad)" />
+      <circle cx="400" cy="450" r="15" fill="#e2e8f0" opacity="0.5" /> <!-- Handle hole indicator -->
+
+      <!-- Claws (Right/Top side going up) -->
+      <path d="M 420 420 Q 480 360 490 380 Q 450 420 440 450 Z" fill="url(#metal-horiz)" />
+      <path d="M 430 420 Q 500 350 510 370 Q 460 420 440 460 Z" fill="url(#metal-horiz)" />
+      
+      <!-- Striking Face (Left/Bottom side going down) -->
+      <!-- The bottom face hits the nail. Rotated, the face is at ~390,530 -->
+      <polygon points="370,480 430,480 420,530 380,530" fill="url(#metal-horiz)" />
+      <!-- 3D cylinder end of striking face -->
+      <ellipse cx="400" cy="530" rx="20" ry="8" fill="#e2e8f0" />
+      <ellipse cx="400" cy="530" rx="16" ry="5" fill="none" stroke="#94a3b8" stroke-width="2" />
+      
+    </g>
+  </g>
+
+</svg>

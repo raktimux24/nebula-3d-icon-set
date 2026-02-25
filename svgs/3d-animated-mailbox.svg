@@ -1,0 +1,219 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="box-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-8" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+    </filter>
+    
+    <!-- Letter shadow and depth -->
+    <filter id="letter-3d">
+      <feDropShadow dx="-2" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <linearGradient id="wood-post" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="50%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <!-- Interior shadow -->
+    <radialGradient id="box-interior" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    
+    <radialGradient id="ground-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Master Envelope Graphic -->
+    <g id="envelope">
+      <rect x="-40" y="-30" width="80" height="60" rx="3" fill="#f8fafc" filter="url(#letter-3d)" />
+      <path d="M -40 -30 L 0 0 L 40 -30 Z" fill="#e2e8f0" />
+      <path d="M -40 30 L 0 0 L 40 30 Z" fill="#cbd5e1" opacity="0.5" />
+      <rect x="10" y="-15" width="20" height="10" fill="#dc2626" opacity="0.8" /> <!-- Stamp placeholder -->
+      <line x1="-20" y1="5" x2="20" y2="5" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+      <line x1="-20" y1="15" x2="10" y2="15" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline (6s total):
+      0-10%: Flag starts down, flips up.
+      15-25%: Mailbox door flops open.
+      25-50%: Letters spill out.
+      50-70%: Letters resting on the ground.
+      70-80%: Reverse sequence (letters pop back in, door closes).
+      80-100%: Flag goes down, idle state.
+    */
+
+    .flag {
+      transform-origin: 550px 380px; /* Pivot at the bolt */
+      animation: flipFlag 6s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+    }
+
+    .door {
+      transform-origin: 300px 420px; /* Pivot at the bottom hinge of the door */
+      animation: openDoor 6s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+    }
+
+    /* Individual tumbling letters */
+    .letter-1 { animation: tumble1 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .letter-2 { animation: tumble2 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .letter-3 { animation: tumble3 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes flipFlag {
+      0%, 5% { transform: rotate(90deg); } /* Flag down */
+      15%, 80% { transform: rotate(0deg); } /* Flag up */
+      90%, 100% { transform: rotate(90deg); } /* Back down */
+    }
+
+    @keyframes openDoor {
+      0%, 15% { transform: rotateY(0deg) rotateZ(0deg) skew(0deg); } /* Closed */
+      /* A 2D simulation of a door falling open downwards.
+         The door is drawn as a D-shape. When open, it hangs down. */
+      25%, 70% { transform: translateY(120px) scaleY(-1); } /* Flops open (mirrored down) */
+      80%, 100% { transform: translateY(0px) scaleY(1); }
+    }
+
+    /* The letters start inside the mailbox (hidden or clumped), then fly out and fall. */
+    /* Start pos roughly (340, 360) inside the dark box. */
+    @keyframes tumble1 {
+      0%, 25% { transform: translate(340px, 360px) scale(0) rotate(0deg); opacity: 0; }
+      26% { opacity: 1; transform: translate(340px, 360px) scale(0.5) rotate(0deg); }
+      40%, 70% { transform: translate(200px, 600px) scale(1) rotate(-45deg); opacity: 1; }
+      71%, 100% { opacity: 0; transform: translate(200px, 600px) scale(1) rotate(-45deg); }
+    }
+
+    @keyframes tumble2 {
+      0%, 28% { transform: translate(340px, 360px) scale(0) rotate(10deg); opacity: 0; }
+      29% { opacity: 1; transform: translate(340px, 360px) scale(0.5) rotate(10deg); }
+      45%, 70% { transform: translate(250px, 630px) scale(1) rotate(20deg); opacity: 1; }
+      71%, 100% { opacity: 0; transform: translate(250px, 630px) scale(1) rotate(20deg); }
+    }
+
+    @keyframes tumble3 {
+      0%, 31% { transform: translate(340px, 360px) scale(0) rotate(-15deg); opacity: 0; }
+      32% { opacity: 1; transform: translate(340px, 360px) scale(0.5) rotate(-15deg); }
+      50%, 70% { transform: translate(320px, 650px) scale(1) rotate(-10deg); opacity: 1; }
+      71%, 100% { opacity: 0; transform: translate(320px, 650px) scale(1) rotate(-10deg); }
+    }
+
+  </style>
+
+  <!-- Ground context -->
+  <ellipse cx="400" cy="700" rx="200" ry="25" fill="url(#ground-shadow)" />
+
+  <!-- Wooden Post -->
+  <g filter="url(#box-3d)">
+    <rect x="420" y="450" width="40" height="250" fill="url(#wood-post)" />
+    <!-- Crossbar -->
+    <rect x="350" y="450" width="180" height="30" rx="5" fill="url(#wood-post)" />
+    <!-- Diagonal brace -->
+    <path d="M 460 480 L 460 520 L 510 480 Z" fill="#78350f" />
+    <path d="M 420 480 L 420 520 L 370 480 Z" fill="#78350f" />
+  </g>
+
+  <!-- Mailbox Body Assembly -->
+  <g filter="url(#box-3d)">
+    
+    <!-- Arch body / back -->
+    <!-- Starts at 300 x, width 300, extends to 600 -->
+    <!-- Creates a 3D perspective where right side is smaller (vanishing point) or just parallel block -->
+    <!-- Let's do an isometric-ish side view. -->
+    
+    <!-- Back dome/wall -->
+    <path d="M 600 280 C 600 230, 540 230, 540 280 L 540 420 L 600 420 Z" fill="#475569" />
+
+    <!-- Outer shell / hood -->
+    <path d="M 300 280 
+             C 300 150, 440 150, 440 280 
+             L 600 280 
+             C 600 200, 520 200, 520 280
+             L 300 280 Z" fill="url(#body-grad)" />
+    
+    <!-- Floor of the box -->
+    <path d="M 300 420 L 600 420 L 540 280 L 300 280 Z" fill="#64748b" opacity="0.8" />
+    
+    <!-- Actually, simpler 2.5D arch: -->
+    <!-- Full side panel -->
+    <path d="M 350 250 
+             C 350 200, 600 200, 600 250 
+             L 600 420 
+             L 350 420 Z" fill="url(#body-grad)" />
+    <!-- Top arch depth -->
+    <path d="M 300 280 C 300 180, 450 180, 450 280 L 600 250 C 600 150, 350 150, 300 280 Z" fill="#cbd5e1" />
+    <!-- Side depth connecting -->
+    <path d="M 300 280 L 450 280 L 600 250 L 350 250 Z" fill="#94a3b8" />
+  </g>
+
+  <!-- RE-DRAWING Mailbox correctly as a classic cylinder/arch D-shape -->
+  <!-- We'll clear the above and make a clear isometric projection -->
+  <g filter="url(#box-3d)" transform="translate(0, -30)">
+    
+    <!-- The long side of the mailbox -->
+    <!-- Body -->
+    <path d="M 300 250 
+             C 300 200, 400 200, 400 250
+             L 650 200
+             C 650 150, 550 150, 550 200
+             L 300 250 Z" 
+          fill="url(#body-grad)" opacity="0"/> <!-- Hide that scratchpad -->
+
+    <!-- Right Side (Deep) / Back -->
+    <path d="M 500 200 C 500 120, 620 120, 620 200 L 620 380 L 500 380 Z" fill="#475569" />
+
+    <!-- Top Arch connecting Front to Back -->
+    <path d="M 300 240 C 300 120, 440 120, 440 240 L 620 200 C 620 80, 500 80, 500 200 L 300 240 Z" fill="#94a3b8" />
+    
+    <!-- Right smooth gradient on side -->
+    <path d="M 440 240 L 620 200 L 620 380 L 440 420 Z" fill="url(#body-grad)" />
+
+    <!-- Interior deep void (Visible when door is open) -->
+    <!-- The opening is a D shape at the front -->
+    <path d="M 300 240 C 300 120, 440 120, 440 240 L 440 420 L 300 420 Z" fill="url(#box-interior)" />
+    <!-- Interior floor -->
+    <path d="M 300 420 L 440 420 L 620 380 L 500 380 Z" fill="#020617" opacity="0.6"/>
+
+    <!-- The Flag -->
+    <!-- The flag mounts to the side (440-620 area) -->
+    <g class="flag">
+      <!-- Arm -->
+      <rect x="545" y="320" width="10" height="80" rx="5" fill="#e2e8f0" />
+      <!-- Red fabric/metal -->
+      <path d="M 530 250 L 580 250 L 580 320 L 530 320 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" />
+      <!-- Pivot Bolt -->
+      <circle cx="550" cy="380" r="8" fill="#1e293b" />
+    </g>
+
+    <!-- Tumbling Letters (Ejected from interior) -->
+    <use href="#envelope" class="letter-1" />
+    <use href="#envelope" class="letter-2" />
+    <use href="#envelope" class="letter-3" />
+
+    <!-- The Front Door -->
+    <!-- It fits perfectly over the opening (300 240 to 440 420) -->
+    <g class="door">
+      <!-- Door plate -->
+      <path d="M 300 240 C 300 120, 440 120, 440 240 L 440 420 L 300 420 Z" fill="url(#body-grad)" stroke="#334155" stroke-width="2" />
+      <!-- Knob/Handle on top -->
+      <path d="M 350 180 L 390 180" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" />
+      <circle cx="370" cy="180" r="10" fill="#475569" />
+    </g>
+    
+    <!-- Bottom hinge pin -->
+    <rect x="290" y="415" width="160" height="10" rx="5" fill="#1e293b" />
+
+  </g>
+
+</svg>

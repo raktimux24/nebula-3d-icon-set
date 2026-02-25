@@ -1,0 +1,102 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .bar { transform-origin: bottom; transform-box: fill-box; }
+        .b1 { animation: grow-1 4s ease-in-out infinite; }
+        .b2 { animation: grow-2 4s ease-in-out infinite; }
+        .b3 { animation: grow-3 4s ease-in-out infinite; }
+        
+        @keyframes grow-1 {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(0.8); }
+        }
+        @keyframes grow-2 {
+            0%, 100% { transform: scaleY(0.7); }
+            50% { transform: scaleY(0.5); }
+        }
+        @keyframes grow-3 {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.2); }
+        }
+
+        .line { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw-line 4s ease-in-out infinite; }
+        @keyframes draw-line {
+            0%, 10% { stroke-dashoffset: 200; }
+            40%, 60% { stroke-dashoffset: 0; }
+            90%, 100% { stroke-dashoffset: -200; }
+        }
+
+        #base-shadow { animation: shadow-pulse 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.05); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <g id="chart-base">
+            <rect x="40" y="140" width="120" height="15" rx="4" />
+        </g>
+        
+        <rect id="bar" x="0" y="0" width="20" height="80" rx="4" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="65" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Static Base -->
+    <use href="#chart-base" transform="translate(0,6)" fill="#475569" />
+    <use href="#chart-base" transform="translate(0,3)" fill="#64748B" />
+    <use href="#chart-base" fill="#94A3B8" />
+    <use href="#chart-base" fill="url(#metal-grad)" />
+
+    <!-- Bars Container (Anchored at Y=140 so scaling works upwards) -->
+    <g transform="translate(0, 140)">
+        <!-- Bar 1 -->
+        <g transform="translate(50, -80)">
+            <g class="bar b1">
+                <use href="#bar" transform="translate(0,4)" fill="#0369A1" />
+                <use href="#bar" fill="#0EA5E9" />
+            </g>
+        </g>
+        
+        <!-- Bar 2 -->
+        <g transform="translate(90, -80)">
+            <g class="bar b2">
+                <use href="#bar" transform="translate(0,4)" fill="#047857" />
+                <use href="#bar" fill="#10B981" />
+            </g>
+        </g>
+        
+        <!-- Bar 3 -->
+        <g transform="translate(130, -80)">
+            <g class="bar b3">
+                <use href="#bar" transform="translate(0,4)" fill="#6D28D9" />
+                <use href="#bar" fill="#8B5CF6" />
+            </g>
+        </g>
+    </g>
+
+    <!-- Animated Trend Line Overlay -->
+    <!-- The line goes roughly from top of b1 -> b2 -> b3. 
+         X points: 60, 100, 140.
+         Y points: b1 scale 0.4 = 140 - (80*0.4) = 140-32 = 108.
+                   b2 scale 0.7 = 140 - (80*0.7) = 140-56 = 84.
+                   b3 scale 1 = 140 - 80 = 60. 
+         We'll just draw a fixed path that gets revealed to signify "growth". -->
+    
+    <g transform="translate(0, -10)">
+        <!-- 3D depth line below main line -->
+        <path class="line" d="M 50 120 L 90 90 L 140 40 L 160 30" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,4)" />
+        <path class="line" d="M 50 120 L 90 90 L 140 40 L 160 30" fill="none" stroke="#FDE047" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <!-- Line point dots -->
+        <!-- Just an extra flourish, we can keep them static or pulse them -->
+        <circle cx="90" cy="90" r="5" fill="#FDE047" />
+        <circle cx="140" cy="40" r="5" fill="#FDE047" />
+    </g>
+
+</svg>

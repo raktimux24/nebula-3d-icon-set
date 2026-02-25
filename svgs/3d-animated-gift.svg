@@ -1,0 +1,84 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .box-lid { animation: pop-lid 5s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 80px; }
+        @keyframes pop-lid {
+            0%, 20%, 80%, 100% { transform: translateY(0) rotate(0deg); }
+            35%, 65% { transform: translateY(-40px) rotate(8deg); }
+        }
+
+        .confetti { animation: burst 5s cubic-bezier(0.25, 1, 0.5, 1) infinite; opacity: 0; transform-origin: 100px 80px; }
+        .c1 { fill: #0EA5E9; }
+        .c2 { fill: #FBBF24; animation-delay: 0.1s; }
+        .c3 { fill: #10B981; animation-delay: 0.2s; }
+        
+        @keyframes burst {
+            0%, 15%, 85%, 100% { transform: translateY(0) scale(0); opacity: 0; }
+            35%, 65% { opacity: 1; transform: translateY(-60px) scale(1) rotate(45deg); }
+        }
+
+        /* Specific transform offsets for confetti particles */
+        .cp1 { transform: translate(-30px, -20px); }
+        .cp2 { transform: translate(0px, -40px); }
+        .cp3 { transform: translate(30px, -20px); }
+
+        #base-shadow { animation: shadow-pop 5s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pop {
+            0%, 20%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+            35%, 65% { transform: scale(1.1); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <rect id="box-base" x="60" y="90" width="80" height="70" rx="6" />
+        <rect id="box-lid" x="50" y="70" width="100" height="25" rx="4" />
+        
+        <path id="ribbon-bow" d="M 100 70 Q 70 50 80 80 L 100 70 Q 130 50 120 80 Z" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Confetti Particles -->
+    <g class="confetti">
+        <rect x="70" y="80" width="8" height="8" class="c1 cp1" />
+        <rect x="96" y="80" width="8" height="8" class="c2 cp2" />
+        <rect x="122" y="80" width="8" height="8" class="c3 cp3" />
+    </g>
+
+    <!-- Base Box -->
+    <g>
+        <use href="#box-base" transform="translate(0,6)" fill="#4338CA" />
+        <use href="#box-base" transform="translate(0,3)" fill="#6366F1" />
+        <use href="#box-base" fill="#818CF8" />
+        
+        <!-- Ribbon Wrap (Vertical) -->
+        <rect x="90" y="90" width="20" height="70" fill="#F43F5E" />
+        
+        <use href="#box-base" fill="url(#metal-grad)" />
+    </g>
+
+    <!-- Box Lid (Animated) -->
+    <g class="box-lid">
+        <!-- 3D Lid Depth -->
+        <use href="#box-lid" transform="translate(0,6)" fill="#4338CA" />
+        <use href="#box-lid" transform="translate(0,3)" fill="#6366F1" />
+        <use href="#box-lid" fill="#818CF8" />
+
+        <!-- Lid Ribbon Wrap -->
+        <rect x="90" y="70" width="20" height="25" fill="#F43F5E" />
+        
+        <!-- Lid Bow -->
+        <use href="#ribbon-bow" transform="translate(0,3)" fill="#BE123C" />
+        <use href="#ribbon-bow" fill="#F43F5E" />
+
+        <!-- Center Knot -->
+        <circle cx="100" cy="70" r="8" fill="#E11D48" />
+
+        <use href="#box-lid" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

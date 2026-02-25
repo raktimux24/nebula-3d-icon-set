@@ -1,0 +1,125 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .piece1 { animation: float-1 4s ease-in-out infinite; transform-origin: 80px 80px; }
+        @keyframes float-1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-5px, -5px) rotate(-5deg); }
+        }
+
+        .piece2 { animation: float-2 4s ease-in-out infinite; transform-origin: 120px 120px; }
+        @keyframes float-2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(5px, 5px) rotate(5deg); }
+        }
+
+        .piece-click { animation: click-together 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; }
+        @keyframes click-together {
+            0%, 40%, 100% { transform: translate(0, 0); }
+            50%, 90% { transform: translate(10px, 10px); } /* Brings part 1 closer to part 2 conceptually, but let's animate the group */
+        }
+        
+        /* Better approach: animate the two pieces coming together */
+        .puzzle { animation: assemble 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; }
+        @keyframes assemble {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); } /* Pop when assembled */
+        }
+
+        #p1-group { animation: slide-1 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; }
+        @keyframes slide-1 {
+            0%, 20%, 80%, 100% { transform: translate(-10px, -10px); } /* apart */
+            40%, 60% { transform: translate(0px, 0px); } /* joined */
+        }
+
+        #p2-group { animation: slide-2 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; }
+        @keyframes slide-2 {
+            0%, 20%, 80%, 100% { transform: translate(10px, 10px); } /* apart */
+            40%, 60% { transform: translate(0px, 0px); } /* joined */
+        }
+
+        #base-shadow { animation: shadow-assem 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-assem {
+            0%, 20%, 80%, 100% { transform: scale(1.1); opacity: 0.4; }
+            40%, 60% { transform: scale(1); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <!-- The classic puzzle piece shape: Square with lobes (tabs) and cutouts (blanks) -->
+        <!-- Center is 100,100. Size 60x60 -->
+        
+        <!-- Top-Left Piece (p1) -->
+        <!-- Starts 40,40. Right edge has a cutout, bottom edge has a tab -->
+        <path id="p1-shape" d="
+            M 40 40 
+            L 100 40 
+            L 100 60
+            A 15 15 0 1 0 100 80
+            L 100 100
+            L 80 100
+            A 15 15 0 1 1 60 100
+            L 40 100
+            Z" />
+
+        <!-- Bottom-Right Piece (p2) -->
+        <!-- Starts 100,100. Left edge has a tab, top edge has a cutout -->
+        <path id="p2-shape" d="
+            M 100 100
+            L 100 80
+            A 15 15 0 1 0 100 60
+            L 100 40
+            L 160 40
+            L 160 100
+            L 160 160
+            L 100 160
+            L 100 140
+            A 15 15 0 1 0 100 120
+            Z" /> <!-- Wait, that's not a square block. -->
+        
+        <!-- Let's do a simpler 2-piece lock. -->
+        <!-- Top piece / Left Piece -->
+        <path id="piece-left" d="
+            M 40 50 
+            L 100 50 
+            L 100 80
+            A 15 15 0 1 1 100 110 /* Outward Tab on right */
+            L 100 150
+            L 40 150
+            Z" />
+        
+        <path id="piece-right" d="
+            M 100 50 
+            L 160 50
+            L 160 150
+            L 100 150
+            L 100 110
+            A 15 15 0 1 1 100 80 /* Inward Cutout on left */
+            Z" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="puzzle">
+        <!-- Left Piece -->
+        <g id="p1-group">
+            <use href="#piece-left" transform="translate(0,6)" fill="#B91C1C" />
+            <use href="#piece-left" transform="translate(0,3)" fill="#E11D48" />
+            <use href="#piece-left" fill="#F43F5E" />
+            <use href="#piece-left" fill="url(#metal-grad)" />
+        </g>
+        
+        <!-- Right Piece -->
+        <g id="p2-group">
+            <use href="#piece-right" transform="translate(0,6)" fill="#1D4ED8" />
+            <use href="#piece-right" transform="translate(0,3)" fill="#2563EB" />
+            <use href="#piece-right" fill="#3B82F6" />
+            <use href="#piece-right" fill="url(#metal-grad)" />
+        </g>
+    </g>
+
+</svg>

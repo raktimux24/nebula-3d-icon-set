@@ -1,0 +1,105 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .wrench { animation: tighten-wrench 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 150px 50px; }
+        @keyframes tighten-wrench {
+            0%, 100% { transform: rotate(0deg); }
+            30% { transform: rotate(-30deg); } /* Pull back */
+            40%, 60% { transform: rotate(15deg); } /* Tighten */
+            70% { transform: rotate(-10deg); } /* Small pull back */
+        }
+
+        .nut { animation: turn-nut 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 150px 50px; }
+        @keyframes turn-nut {
+            0%, 30% { transform: rotate(0deg); }
+            40%, 100% { transform: rotate(45deg); } /* Nut turns when wrench tightens */
+        }
+
+        #base-shadow { animation: shadow-move 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-move {
+            0%, 100% { transform: scale(1) translateX(0); opacity: 0.5; }
+            30% { transform: scale(1.1) translateX(-10px); opacity: 0.4; }
+            40%, 60% { transform: scale(0.9) translateX(5px); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <!-- Wrench shape -->
+        <g id="wrench-tool">
+            <!-- Handle -->
+            <rect x="40" y="42" width="100" height="16" rx="8" transform="rotate(45, 90, 50)" />
+            <!-- Head 1 (Top) -->
+            <path d="M 140 30 C 120 10, 110 40, 125 55 L 145 35 C 150 40, 155 45, 160 50 L 140 70 C 155 85, 185 75, 165 55 Z" fill-rule="evenodd" />
+            <circle cx="145" cy="55" r="20" /> <!-- To round out the back of the head -->
+            <path d="M 125 55 L 145 35 L 165 55 L 145 75 Z" /> <!-- Cutout for the nut -->
+        </g>
+        
+        <!-- Modified Wrench path for solid fill and cutout -->
+        <!-- Center of head is roughly 150, 50. The mouth opens to bottom-left (-135deg) -->
+        <path id="wrench-body" d="M 30 170 L 45 185 L 120 110 A 25 25 0 0 0 140 115 A 35 35 0 0 0 175 80 A 35 35 0 0 0 140 45 L 130 55 L 145 70 L 125 90 A 25 25 0 0 0 110 80 Z" />
+
+        <!-- Corrected Wrench Vector -->
+        <g id="better-wrench">
+            <!-- Handle -->
+            <rect x="30" y="145" width="100" height="20" rx="10" transform="rotate(-45, 80, 155)" />
+            <!-- Head -->
+            <circle cx="150" cy="50" r="28" />
+        </g>
+        <!-- The jaw cutout -->
+        <polygon id="jaw-cutout" points="150,50 110,90 90,70 130,30" />
+
+        <!-- Let's construct a clean path for the wrench -->
+        <!-- Handle from (40, 160) to (120, 80). Width 20. -->
+        <!-- Head at (150, 50). Radius 30. Jaw opens towards (120, 80). -->
+        <path id="clean-wrench" d="
+            M 50 170 
+            A 10 10 0 0 1 36 156
+            L 110 82
+            A 30 30 0 1 1 168 24
+            A 30 30 0 0 1 178 66
+            L 165 53 
+            L 145 73
+            L 158 86
+            A 30 30 0 0 1 124 96
+            Z
+        " />
+        <!-- Jaw gap is an approximation. Let's use a simpler masking approach if needed, or stick to this path. -->
+        <path id="pro-wrench" fill-rule="evenodd" d="
+            M 36 156 A 14 14 0 0 0 56 176 L 120 112 A 35 35 0 1 0 156 76 Z
+            M 150 25 L 120 55 L 140 75 L 170 45 Z
+        " />
+        
+        <!-- Final solid wrench path (Head at 150,50. Handle to 50,150) -->
+        <path id="final-wrench" d="M 40 146 A 10 10 0 0 0 54 160 L 118 96 A 35 35 0 0 0 176 38 A 35 35 0 0 0 126 26 L 138 38 L 120 56 L 108 44 A 35 35 0 0 0 104 82 Z" />
+
+        <polygon id="nut-shape" points="150,38 160,44 160,56 150,62 140,56 140,44" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Nut -->
+    <g class="nut">
+        <use href="#nut-shape" transform="translate(0,4)" fill="#475569" />
+        <use href="#nut-shape" transform="translate(0,2)" fill="#64748B" />
+        <use href="#nut-shape" fill="#94A3B8" />
+        <circle cx="150" cy="50" r="6" fill="#1E293B" />
+        <use href="#nut-shape" fill="url(#metal-grad)" />
+    </g>
+
+    <!-- Wrench -->
+    <g class="wrench">
+        <use href="#final-wrench" transform="translate(0,6)" fill="#475569" />
+        <use href="#final-wrench" transform="translate(0,3)" fill="#64748B" />
+        <use href="#final-wrench" fill="#94A3B8" />
+        
+        <!-- Handle grip indent -->
+        <line x1="60" y1="140" x2="105" y2="95" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+        
+        <use href="#final-wrench" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

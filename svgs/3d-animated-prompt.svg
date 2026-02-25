@@ -1,0 +1,193 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Input Bar Filter -->
+    <filter id="bar-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="-2" dy="-2" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.8" inset="true" result="highlight" />
+      <feDropShadow dx="2" dy="2" stdDeviation="5" flood-color="#cbd5e1" flood-opacity="0.5" inset="true" result="innerShadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerShadow" />
+        <feMergeNode in="highlight" />
+      </feMerge>
+    </filter>
+
+    <!-- Magic Glow Filter for Sparkles -->
+    <filter id="magic-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" flood-color="#c084fc" result="blur1" />
+      <feGaussianBlur stdDeviation="10" flood-color="#a855f7" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="bar-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+
+    <!-- Magic Sparkle Gradient -->
+    <linearGradient id="sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf4ff" />
+      <stop offset="50%" stop-color="#e879f9" />
+      <stop offset="100%" stop-color="#a21caf" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Float animation for the entire bar */
+    .prompt-bar {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatBar 6s ease-in-out infinite;
+    }
+
+    /* Blinking Cursor */
+    .cursor {
+      animation: blinkCursor 1s step-end infinite;
+    }
+
+    /* Typing Animation Phase */
+    .typing-text {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 36px;
+      fill: #475569;
+    }
+
+    /* Reveal each letter sequentially */
+    .t1 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 1.0s; }
+    .t2 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 1.2s; }
+    .t3 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 1.4s; }
+    .t4 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 1.6s; }
+    .t5 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 1.8s; }
+    .t6 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 2.0s; }
+    .t7 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 2.2s; }
+    .t8 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 2.4s; }
+
+    /* Cursor movement */
+    .cursor-group {
+      animation: moveCursor 8s step-end infinite;
+    }
+
+    /* Magic Sparkles Popping */
+    .magic-sparkle {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: popSparkle 4s ease-in-out infinite;
+    }
+    .ms1 { animation-delay: 0.5s; }
+    .ms2 { animation-delay: 1.5s; }
+    .ms3 { animation-delay: 2.5s; }
+
+    /* Main Submit Button Pulse */
+    .submit-btn {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseBtn 8s infinite;
+    }
+
+    @keyframes floatBar {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    @keyframes blinkCursor {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    @keyframes typeChar {
+      0% { opacity: 0; }
+      1%, 90% { opacity: 1; }
+      91%, 100% { opacity: 0; } /* Reset */
+    }
+
+    /* Move cursor along with typing */
+    @keyframes moveCursor {
+      0% { transform: translateX(0); opacity: 1; }
+      12.5% { transform: translateX(0); opacity: 1; }  /* 1.0s */
+      15% { transform: translateX(25px); opacity: 1; } /* 1.2s */
+      17.5% { transform: translateX(50px); opacity: 1; } /* 1.4s */
+      20% { transform: translateX(75px); opacity: 1; } /* 1.6s */
+      22.5% { transform: translateX(100px); opacity: 1; } /* 1.8s */
+      25% { transform: translateX(125px); opacity: 1; } /* 2.0s */
+      27.5% { transform: translateX(150px); opacity: 1; } /* 2.2s */
+      30%, 90% { transform: translateX(175px); opacity: 1; } /* 2.4s - Holds until end */
+      91%, 100% { transform: translateX(0); opacity: 0; } /* Reset */
+    }
+
+    @keyframes popSparkle {
+      0%, 10% { transform: scale(0) rotate(0deg); opacity: 0; }
+      20% { transform: scale(1.2) rotate(45deg); opacity: 1; filter: url(#magic-glow); }
+      40%, 100% { transform: scale(0) rotate(90deg); opacity: 0; }
+    }
+
+    /* Button lights up at the end of typing (Around 3s mark) */
+    @keyframes pulseBtn {
+      0%, 35% { transform: scale(1); fill: #94a3b8; filter: none; }
+      38% { transform: scale(1.1); fill: #a855f7; filter: url(#magic-glow); }
+      45%, 90% { transform: scale(1); fill: #c084fc; filter: url(#magic-glow); }
+      91%, 100% { transform: scale(1); fill: #94a3b8; filter: none; }
+    }
+  </style>
+
+  <g class="prompt-bar">
+    
+    <!-- Main Search/Input Bar Background -->
+    <rect x="100" y="340" width="600" height="120" rx="60" fill="url(#bar-surface)" filter="url(#bar-3d)" />
+
+    <!-- AI Sparkle Icon (Left side) -->
+    <g transform="translate(150, 400)">
+      <!-- Central Star -->
+      <path d="M 0 -25 Q 5 -5 25 0 Q 5 5 0 25 Q -5 5 -25 0 Q -5 -5 0 -25 Z" fill="url(#sparkle-grad)" />
+      <!-- Small Top Right Star -->
+      <path d="M 20 -20 Q 22 -10 30 -8 Q 22 -6 20 4 Q 18 -6 10 -8 Q 18 -10 20 -20 Z" fill="url(#sparkle-grad)" opacity="0.8" />
+      <!-- Small Bottom Left Star -->
+      <path d="M -20 15 Q -18 20 -12 22 Q -18 24 -20 30 Q -22 24 -28 22 Q -22 20 -20 15 Z" fill="url(#sparkle-grad)" opacity="0.6" />
+    </g>
+
+    <!-- Typing Text Area -->
+    <g transform="translate(220, 412)">
+      <!-- Placeholder text or typing text -->
+      <text class="typing-text t1" x="0">G</text>
+      <text class="typing-text t2" x="25">e</text>
+      <text class="typing-text t3" x="50">n</text>
+      <text class="typing-text t4" x="75">e</text>
+      <text class="typing-text t5" x="100">r</text>
+      <text class="typing-text t6" x="125">a</text>
+      <text class="typing-text t7" x="150">t</text>
+      <text class="typing-text t8" x="175">e</text>
+
+      <!-- Blinking Cursor -->
+      <g class="cursor-group">
+        <rect class="cursor" x="5" y="-30" width="4" height="40" rx="2" fill="#c084fc" />
+      </g>
+    </g>
+
+    <!-- Submit/Generate Button (Right side) -->
+    <g transform="translate(620, 400)">
+      <!-- Circle Button -->
+      <circle cx="0" cy="0" r="40" class="submit-btn" fill="#94a3b8" />
+      
+      <!-- Arrow Icon -->
+      <path d="M -10 -15 L 10 0 L -10 15" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -15 0 L 10 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <!-- Popping Magic Sparkles around the bar (Decorations) -->
+    <g transform="translate(150, 300)">
+      <path class="magic-sparkle ms1" d="M 0 -15 Q 3 -3 15 0 Q 3 3 0 15 Q -3 3 -15 0 Q -3 -3 0 -15 Z" fill="#f472b6" />
+    </g>
+    <g transform="translate(500, 260)">
+      <path class="magic-sparkle ms2" d="M 0 -20 Q 4 -4 20 0 Q 4 4 0 20 Q -4 4 -20 0 Q -4 -4 0 -20 Z" fill="#38bdf8" />
+    </g>
+    <g transform="translate(680, 520)">
+      <path class="magic-sparkle ms3" d="M 0 -10 Q 2 -2 10 0 Q 2 2 0 10 Q -2 2 -10 0 Q -2 -2 0 -10 Z" fill="#c084fc" />
+    </g>
+
+  </g>
+</svg>

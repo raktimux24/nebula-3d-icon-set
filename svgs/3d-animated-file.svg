@@ -1,0 +1,65 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .corner { animation: fold 4s cubic-bezier(0.25, 1, 0.5, 1) infinite; transform-origin: 150px 50px; }
+        @keyframes fold {
+            0%, 15%, 85%, 100% { transform: scale(1) translate(0, 0); }
+            35%, 65% { transform: scale(1.4) translate(-4px, 4px); }
+        }
+        
+        .lines { animation: type 4s linear infinite; }
+        @keyframes type {
+            0%, 20% { clip-path: inset(0 100% 0 0); }
+            40%, 80% { clip-path: inset(0 0 0 0); }
+            95%, 100% { opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-float 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-float {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.4; }
+        }
+        
+        .doc-float { animation: float 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+    <defs>
+        <!-- Main Document without corner -->
+        <path id="doc-base" d="M 50 30 L 125 30 L 150 55 L 150 160 A 8 8 0 0 1 142 168 L 58 168 A 8 8 0 0 1 50 160 Z" />
+        <!-- Folded Corner -->
+        <path id="doc-corner" d="M 125 30 L 125 55 L 150 55 Z" />
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="doc-float">
+        <!-- 3D Depth back layer -->
+        <use href="#doc-base" transform="translate(-4,6)" fill="#475569" />
+        <use href="#doc-base" fill="#F8FAFC" />
+        <use href="#doc-base" fill="url(#metal-grad)" />
+
+        <!-- Mock Text Lines -->
+        <g class="lines">
+            <rect x="70" y="70" width="40" height="6" rx="3" fill="#CBD5E1" />
+            <rect x="70" y="90" width="60" height="6" rx="3" fill="#94A3B8" />
+            <rect x="70" y="110" width="50" height="6" rx="3" fill="#94A3B8" />
+            <rect x="70" y="130" width="55" height="6" rx="3" fill="#94A3B8" />
+        </g>
+
+        <!-- Folded Corner with shadow and highlight -->
+        <g class="corner">
+            <path d="M 125 30 L 125 55 L 150 55 Z" fill="#E2E8F0" />
+            <path d="M 125 30 L 125 55 L 150 55 Z" fill="url(#metal-grad)" />
+            <polyline points="125,30 125,55 150,55" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8" stroke-linejoin="round" />
+        </g>
+    </g>
+
+</svg>

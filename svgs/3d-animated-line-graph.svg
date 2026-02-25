@@ -1,0 +1,72 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .line-draw { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw-graph 3s ease-in-out infinite; }
+        @keyframes draw-graph {
+            0%, 10% { stroke-dashoffset: 200; }
+            50%, 90% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -200; }
+        }
+
+        .dot { animation: scale-dot 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+        @keyframes scale-dot {
+            0%, 10% { transform: scale(0); }
+            50%, 90% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+        .dot-1 { animation-delay: 0.1s; }
+        .dot-2 { animation-delay: 0.5s; }
+        .dot-3 { animation-delay: 0.9s; }
+        .dot-4 { animation-delay: 1.3s; }
+
+        .board { animation: subtle-tilt 3s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes subtle-tilt {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        #base-shadow { animation: shadow-tilt 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-tilt {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.02); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <rect id="board" x="40" y="40" width="120" height="100" rx="8" />
+        <rect id="axis" x="50" y="50" width="100" height="80" rx="4" />
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <linearGradient id="board-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8FAFC" />
+            <stop offset="100%" stop-color="#E2E8F0" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="board">
+        <!-- Board Depth -->
+        <use href="#board" transform="translate(0,6)" fill="#475569" />
+        <use href="#board" transform="translate(0,3)" fill="#64748B" />
+        <use href="#board" fill="url(#board-grad)" />
+        <use href="#board" fill="url(#metal-grad)" />
+
+        <!-- Graph Grid/Axes -->
+        <path d="M 60 55 L 60 125 L 135 125" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 60 105 L 135 105 M 60 85 L 135 85 M 60 65 L 135 65" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Line Graph Path -->
+        <path d="M 60 115 L 85 95 L 110 105 L 130 65" fill="none" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="line-draw" />
+
+        <!-- Data Points (Dots) -->
+        <circle cx="60" cy="115" r="5" fill="#1D4ED8" class="dot dot-1" />
+        <circle cx="85" cy="95" r="5" fill="#1D4ED8" class="dot dot-2" />
+        <circle cx="110" cy="105" r="5" fill="#1D4ED8" class="dot dot-3" />
+        <circle cx="130" cy="65" r="5" fill="#1D4ED8" class="dot dot-4" />
+    </g>
+
+</svg>

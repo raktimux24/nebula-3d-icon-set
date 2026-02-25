@@ -1,0 +1,178 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Device Filter -->
+    <filter id="device-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="-5" dy="-5" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.6" result="highlight" />
+      <feDropShadow dx="5" dy="5" stdDeviation="15" flood-color="#1e293b" flood-opacity="0.8" inset="true" result="innerShadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="highlight" />
+        <feMergeNode in="innerShadow" />
+      </feMerge>
+    </filter>
+
+    <!-- LED Status Ring Glow -->
+    <filter id="led-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" flood-color="#0ea5e9" result="blur1" />
+      <feGaussianBlur stdDeviation="20" flood-color="#38bdf8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Sound Wave Ripple Glow -->
+    <filter id="wave-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" flood-color="#a855f7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Conic-like gradient overlay for the top mesh -->
+    <radialGradient id="mesh-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="80%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    
+    <linearGradient id="led-color" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+
+  </defs>
+
+  <style>
+    /* Gently float device */
+    .speaker-body {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatSpeaker 6s ease-in-out infinite;
+    }
+
+    @keyframes floatSpeaker {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Sound/Command Ripple Waves traveling outward */
+    .wave-ripple {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: rippleOut 4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+    }
+    .wr2 { animation-delay: 1.3s; }
+    .wr3 { animation-delay: 2.6s; }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.6) rotateX(60deg); opacity: 0; stroke-width: 10; }
+      10% { opacity: 0.8; stroke-width: 8; }
+      100% { transform: scale(2.5) rotateX(60deg); opacity: 0; stroke-width: 2; }
+    }
+
+    /* Animated LED Status Ring (Thinking / Listening) */
+    .led-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      /* Rotate gives swirl effect to gradient mask */
+      animation: spinRing 3s linear infinite, throbRing 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotateX(60deg) rotateZ(0deg); }
+      100% { transform: rotateX(60deg) rotateZ(360deg); }
+    }
+    
+    @keyframes throbRing {
+      0% { filter: url(#led-glow); opacity: 0.7; }
+      100% { filter: url(#led-glow); opacity: 1; stroke-width: 25; }
+    }
+    
+    /* Microphone Bars reacting to voice */
+    .mic-bar {
+      transform-origin: bottom;
+      transform-box: fill-box;
+      animation: voiceReact 0.5s infinite alternate;
+      fill: url(#led-color);
+    }
+    .mb1 { animation-delay: 0.1s; animation-duration: 0.6s; }
+    .mb2 { animation-delay: 0.3s; animation-duration: 0.4s; }
+    .mb3 { animation-delay: 0.0s; animation-duration: 0.5s; }
+    .mb4 { animation-delay: 0.2s; animation-duration: 0.7s; }
+    .mb5 { animation-delay: 0.4s; animation-duration: 0.5s; }
+
+    @keyframes voiceReact {
+      0% { transform: scaleY(0.2); opacity: 0.5; }
+      100% { transform: scaleY(1.2); opacity: 1; }
+    }
+  </style>
+
+  <!-- Sound Waves (Rendered behind the speaker) -->
+  <g fill="none" class="wave-lines" filter="url(#wave-glow)">
+    <!-- Apply the ripple animation to paths representing base ellipses -->
+    
+    <path class="wave-ripple" d="M 200 400 A 200 200 0 1 1 600 400 A 200 200 0 1 1 200 400" stroke="#c084fc" />
+    <path class="wave-ripple wr2" d="M 200 400 A 200 200 0 1 1 600 400 A 200 200 0 1 1 200 400" stroke="#38bdf8" />
+    <path class="wave-ripple wr3" d="M 200 400 A 200 200 0 1 1 600 400 A 200 200 0 1 1 200 400" stroke="#f472b6" />
+  </g>
+
+  <!-- The Smart Speaker Device -->
+  <g class="speaker-body">
+    
+    <!-- Base Cylinder (3D Perspective) -->
+    <g filter="url(#device-3d)">
+      <!-- Main body (angled slightly upward) -->
+      <!-- Left side curve, bottom curve, right side curve, straight top -->
+      <path d="M 250 300 L 250 550 C 250 620, 550 620, 550 550 L 550 300 Z" fill="url(#body-grad)" />
+      
+      <!-- Top Speaker Grill / Mesh Plane -->
+      <!-- Tilted ellipse representing top surface -->
+      <ellipse cx="400" cy="300" rx="150" ry="60" fill="url(#mesh-grad)" />
+    </g>
+
+    <!-- Animated LED Status Ring on Top Edge -->
+    <!-- Clip to only show top half of ring if needed, but rotating Z handles color swirling -->
+    <g transform="translate(400, 300)">
+      <!-- Render the ring -->
+      <!-- We use a path circle so we can rotate Z to spin the stroke-dasharray/gradient mapping -->
+      <circle cx="0" cy="0" r="140" fill="none" stroke="url(#led-color)" stroke-width="15" stroke-dasharray="250 150 100 200" stroke-linecap="round" class="led-ring" />
+    </g>
+
+    <!-- Mesh Details (Dots on top surface) -->
+    <!-- Rendered as a simple pattern to simulate speaker holes -->
+    <defs>
+      <pattern id="grill" width="10" height="10" patternUnits="userSpaceOnUse">
+        <circle cx="5" cy="5" r="2" fill="#020617" opacity="0.6" />
+      </pattern>
+    </defs>
+    <ellipse cx="400" cy="300" rx="120" ry="45" fill="url(#grill)" opacity="0.8" />
+    
+    <!-- Audio Visualizer (Holographic projection above speaker) -->
+    <g filter="url(#led-glow)">
+      <!-- Reflection/Base of Hologram -->
+      <path d="M 330 300 Q 400 280 470 300" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.4" />
+      
+      <!-- Voice Bars -->
+      <g transform="translate(0, 300)">
+        <rect class="mic-bar mb1" x="340" y="-80" width="15" height="80" rx="7" />
+        <rect class="mic-bar mb2" x="370" y="-120" width="15" height="120" rx="7" />
+        <rect class="mic-bar mb3" x="400" y="-150" width="15" height="150" rx="7" />
+        <rect class="mic-bar mb4" x="430" y="-110" width="15" height="110" rx="7" />
+        <rect class="mic-bar mb5" x="460" y="-70" width="15" height="70" rx="7" />
+      </g>
+    </g>
+
+  </g>
+</svg>

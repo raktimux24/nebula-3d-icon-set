@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Water flow animation inside pipes */
+    .cold-flow {
+      stroke-dasharray: 20 15;
+      animation: pipeFlowUp 1s infinite linear;
+    }
+    .warm-flow {
+      stroke-dasharray: 20 15;
+      animation: pipeFlowDown 1.5s infinite linear;
+    }
+    
+    @keyframes pipeFlowUp { to { stroke-dashoffset: -35; } }
+    @keyframes pipeFlowDown { to { stroke-dashoffset: 35; } }
+
+    /* Floating platform bobbing slightly */
+    .platform-bob {
+      animation: floatPlatform 6s infinite alternate ease-in-out;
+    }
+    @keyframes floatPlatform {
+      0% { transform: translateY(10px) rotateX(2deg); }
+      100% { transform: translateY(-5px) rotateX(-2deg); }
+    }
+
+    /* Generator core spinning */
+    .core-spin {
+      transform-origin: 400px 250px;
+      animation: turbineSpin 3s infinite linear;
+    }
+    @keyframes turbineSpin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Steam exhaust */
+    .steam {
+      animation: exhaustSteam 2s infinite linear;
+      opacity: 0;
+    }
+    @keyframes exhaustSteam {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow (deep ocean ground) -->
+    <ellipse cx="400" cy="700" rx="120" ry="30" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Deep Ocean Water Column (Background layered colors) -->
+    <path d="M 200,400 L 600,400 L 600,750 L 200,750 Z" fill="#0ea5e9" opacity="0.2" />
+    <path d="M 200,500 L 600,500 L 600,750 L 200,750 Z" fill="#0284c7" opacity="0.3" />
+    <path d="M 200,600 L 600,600 L 600,750 L 200,750 Z" fill="#1e3a8a" opacity="0.4" />
+
+    <g class="platform-bob">
+      <!-- Deep Cold Water Pipe (Reaching into abyss) -->
+      <g transform="translate(0, 0)">
+        <polygon points="380,450 420,450 420,700 380,700" fill="#1e3a8a" />
+        <polygon points="380,450 400,450 400,700 380,700" fill="#1e40af" />
+        <!-- Cold flow up -->
+        <line x1="400" y1="700" x2="400" y2="450" stroke="#bfdbfe" stroke-width="6" class="cold-flow" />
+      </g>
+      
+      <!-- Warm Surface Water Pipe (Intake near surface) -->
+      <g transform="translate(0, 0)">
+        <polygon points="320,450 350,450 350,550 320,550" fill="#dc2626" />
+        <polygon points="320,450 335,450 335,550 320,550" fill="#ef4444" />
+        <!-- Warm flow in/down -->
+        <line x1="335" y1="450" x2="335" y2="550" stroke="#fca5a5" stroke-width="4" class="warm-flow" />
+      </g>
+      
+      <!-- Warm Water Discharge Pipe (Mixed depth) -->
+      <g transform="translate(0, 0)">
+        <polygon points="450,450 480,450 480,600 450,600" fill="#eab308" />
+        <polygon points="450,450 465,450 465,600 450,600" fill="#facc15" />
+        <!-- Discharge flow down -->
+        <line x1="465" y1="450" x2="465" y2="600" stroke="#fef08a" stroke-width="4" class="warm-flow" style="animation-duration: 2s;"/>
+      </g>
+
+      <g filter="url(#shadow)">
+        <!-- Floating Platform (Offshore Structure) -->
+        <polygon points="200,400 600,400 550,450 250,450" fill="#475569" />
+        <polygon points="250,450 550,450 550,480 250,480" fill="#334155" />
+        <polygon points="200,400 250,450 250,480 200,430" fill="#64748b" />
+        
+        <!-- Platform Deck Level -->
+        <polygon points="250,380 550,380 600,400 200,400" fill="#cbd5e1" />
+
+        <!-- Plant Machinery (Evaporators, Condensers, Turbine) -->
+        
+        <!-- Condenser (Cold side) -->
+        <g transform="translate(420, 280)">
+          <polygon points="0,20 80,20 100,50 20,50" fill="#60a5fa" />
+          <polygon points="20,50 100,50 100,100 20,100" fill="#3b82f6" />
+          <polygon points="0,20 0,70 20,100 20,50" fill="#93c5fd" />
+          <!-- Pipe connecting to deep cold water -->
+          <line x1="20" y1="100" x2="-20" y2="150" stroke="#1e3a8a" stroke-width="8" stroke-linecap="round" />
+        </g>
+        
+        <!-- Evaporator (Warm side) -->
+        <g transform="translate(250, 280)">
+          <polygon points="0,20 80,20 100,50 20,50" fill="#f87171" />
+          <polygon points="20,50 100,50 100,100 20,100" fill="#ef4444" />
+          <polygon points="0,20 0,70 20,100 20,50" fill="#fca5a5" />
+          <!-- Pipe connecting to warm surface intake -->
+          <line x1="80" y1="100" x2="80" y2="150" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+        </g>
+        
+        <!-- Central Turbine Generator -->
+        <g transform="translate(380, 260)">
+          <polygon points="0,0 60,0 80,20 20,20" fill="#facc15" />
+          <polygon points="20,20 80,20 80,80 20,80" fill="#eab308" />
+          <polygon points="0,0 0,60 20,80 20,20" fill="#fef08a" />
+          
+          <!-- Spinning core symbol -->
+          <circle cx="50" cy="50" r="15" fill="#ca8a04" />
+          <g transform="translate(50, 50)" class="core-spin">
+            <line x1="-10" y1="0" x2="10" y2="0" stroke="#fff" stroke-width="3" />
+            <line x1="0" y1="-10" x2="0" y2="10" stroke="#fff" stroke-width="3" />
+          </g>
+          
+          <!-- Steam / Ammonia Working Fluid loops -->
+          <path d="M -30,60 Q 10,60 20,80" fill="none" stroke="#fdba74" stroke-width="4" />
+          <path d="M 80,80 Q 90,60 120,60" fill="none" stroke="#93c5fd" stroke-width="4" />
+        </g>
+
+        <!-- Control Tower / Facilities -->
+        <rect x="520" y="220" width="30" height="160" fill="#94a3b8" />
+        <rect x="520" y="240" width="30" height="20" fill="#38bdf8" opacity="0.8" />
+        <rect x="520" y="280" width="30" height="10" fill="#38bdf8" opacity="0.8" />
+        
+        <!-- Steam exhaust above condenser -->
+        <g transform="translate(480, 260)" fill="#fff">
+          <circle cx="0" cy="0" r="10" class="steam" />
+          <circle cx="10" cy="-5" r="15" class="steam" style="animation-delay: 0.5s;" />
+          <circle cx="-5" cy="-10" r="8" class="steam" style="animation-delay: 1s;" />
+        </g>
+
+      </g>
+    </g>
+
+  </g>
+</svg>

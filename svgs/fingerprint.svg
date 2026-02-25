@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Base 3D Filter for pad -->
+    <filter id="pad-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.3"/>
+      <feDropShadow dx="-4" dy="-4" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.1"/>
+    </filter>
+    
+    <!-- Base 3D Filter for ridges -->
+    <filter id="ridge-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+      <feDropShadow dx="-1" dy="-1" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.2"/>
+    </filter>
+
+    <!-- Scanner Line Glow -->
+    <filter id="scan-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="12" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Checkmark Glow -->
+    <filter id="check-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="pad-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#192038"/>
+      <stop offset="100%" stop-color="#0a0d1a"/>
+    </linearGradient>
+
+    <linearGradient id="ridge-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b4b7a"/>
+      <stop offset="100%" stop-color="#1c2545"/>
+    </linearGradient>
+
+    <linearGradient id="ridge-glow-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="100%" stop-color="#4facfe"/>
+    </linearGradient>
+
+    <linearGradient id="scanner-trail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0" />
+      <stop offset="100%" stop-color="#00f2fe" stop-opacity="0.35" />
+    </linearGradient>
+
+    <!-- Scanner clip path -->
+    <clipPath id="scanner-clip">
+      <circle cx="400" cy="400" r="250" />
+    </clipPath>
+
+    <!-- Fingerprint Paths for reuse -->
+    <!-- Start closer to center, go down to 640 -->
+    <path id="fp-0" d="M400,640 L400,430" stroke-dasharray="30 15 50 20" />
+    <path id="fp-1" d="M380,470 L380,390 A20,20 0 0,1 420,390 L420,470" stroke-dasharray="60 15" />
+    <path id="fp-2" d="M345,640 L345,390 A55,55 0 0,1 455,390 L455,640" stroke-dasharray="100 20" />
+    <path id="fp-3" d="M310,640 L310,390 A90,90 0 0,1 490,390 L490,640" stroke-dasharray="150 25 50 15" stroke-dashoffset="40" />
+    <path id="fp-4" d="M275,640 L275,390 A125,125 0 0,1 525,390 L525,640" stroke-dasharray="80 20 180 30" stroke-dashoffset="10" />
+    <path id="fp-5" d="M240,640 L240,390 A160,160 0 0,1 560,390 L560,640" stroke-dasharray="200 30 100 25" stroke-dashoffset="80" />
+    <path id="fp-6" d="M205,640 L205,390 A195,195 0 0,1 595,390 L595,640" stroke-dasharray="120 25 250 35" stroke-dashoffset="30" />
+    <path id="fp-7" d="M170,640 L170,390 A230,230 0 0,1 630,390 L630,640" stroke-dasharray="300 40 80 20" stroke-dashoffset="150" />
+  </defs>
+
+  <style>
+    /* Animations */
+    @keyframes scanSweep {
+      0%, 15% { transform: translateY(-260px); opacity: 0; }
+      20% { transform: translateY(-260px); opacity: 1; }
+      60% { transform: translateY(260px); opacity: 1; }
+      65%, 100% { transform: translateY(260px); opacity: 0; }
+    }
+
+    /* Sequential Ridge Glow */
+    @keyframes ridgeActive1 {
+      0%, 20% { opacity: 0; }
+      25%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive2 {
+      0%, 25% { opacity: 0; }
+      30%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive3 {
+      0%, 30% { opacity: 0; }
+      35%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive4 {
+      0%, 35% { opacity: 0; }
+      40%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive5 {
+      0%, 40% { opacity: 0; }
+      45%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive6 {
+      0%, 45% { opacity: 0; }
+      50%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive7 {
+      0%, 50% { opacity: 0; }
+      55%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes ridgeActive8 {
+      0%, 55% { opacity: 0; }
+      60%, 65% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+
+    /* Checkmark Animations */
+    @keyframes checkGroupBounce {
+      0%, 65% { transform: scale(0.5) translateY(0); }
+      70% { transform: scale(1.1) translateY(-10px); }
+      74%, 90% { transform: scale(1) translateY(0); }
+      96%, 100% { transform: scale(0.8) translateY(10px); }
+    }
+
+    @keyframes checkFlash {
+      0%, 65% { opacity: 0; stroke-dashoffset: 320; }
+      70% { opacity: 1; stroke-dashoffset: 0; }
+      74%, 90% { opacity: 1; stroke-dashoffset: 0; }
+      96%, 100% { opacity: 0; stroke-dashoffset: -320; }
+    }
+    
+    @keyframes checkFade {
+      0%, 65% { opacity: 0; }
+      70%, 90% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+
+    @keyframes checkCircleFlash {
+      0%, 68% { opacity: 0; transform: scale(0.8); }
+      72% { opacity: 0.15; transform: scale(1.05); }
+      76%, 90% { opacity: 0.15; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+
+    .scanner-line {
+      animation: scanSweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    
+    .ridge-glow {
+      opacity: 0;
+    }
+
+    .rg-1 { animation: ridgeActive1 4s ease-in-out infinite; }
+    .rg-2 { animation: ridgeActive2 4s ease-in-out infinite; }
+    .rg-3 { animation: ridgeActive3 4s ease-in-out infinite; }
+    .rg-4 { animation: ridgeActive4 4s ease-in-out infinite; }
+    .rg-5 { animation: ridgeActive5 4s ease-in-out infinite; }
+    .rg-6 { animation: ridgeActive6 4s ease-in-out infinite; }
+    .rg-7 { animation: ridgeActive7 4s ease-in-out infinite; }
+    .rg-8 { animation: ridgeActive8 4s ease-in-out infinite; }
+
+    .check-group {
+      transform-origin: 400px 400px;
+      animation: checkGroupBounce 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    }
+
+    .check-mark-glow {
+      fill: none;
+      stroke: #22c55e;
+      stroke-width: 24;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#check-glow);
+      stroke-dasharray: 320;
+      animation: checkFlash 4s ease-out infinite;
+    }
+    
+    .check-mark {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 320;
+      animation: checkFlash 4s ease-out infinite;
+    }
+
+    .check-circle {
+      fill: #22c55e;
+      transform-origin: 400px 400px;
+      animation: checkCircleFlash 4s ease-out infinite;
+    }
+    
+    .check-icon-container {
+      /* Keep checkmark hidden until active */
+      opacity: 0;
+      animation: checkFade 4s ease-out infinite;
+    }
+  </style>
+
+  <!-- Background / Scanner Pad Assembly -->
+  <!-- Outer metallic ring -->
+  <circle cx="400" cy="400" r="280" fill="#202947" filter="url(#pad-3d)" />
+  <!-- Inner ring gradient -->
+  <circle cx="400" cy="400" r="270" fill="url(#pad-grad)" />
+  <!-- Scanner surface -->
+  <circle cx="400" cy="400" r="250" fill="#0c101d" />
+  <!-- Inner surface border -->
+  <circle cx="400" cy="400" r="250" fill="none" stroke="#2a365c" stroke-width="4" />
+
+  <g clip-path="url(#scanner-clip)">
+    <!-- Base ridges (dark) -->
+    <g fill="none" stroke="url(#ridge-grad)" stroke-width="15" stroke-linecap="round" filter="url(#ridge-3d)">
+      <use href="#fp-0" />
+      <use href="#fp-1" />
+      <use href="#fp-2" />
+      <use href="#fp-3" />
+      <use href="#fp-4" />
+      <use href="#fp-5" />
+      <use href="#fp-6" />
+      <use href="#fp-7" />
+    </g>
+
+    <!-- Glowing ridges (light) -->
+    <g fill="none" stroke="url(#ridge-glow-grad)" stroke-width="15" stroke-linecap="round" filter="url(#scan-glow)">
+      <use href="#fp-0" class="ridge-glow rg-1" />
+      <use href="#fp-1" class="ridge-glow rg-2" />
+      <use href="#fp-2" class="ridge-glow rg-3" />
+      <use href="#fp-3" class="ridge-glow rg-4" />
+      <use href="#fp-4" class="ridge-glow rg-5" />
+      <use href="#fp-5" class="ridge-glow rg-6" />
+      <use href="#fp-6" class="ridge-glow rg-7" />
+      <use href="#fp-7" class="ridge-glow rg-8" />
+    </g>
+
+    <!-- Scanner Line -->
+    <g class="scanner-line">
+      <!-- Gradient trail behind the scanner line -->
+      <rect x="100" y="280" width="600" height="120" fill="url(#scanner-trail)" />
+      
+      <!-- Intense center line -->
+      <path d="M100,400 L700,400" stroke="#00f2fe" stroke-width="7" filter="url(#scan-glow)" opacity="0.9" />
+      <path d="M100,400 L700,400" stroke="#ffffff" stroke-width="2" />
+    </g>
+  </g>
+
+  <!-- Success Checkmark Assembly -->
+  <!-- Check circle flashes to illuminate the center pad briefly -->
+  <circle cx="400" cy="400" r="160" class="check-circle" />
+  
+  <g class="check-group">
+    <g class="check-icon-container">
+      <path class="check-mark-glow" d="M310,410 L380,480 L510,320" />
+      <path class="check-mark" d="M310,410 L380,480 L510,320" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,213 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="radio-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="20" stdDeviation="15" flood-color="#000000" flood-opacity="0.6" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.2" result="highlight" />
+    </filter>
+    
+    <filter id="knob-3d">
+      <feDropShadow dx="-2" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.5" />
+      <feDropShadow dx="1" dy="-1" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.4" />
+    </filter>
+
+    <filter id="speaker-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#eab308" flood-opacity="0.6" />
+    </filter>
+
+    <filter id="note-glow">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#fbbf24" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Vintage Wood -->
+    <linearGradient id="wood-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#92400e" />
+      <stop offset="50%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+
+    <linearGradient id="wood-top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <!-- Metal Trim -->
+    <linearGradient id="brass-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#ca8a04" />
+      <stop offset="100%" stop-color="#713f12" />
+    </linearGradient>
+
+    <!-- Dial Window -->
+    <radialGradient id="dial-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#b45309" />
+    </radialGradient>
+
+    <radialGradient id="speaker-cone" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="70%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#475569" />
+    </radialGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline (5s loop):
+      1. Tuning knob rotates back and forth.
+      2. Tuning dial needle moves horizontally.
+      3. Speaker pulses to the beat.
+      4. Music notes emit and float up.
+    */
+
+    .knob-turn {
+      transform-origin: 600px 460px; /* Right tuning knob */
+      animation: tuneRadio 5s ease-in-out infinite;
+    }
+
+    .needle-move {
+      animation: moveNeedle 5s ease-in-out infinite;
+    }
+
+    .speaker-pulse {
+      transform-origin: 300px 450px;
+      animation: bumpBass 0.5s ease-out infinite alternate;
+    }
+
+    .note-1 { transform-origin: center; animation: floatNote 3s ease-in infinite; }
+    .note-2 { transform-origin: center; animation: floatNote 3s ease-in infinite 1s; }
+    .note-3 { transform-origin: center; animation: floatNote 3s ease-in infinite 2s; }
+
+    @keyframes tuneRadio {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(150deg); }
+      70% { transform: rotate(-80deg); }
+    }
+
+    @keyframes moveNeedle {
+      0%, 100% { transform: translateX(0); }
+      30% { transform: translateX(120px); }
+      70% { transform: translateX(-60px); }
+    }
+
+    @keyframes bumpBass {
+      0% { transform: scale(1); filter: url(#speaker-glow); opacity: 0.8; }
+      100% { transform: scale(1.05); filter: none; opacity: 1; }
+    }
+
+    @keyframes floatNote {
+      0% { transform: translate(300px, 450px) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(300px, 150px) scale(1.5) rotate(20deg); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="730" rx="320" ry="30" fill="#000000" opacity="0.6" filter="url(#radio-3d)" />
+
+  <!-- Main Casing -->
+  <g filter="url(#radio-3d)">
+    <!-- Back / Side depth (simulating isometric thickness) -->
+    <!-- The front face is at z=0. The back face is smaller and shifted up-right. -->
+    <path d="M 120 180 C 120 130, 680 130, 680 180 L 680 620 L 120 620 Z" fill="#451a03" />
+
+    <!-- Top Wood Panel (Roof) -->
+    <path d="M 100 200 C 100 150, 700 150, 700 200 L 680 180 C 680 130, 120 130, 120 180 Z" fill="url(#wood-top)" />
+    <!-- Right side depth -->
+    <path d="M 700 200 L 680 180 L 680 620 L 700 650 Z" fill="#78350f" />
+    
+    <!-- Front Face -->
+    <path d="M 100 200 
+             C 100 150, 700 150, 700 200
+             L 700 650 
+             C 700 670, 680 680, 650 680
+             L 150 680
+             C 120 680, 100 670, 100 650
+             Z" fill="url(#wood-grad)" />
+
+    <!-- Feet -->
+    <rect x="150" y="670" width="40" height="30" rx="10" fill="#451a03" />
+    <rect x="610" y="670" width="40" height="30" rx="10" fill="#451a03" />
+    <ellipse cx="170" cy="700" rx="20" ry="8" fill="url(#wood-grad)" />
+    <ellipse cx="630" cy="700" rx="20" ry="8" fill="url(#wood-grad)" />
+  </g>
+
+  <!-- Front Panel Details -->
+  <!-- Brass Trim Board -->
+  <g filter="url(#knob-3d)">
+    <rect x="130" y="230" width="540" height="400" rx="20" fill="#78350f" stroke="url(#brass-grad)" stroke-width="8" />
+  </g>
+
+  <!-- Left Side: Speaker Grille -->
+  <g transform="translate(180, 270)">
+    <!-- Cutout hole -->
+    <circle cx="120" cy="180" r="140" fill="#1e293b" stroke="url(#brass-grad)" stroke-width="6" />
+    <!-- Inner pulsing cone -->
+    <circle cx="120" cy="180" r="130" fill="url(#speaker-cone)" class="speaker-pulse" />
+    
+    <!-- Vintage cloth pattern / Grille bars -->
+    <g stroke="url(#brass-grad)" stroke-width="8" opacity="0.8">
+      <line x1="120" y1="40" x2="120" y2="320" />
+      <line x1="50" y1="180" x2="190" y2="180" />
+      <!-- Diagonals -->
+      <line x1="60" y1="100" x2="180" y2="260" />
+      <line x1="180" y1="100" x2="60" y2="260" />
+    </g>
+    <!-- Center brass cap -->
+    <circle cx="120" cy="180" r="25" fill="url(#brass-grad)" filter="url(#knob-3d)" />
+  </g>
+
+  <!-- Right Side: Tuning Dial and Controls -->
+  <!-- Illuminated Tuning Scale -->
+  <g transform="translate(460, 270)">
+    <rect x="20" y="30" width="160" height="120" rx="15" fill="url(#dial-glow)" stroke="url(#brass-grad)" stroke-width="6" />
+    <!-- Frequency Scale Marks -->
+    <g fill="#78350f" font-family="monospace" font-size="12" font-weight="bold">
+      <!-- Top Line (FM) -->
+      <line x1="40" y1="60" x2="160" y2="60" stroke="#78350f" stroke-width="2" />
+      <text x="40" y="50">88</text> <text x="95" y="50">98</text> <text x="140" y="50">108</text>
+      <!-- Bottom Line (AM) -->
+      <line x1="40" y1="100" x2="160" y2="100" stroke="#78350f" stroke-width="2" />
+      <text x="35" y="115">530</text> <text x="85" y="115">1000</text> <text x="135" y="115">1700</text>
+    </g>
+    
+    <!-- Moving Tuning Needle -->
+    <rect x="100" y="40" width="4" height="80" fill="#dc2626" class="needle-move" />
+  </g>
+
+  <!-- Knobs -->
+  <g filter="url(#knob-3d)">
+    <!-- Volume Knob (Left) -->
+    <circle cx="500" cy="460" r="30" fill="#1e293b" />
+    <circle cx="500" cy="460" r="25" fill="#334155" />
+    <line x1="500" y1="460" x2="480" y2="440" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Power Knob (Center) -->
+    <circle cx="550" cy="530" r="20" fill="#1e293b" />
+    <circle cx="550" cy="530" r="15" fill="#334155" />
+    <line x1="550" y1="530" x2="550" y2="515" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Tuning Knob (Right) - ANIMATED -->
+    <g class="knob-turn">
+      <circle cx="600" cy="460" r="40" fill="#1e293b" />
+      <circle cx="600" cy="460" r="35" fill="url(#brass-grad)" />
+      <circle cx="600" cy="460" r="20" fill="#334155" />
+      <!-- Indent/Indicator -->
+      <circle cx="600" cy="435" r="5" fill="#0f172a" />
+    </g>
+  </g>
+
+  <!-- Emitting Music Notes -->
+  <g fill="#fef08a" filter="url(#note-glow)">
+    <!-- Note shape path -->
+    <defs>
+      <path id="note" d="M 0 20 C -10 20, -20 15, -20 5 C -20 -5, -10 -10, 0 -10 C 10 -10, 15 -5, 15 5 L 15 -30 L 40 -40 L 40 0 C 30 0, 20 -5, 20 -15 C 20 -25, 30 -30, 40 -30 L 40 -50 L 10 -40 L 10 5 C 10 15, 0 20, 0 20 Z" />
+    </defs>
+    <use href="#note" class="note-1" />
+    <use href="#note" class="note-2" />
+    <use href="#note" class="note-3" />
+  </g>
+
+</svg>

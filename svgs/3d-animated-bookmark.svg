@@ -1,0 +1,70 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .bookmark { animation: slide-mark 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        @keyframes slide-mark {
+            0%, 20% { transform: translateY(-40px); }
+            40%, 60% { transform: translateY(0); }
+            80%, 100% { transform: translateY(-40px); }
+        }
+
+        .shimmer { animation: color-sweep 4s ease-in-out infinite; }
+        @keyframes color-sweep {
+            0%, 100% { transform: translateY(-100px); opacity: 0; }
+            50% { transform: translateY(100px); opacity: 1; }
+        }
+
+        #base-shadow { animation: shadow-slide 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-slide {
+            0%, 20%, 80%, 100% { transform: scale(0.9); opacity: 0.3; }
+            40%, 60% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <!-- Bookmark Shape -->
+        <path id="mark-shape" d="M 70 30 L 130 30 L 130 150 L 100 120 L 70 150 Z" />
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- A slit / book edge graphic to mask and slide into -->
+    <!-- Back of the slit -->
+    <rect x="50" y="100" width="100" height="10" rx="5" fill="#1E293B" />
+    
+    <clipPath id="slit-mask">
+        <!-- Visible area above the slit -->
+        <rect x="0" y="0" width="200" height="105" />
+    </clipPath>
+
+    <g class="bookmark" clip-path="url(#slit-mask)">
+        <!-- Bookmark Depth -->
+        <use href="#mark-shape" transform="translate(0,4)" fill="#8B5CF6" />
+        <use href="#mark-shape" transform="translate(0,2)" fill="#A78BFA" />
+        
+        <!-- Bookmark Front -->
+        <use href="#mark-shape" fill="#C4B5FD" />
+        
+        <!-- Inner ribbon shimmer -->
+        <clipPath id="mark-inner"><use href="#mark-shape" /></clipPath>
+        <g clip-path="url(#mark-inner)">
+            <g transform="skewY(-10)">
+                <rect class="shimmer" x="65" y="0" width="70" height="20" fill="#FFFFFF" opacity="0.8" />
+            </g>
+        </g>
+
+        <use href="#mark-shape" fill="url(#metal-grad)" />
+
+        <!-- Fold detail -->
+        <path d="M 130 30 L 130 45 L 115 30 Z" fill="#6D28D9" />
+    </g>
+
+    <!-- Front of the slit (overlapping bookmark) -->
+    <rect x="50" y="105" width="100" height="25" rx="5" fill="#475569" />
+    <rect x="50" y="105" width="100" height="5" fill="#94A3B8" />
+
+</svg>

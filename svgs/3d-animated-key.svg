@@ -1,0 +1,82 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .key { animation: turn-key 3s ease-in-out infinite; transform-origin: 100px 100px;  }
+        @keyframes turn-key {
+            0%, 20%, 80%, 100% { transform: perspective(400px) rotateY(0deg); }
+            45%, 55% { transform: perspective(400px) rotateY(90deg); }
+        }
+
+        .flash { animation: flash-click 3s ease-in-out infinite; opacity: 0; }
+        @keyframes flash-click {
+            0%, 45% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+            60%, 100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-turn 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-turn {
+            0%, 20%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+            45%, 55% { transform: scale(0.6); opacity: 0.3; } /* Edge on = less shadow */
+        }
+    </style>
+    <defs>
+        <!-- Key Profile -->
+        <g id="key-shape">
+            <!-- Bow (Handle) -->
+            <circle cx="100" cy="50" r="25" />
+            <circle cx="100" cy="50" r="10" /> <!-- Inner hole -->
+            <path d="M 100 25 A 25 25 0 0 0 100 75 A 25 25 0 0 0 100 25 Z M 100 40 A 10 10 0 0 1 100 60 A 10 10 0 0 1 100 40 Z" fill-rule="evenodd" />
+            
+            <!-- Stem / Blade -->
+            <!-- The stem runs down the y-axis -->
+            <rect x="94" y="75" width="12" height="70" />
+            
+            <!-- Teeth (Blade) -->
+            <rect x="106" y="110" width="15" height="10" />
+            <rect x="106" y="130" width="20" height="10" />
+        </g>
+        
+        <linearGradient id="gold-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="50%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="40" ry="8" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Click Flash behind key -->
+    <circle cx="100" cy="100" r="60" fill="url(#metal-grad)" class="flash" opacity="0.4" />
+
+    <g class="key">
+        <!-- 3D Extrusion -->
+        <!-- We use fill-rule evenodd for the shape to cut out the hole natively -->
+        <path d="M 100 25 A 25 25 0 0 0 100 75 A 25 25 0 0 0 100 25 Z M 100 40 A 10 10 0 0 1 100 60 A 10 10 0 0 1 100 40 Z" fill="#78350F" fill-rule="evenodd" transform="translate(0,6)" />
+        <rect x="94" y="75" width="12" height="70" fill="#78350F" transform="translate(0,6)" />
+        <rect x="106" y="110" width="15" height="10" fill="#78350F" transform="translate(0,6)" />
+        <rect x="106" y="130" width="20" height="10" fill="#78350F" transform="translate(0,6)" />
+
+        <path d="M 100 25 A 25 25 0 0 0 100 75 A 25 25 0 0 0 100 25 Z M 100 40 A 10 10 0 0 1 100 60 A 10 10 0 0 1 100 40 Z" fill="#B45309" fill-rule="evenodd" transform="translate(0,3)" />
+        <rect x="94" y="75" width="12" height="70" fill="#B45309" transform="translate(0,3)" />
+        <rect x="106" y="110" width="15" height="10" fill="#B45309" transform="translate(0,3)" />
+        <rect x="106" y="130" width="20" height="10" fill="#B45309" transform="translate(0,3)" />
+
+        <!-- Front face -->
+        <path d="M 100 25 A 25 25 0 0 0 100 75 A 25 25 0 0 0 100 25 Z M 100 40 A 10 10 0 0 1 100 60 A 10 10 0 0 1 100 40 Z" fill="url(#gold-grad)" fill-rule="evenodd" />
+        <rect x="94" y="75" width="12" height="70" fill="url(#gold-grad)" />
+        <rect x="106" y="110" width="15" height="10" fill="url(#gold-grad)" />
+        <rect x="106" y="130" width="20" height="10" fill="url(#gold-grad)" />
+
+        <path d="M 100 25 A 25 25 0 0 0 100 75 A 25 25 0 0 0 100 25 Z M 100 40 A 10 10 0 0 1 100 60 A 10 10 0 0 1 100 40 Z" fill="url(#metal-grad)" fill-rule="evenodd" />
+        <rect x="94" y="75" width="12" height="70" fill="url(#metal-grad)" />
+        <rect x="106" y="110" width="15" height="10" fill="url(#metal-grad)" />
+        <rect x="106" y="130" width="20" height="10" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

@@ -1,0 +1,189 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base 3D drop shadow -->
+    <filter id="tool-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-4" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+    </filter>
+
+    <!-- Magnetic field glow -->
+    <filter id="mag-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#3b82f6" flood-opacity="0.8" />
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#60a5fa" flood-opacity="0.4" />
+    </filter>
+
+    <!-- Shaft Gradients (Chrome/Metal) -->
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="30%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="70%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Handle Gradient (Textured Rubber) -->
+    <linearGradient id="handle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="50%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+
+    <!-- Magnet Head Gradient -->
+    <linearGradient id="magnet-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <clipPath id="shaft-clip">
+      <!-- Only show parts of the shaft that haven't retracted into the handle -->
+      <!-- The main tool extends upwards from bottom-center -->
+      <rect x="200" y="0" width="400" height="580" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /*
+      Animation sequence:
+      1. Tool extends (Telescoping sections slide up).
+      2. Magnetic field pulses (Opacity/scale of rings).
+      3. Metallic objects (nuts/washers) hover and fly toward magnet head.
+      4. Tool retracts quickly, objects fall.
+    */
+
+    /* The outermost thin section and magnet head */
+    .section-3 {
+      transform-origin: 400px 520px;
+      animation: extendSec3 6s ease-in-out infinite;
+    }
+
+    /* Middle section */
+    .section-2 {
+      transform-origin: 400px 550px;
+      animation: extendSec2 6s ease-in-out infinite;
+    }
+
+    /* Magnetic waves radiating out from the tip */
+    .mag-wave {
+      transform-origin: 400px 100px;
+      animation: pulseWave 6s infinite;
+    }
+
+    /* Items being picked up */
+    .item-1 { animation: attract1 6s ease-in-out infinite; }
+    .item-2 { animation: attract2 6s ease-in-out infinite; }
+
+    @keyframes extendSec2 {
+      0%, 20% { transform: translateY(0px); } /* Retracted */
+      30%, 80% { transform: translateY(-100px); } /* Extended */
+      90%, 100% { transform: translateY(0px); }
+    }
+
+    @keyframes extendSec3 {
+      0%, 20% { transform: translateY(0px); } /* Hidden inside Sec 2 */
+      40%, 80% { transform: translateY(-250px); } /* Fully Extended */
+      90%, 100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulseWave {
+      0%, 40% { transform: scale(0); opacity: 0; } /* Triggers only when extended */
+      45% { transform: scale(0.5); opacity: 0.8; stroke-width: 8px; }
+      55% { transform: scale(1.5); opacity: 0; stroke-width: 2px; }
+      
+      50% { transform: scale(0.5); opacity: 0.8; stroke-width: 8px; }
+      60% { transform: scale(1.5); opacity: 0; stroke-width: 2px; }
+
+      55% { transform: scale(0.5); opacity: 0.8; stroke-width: 8px; }
+      65% { transform: scale(1.5); opacity: 0; stroke-width: 2px; }
+
+      70%, 100% { transform: scale(0); opacity: 0; }
+    }
+
+    @keyframes attract1 {
+      0%, 40% { transform: translate(0, 0) scale(1) rotate(0); opacity: 0.5; } /* Sitting on ground far away */
+      45%, 55% { transform: translate(-30px, -40px) scale(1.2) rotate(45deg); opacity: 1; } /* Wiggling closer */
+      60%, 80% { transform: translate(-100px, -200px) scale(0.8) rotate(90deg); opacity: 1; } /* Stuck to magnet */
+      85%, 100% { transform: translate(0, 500px); opacity: 0; } /* Dropped */
+    }
+
+    @keyframes attract2 {
+      0%, 45% { transform: translate(0, 0) scale(1) rotate(0); opacity: 0.4; } 
+      50%, 65% { transform: translate(20px, -30px) scale(1.1) rotate(-30deg); opacity: 1; }
+      70%, 80% { transform: translate(80px, -150px) scale(0.7) rotate(-75deg); opacity: 1; }
+      85%, 100% { transform: translate(0, 500px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Plane Reference just for context -->
+  <line x1="200" y1="700" x2="600" y2="700" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 20" opacity="0.3" filter="url(#tool-3d)" />
+
+  <!-- Magnetic Objects (Flying towards head) -->
+  <!-- Target X: ~400, Target Y: ~120 (Where the head will be when extended) -->
+  <g filter="url(#tool-3d)">
+    <!-- Washer/Nut 1 (Starts bottom right X:500, Y:320) -->
+    <g class="item-1">
+      <polygon points="490,320 500,310 510,320 510,330 500,340 490,330" fill="url(#metal-grad)" />
+      <circle cx="500" cy="325" r="4" fill="#334155" />
+    </g>
+
+    <!-- Washer/Nut 2 (Starts bottom left X:320, Y:270) -->
+    <g class="item-2">
+      <circle cx="320" cy="270" r="12" fill="url(#metal-grad)" />
+      <circle cx="320" cy="270" r="6" fill="#1e293b" />
+    </g>
+  </g>
+
+  <!-- The Telecoping Tool Assembly -->
+  <!-- We construct it from the base up so things slide inside each other via stacking order and clipping -->
+  <g clip-path="url(#shaft-clip)" filter="url(#tool-3d)">
+    
+    <!-- Section 3 (Inner-most, highest extension) -->
+    <!-- Default position is lowered inside Section 2 -->
+    <g class="section-3">
+      <rect x="392" y="320" width="16" height="200" rx="3" fill="url(#metal-grad)" />
+      
+      <!-- Magnetic Head on tip (Extends up to Y:~70) -->
+      <path d="M 385 300 L 415 300 Q 425 310 415 320 L 385 320 Q 375 310 385 300 Z" fill="url(#magnet-grad)" />
+      <ellipse cx="400" cy="300" rx="15" ry="5" fill="#e2e8f0" /> <!-- Sparkly conductive ring -->
+      <!-- Magnetic core -->
+      <ellipse cx="400" cy="300" rx="8" ry="3" fill="#1e293b" />
+      
+      <!-- Magnetic pulse rings emitting from head -->
+      <!-- Base center point when extended is X: 400, Y: 100 -->
+      <g filter="url(#mag-glow)">
+        <path class="mag-wave" d="M 350 70 A 50 20 0 1 1 450 70" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" />
+        <path class="mag-wave" d="M 330 50 A 70 30 0 1 1 470 50" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" style="animation-delay: 0.2s" />
+      </g>
+    </g>
+
+    <!-- Section 2 (Middle thickness) -->
+    <!-- Slides up out of Section 1 handle -->
+    <g class="section-2">
+      <rect x="388" y="420" width="24" height="150" fill="url(#metal-grad)" />
+      <!-- Top collar -->
+      <ellipse cx="400" cy="420" rx="14" ry="4" fill="#64748b" />
+      <rect x="386" y="420" width="28" height="10" fill="url(#metal-grad)" />
+    </g>
+
+  </g>
+
+  <!-- Section 1 / Main Handle (Stationary Base) -->
+  <g filter="url(#tool-3d)">
+    <!-- Red rubber grip body -->
+    <rect x="380" y="550" width="40" height="200" rx="8" fill="url(#handle-grad)" />
+    <!-- Rounded bottom tail cap -->
+    <path d="M 380 740 Q 400 760 420 740 Z" fill="#7f1d1d" />
+    
+    <!-- Grip indent grooves -->
+    <path d="M 378 580 Q 400 590 422 580 M 378 610 Q 400 620 422 610 M 378 640 Q 400 650 422 640 M 378 670 Q 400 680 422 670 M 378 700 Q 400 710 422 700" fill="none" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+    
+    <!-- Top metal collar of handle -->
+    <ellipse cx="400" cy="550" rx="20" ry="6" fill="#94a3b8" />
+    <rect x="380" y="550" width="40" height="15" fill="url(#metal-grad)" />
+    <ellipse cx="400" cy="565" rx="20" ry="6" fill="#64748b" />
+
+    <!-- Pocket Clip -->
+    <path d="M 420 570 Q 435 570 435 590 L 435 700 Q 435 710 425 710 L 420 710 L 420 690 L 425 690 L 425 585 Q 425 580 420 580 Z" fill="url(#metal-grad)" />
+  </g>
+
+</svg>

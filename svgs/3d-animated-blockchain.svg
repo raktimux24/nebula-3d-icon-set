@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- 3D Shadow -->
+    <filter id="shadow-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+    </filter>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <linearGradient id="cube-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="cube-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="cube-side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <!-- Hash pattern lines -->
+    <pattern id="hash-pattern" patternUnits="userSpaceOnUse" width="20" height="20">
+      <path d="M 0 10 L 20 10 M 10 0 L 10 20" stroke="#ffffff" stroke-width="2" opacity="0.3" />
+    </pattern>
+
+  </defs>
+
+  <style>
+    .blockchain-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(120px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    .chain-float {
+      animation: floatChain 8s ease-in-out infinite;
+      transform-origin: 400px 400px;
+    }
+
+    @keyframes floatChain {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    /* Links animation connecting blocks */
+    .link {
+      animation: linkLock 8s infinite;
+      stroke-dasharray: 200;
+      opacity: 0;
+    }
+    .link-1 { animation-delay: 1s; }
+    .link-2 { animation-delay: 3s; }
+
+    @keyframes linkLock {
+      0%, 20% { stroke-dashoffset: 200; opacity: 0; stroke: #38bdf8; }
+      25% { stroke-dashoffset: 0; opacity: 1; stroke: #fbbf24; }
+      30%, 80% { stroke-dashoffset: 0; opacity: 1; stroke: #38bdf8; }
+      85%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    /* New block materializes */
+    .block-new {
+      animation: materializeBlock 8s infinite;
+      transform-origin: 500px 500px;
+    }
+    @keyframes materializeBlock {
+      0%, 20% { transform: scale(0) translate(-100px, -100px); opacity: 0; }
+      25% { transform: scale(1.2) translate(10px, 10px); opacity: 1; filter: url(#glow); }
+      30%, 85% { transform: scale(1) translate(0, 0); opacity: 1; filter: none; }
+      90%, 100% { transform: scale(0) translate(-100px, -100px); opacity: 0; }
+    }
+
+    /* Data checkmark flashes */
+    .check-mark {
+      stroke-dasharray: 50;
+      animation: flashCheck 8s infinite;
+    }
+    .check-1 { animation-delay: 0s; }
+    .check-2 { animation-delay: 2s; }
+    .check-3 { animation-delay: 4s; }
+
+    @keyframes flashCheck {
+      0%, 40% { stroke-dashoffset: 50; opacity: 0; }
+      45%, 80% { stroke-dashoffset: 0; opacity: 1; stroke: #22c55e; }
+      85%, 100% { stroke-dashoffset: 50; opacity: 0; }
+    }
+
+    /* Mining sparkles */
+    .sparkle { animation: sparklePop 8s infinite; opacity: 0; }
+    .s1 { animation-delay: 2.2s; transform-origin: 450px 450px; }
+    .s2 { animation-delay: 2.4s; transform-origin: 550px 450px; }
+    .s3 { animation-delay: 2.6s; transform-origin: 500px 550px; }
+
+    @keyframes sparklePop {
+      0%, 5% { opacity: 0; transform: scale(0) rotate(0deg); }
+      10% { opacity: 1; transform: scale(1.5) rotate(45deg); fill: #fbbf24; }
+      15%, 100% { opacity: 0; transform: scale(0) rotate(90deg); }
+    }
+  </style>
+
+  <!-- Reusable Cube Component defined for easier repetition -->
+  <!-- Note: We translate locally to position them in 3D isometric space -->
+  <defs>
+    <g id="block">
+      <!-- Side -->
+      <polygon points="100,0 100,100 0,100" fill="url(#cube-side)" stroke="#ffffff" stroke-width="2" />
+      <polygon points="0,0 0,100 100,0" fill="url(#cube-side)" stroke="#ffffff" stroke-width="2" transform="matrix(-1 0 0 -1 100 100)" />
+      
+      <!-- Real Isometric is complex with simple polygons. Let's do a strict isometric block base: 
+           Actually, our stage is already rotated X/Z. We just draw a flat 2D rects mapped to a cube in Z space.
+           Wait. The global rotateX(60) rotateZ(45) turns a flat rect into a diamond ceiling.
+           Let's build a cube using explicit paths assuming it's unrotated, then let the stage rotate it.
+           If we do that, we can use SVG Z-index (layering) to stack them!
+           Instead of explicit polygon projection, we stack translated SVGs! -->
+      
+      <!-- Bottom/Back Face (simulated by dropping) -->
+      <rect x="0" y="0" width="100" height="100" rx="10" fill="url(#cube-side)" transform="translate(-20, -20)" />
+      <!-- Middle fill to create solid block -->
+      <polygon points="0,10 -20,-10 80,-10 100,10" fill="url(#cube-top)" />
+      <polygon points="100,10 80,-10 80,90 100,110" fill="url(#cube-side)" />
+      <!-- Front Face -->
+      <rect x="0" y="0" width="100" height="100" rx="10" fill="url(#cube-front)" stroke="#ffffff" stroke-width="4" />
+      <!-- Pattern Overlay -->
+      <rect x="0" y="0" width="100" height="100" rx="10" fill="url(#hash-pattern)" />
+    </g>
+  </defs>
+
+  <g class="blockchain-stage">
+    
+    <g class="chain-float" filter="url(#shadow-3d)">
+      
+      <!-- Block 1 (Base/Oldest) -->
+      <g transform="translate(100, 100)">
+        <use href="#block" />
+        <!-- Checkmark -->
+        <path class="check-mark check-1" d="M 25 50 L 45 70 L 80 30" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      
+      <!-- Connecting Link 1 -->
+      <path class="link link-1" d="M 200 150 L 250 150 L 250 300 M 150 200 L 150 250 L 300 250" fill="none" stroke-width="15" stroke-linecap="square" />
+      
+      <!-- Block 2 -->
+      <g transform="translate(300, 300)">
+        <use href="#block" />
+        <path class="check-mark check-2" d="M 25 50 L 45 70 L 80 30" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- Connecting Link 2 -->
+      <path class="link link-2" d="M 400 350 L 450 350 L 450 500 M 350 400 L 350 450 L 500 450" fill="none" stroke-width="15" stroke-linecap="square" />
+
+      <!-- Block 3 (New Materializing) -->
+      <g class="block-new">
+        <g transform="translate(500, 500)">
+          <use href="#block" />
+          <path class="check-mark check-3" d="M 25 50 L 45 70 L 80 30" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        
+        <!-- Mining Sparkles -->
+        <g stroke="#ffffff" stroke-width="4">
+          <path class="sparkle s1" d="M 450 450 L 470 450 M 460 440 L 460 460" />
+          <path class="sparkle s2" d="M 550 450 L 580 450 M 565 435 L 565 465" />
+          <path class="sparkle s3" d="M 500 580 L 540 580 M 520 560 L 520 600" />
+        </g>
+      </g>
+
+    </g>
+
+  </g>
+</svg>

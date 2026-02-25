@@ -1,0 +1,128 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="sign-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.6" result="highlight" />
+    </filter>
+
+    <filter id="icon-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-2" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="yellow-sign" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#a16207" />
+    </linearGradient>
+
+    <linearGradient id="pole-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Post hole shadow -->
+    <radialGradient id="hole-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline:
+      1. Pole and sign wobble left and right (simulating wind).
+      2. The inner warning icon (winding road arrow) pulsates/scales.
+    */
+
+    /* The entire assembly sways from the base */
+    .sign-assembly {
+      transform-origin: 400px 750px; /* Pivot at the ground */
+      animation: swayWind 4s ease-in-out infinite;
+    }
+
+    /* The icon pops/scales */
+    .icon-pop {
+      transform-origin: 400px 300px; /* Center of the diamond */
+      animation: pulseIcon 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes swayWind {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(4deg); } /* Sway right */
+      75% { transform: rotate(-3deg); } /* Sway left */
+    }
+
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15) translateY(-5px); } /* Pops out and up slightly */
+    }
+  </style>
+
+  <!-- Ground context -->
+  <ellipse cx="400" cy="750" rx="150" ry="15" fill="url(#hole-shadow)" />
+  <path d="M 370 750 L 430 750 L 440 760 L 360 760 Z" fill="#475569" /> <!-- Metal base plate -->
+  <circle cx="375" cy="755" r="3" fill="#0f172a" /> <!-- Bolts -->
+  <circle cx="425" cy="755" r="3" fill="#0f172a" />
+
+  <g class="sign-assembly">
+    
+    <g filter="url(#sign-3d)">
+      <!-- The Pole -->
+      <rect x="385" y="300" width="30" height="450" fill="url(#pole-grad)" stroke="#475569" stroke-width="2" />
+      /* Holes in the U-channel pole */
+      <g fill="#1e293b" opacity="0.6">
+        <circle cx="400" cy="350" r="4" />
+        <circle cx="400" cy="400" r="4" />
+        <circle cx="400" cy="450" r="4" />
+        <circle cx="400" cy="500" r="4" />
+        <circle cx="400" cy="550" r="4" />
+        <circle cx="400" cy="600" r="4" />
+        <circle cx="400" cy="650" r="4" />
+        <circle cx="400" cy="700" r="4" />
+      </g>
+      
+      <!-- Mounting Brackets behind sign -->
+      <rect x="360" y="220" width="80" height="20" rx="3" fill="url(#pole-grad)" />
+      <rect x="360" y="360" width="80" height="20" rx="3" fill="url(#pole-grad)" />
+
+      <!-- The Yellow Diamond Sign -->
+      <!-- Center is approx (400, 300), Width/Height across flats ~350, so diagonal ~495 -->
+      <g transform="translate(400, 300) rotate(45)">
+        <!-- 3D depth layer -->
+        <rect x="-170" y="-170" width="350" height="350" rx="20" fill="#a16207" />
+        <rect x="-175" y="-175" width="350" height="350" rx="20" fill="#ca8a04" />
+        
+        <!-- Main Face -->
+        <rect x="-180" y="-180" width="350" height="350" rx="20" fill="url(#yellow-sign)" />
+        
+        <!-- Black Border Paint -->
+        <rect x="-165" y="-165" width="320" height="320" rx="15" fill="none" stroke="#1e293b" stroke-width="15" />
+      </g>
+    </g>
+
+    <!-- Warning Icon (Winding Road + Arrow) -->
+    <g class="icon-pop" filter="url(#icon-3d)">
+      <path d="M 370 420 
+               C 370 380, 460 380, 430 310
+               C 400 240, 350 260, 390 180" 
+            fill="none" stroke="#0f172a" stroke-width="30" stroke-linecap="round" />
+      
+      <!-- Arrow Head -->
+      <polygon points="360,200 395,165 425,200" fill="#0f172a" stroke="#0f172a" stroke-width="10" stroke-linejoin="round" />
+    </g>
+    
+    <!-- Sign Face Highlights (Glassy/reflective sheeting) -->
+    <g transform="translate(400, 300) rotate(45)">
+      <path d="M -160 0 L 0 -160 C 10 -160, 20 -160, 30 -150 L -150 30 Z" fill="#ffffff" opacity="0.4" />
+    </g>
+
+    <!-- Bolts holding sign to pole -->
+    <circle cx="400" cy="230" r="6" fill="#f8fafc" filter="url(#sign-3d)" />
+    <circle cx="400" cy="370" r="6" fill="#f8fafc" filter="url(#sign-3d)" />
+
+  </g>
+
+</svg>

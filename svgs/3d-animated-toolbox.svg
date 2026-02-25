@@ -1,0 +1,183 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base 3D Filter -->
+    <filter id="box-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <!-- Tool Drop Shadow (inside box) -->
+    <filter id="tool-shadow" x="-50%" y="-20%" width="200%" height="150%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Inner depth for the open box -->
+    <filter id="box-interior" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#000000" flood-opacity="0.9" inset="true" />
+    </filter>
+
+    <linearGradient id="metal-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+
+    <linearGradient id="metal-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="50%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="handle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    
+    <linearGradient id="wood-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="steel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <clipPath id="box-clip">
+      <!-- Masks the front of the box so tools disappear behind the front lip -->
+      <!-- Tool base Y is around 450. Front lip Y is 480. -->
+      <!-- We only clip the bottom part of tools so they can emerge from the top -->
+      <rect x="150" y="200" width="500" height="280" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* Lid opening/closing */
+    .toolbox-lid {
+      transform-origin: 400px 480px; /* Hinge is at the back/top edge of the base */
+      animation: openLid 8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    /* Tools popping out */
+    .tool-wrench { transform-origin: 250px 450px; animation: peekWrench 8s ease-in-out infinite; }
+    .tool-hammer { transform-origin: 400px 450px; animation: peekHammer 8s ease-in-out infinite; }
+    .tool-screwdriver { transform-origin: 550px 450px; animation: peekScrew 8s ease-in-out infinite; }
+
+    @keyframes openLid {
+      0%, 10% { transform: translateY(0) scaleY(1); } /* Closed */
+      15%, 85% { transform: translateY(-70px) scaleY(0.4); opacity: 0.9; } /* Opened up/back */
+      90%, 100% { transform: translateY(0) scaleY(1); } /* Closed */
+    }
+
+    @keyframes peekWrench {
+      0%, 20% { transform: translateY(150px) rotate(0deg); opacity: 0; }
+      30% { transform: translateY(0) rotate(-15deg); opacity: 1; }
+      40%, 75% { transform: translateY(0) rotate(-5deg); opacity: 1; } /* Waving */
+      80%, 100% { transform: translateY(150px) rotate(0deg); opacity: 0; }
+    }
+
+    @keyframes peekHammer {
+      0%, 30% { transform: translateY(150px) rotate(0deg); opacity: 0; }
+      40% { transform: translateY(0) rotate(10deg); opacity: 1; }
+      50%, 75% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      80%, 100% { transform: translateY(150px) rotate(0deg); opacity: 0; }
+    }
+
+    @keyframes peekScrew {
+      0%, 40% { transform: translateY(150px) rotate(0deg); opacity: 0; }
+      50% { transform: translateY(0) rotate(20deg); opacity: 1; }
+      60%, 75% { transform: translateY(0) rotate(10deg); opacity: 1; }
+      80%, 100% { transform: translateY(150px) rotate(0deg); opacity: 0; }
+    }
+  </style>
+
+  <g transform="translate(0, 50)">
+    <!-- Behind the tools (Back wall of the box interior) -->
+    <rect x="180" y="380" width="440" height="100" fill="#020617" filter="url(#box-interior)" />
+    <!-- Hinges at back -->
+    <rect x="250" y="375" width="40" height="10" rx="3" fill="#cbd5e1" />
+    <rect x="510" y="375" width="40" height="10" rx="3" fill="#cbd5e1" />
+
+    <!-- The Tools (Clipped by the front lip) -->
+    <g clip-path="url(#box-clip)">
+      
+      <!-- Wrench D3 -->
+      <g class="tool-wrench" filter="url(#tool-shadow)">
+        <rect x="235" y="300" width="30" height="180" rx="15" fill="url(#steel-grad)" />
+        <circle cx="250" cy="300" r="35" fill="url(#steel-grad)" />
+        <!-- Cutout -->
+        <polygon points="210,280 290,280 260,320 240,320" fill="#020617" />
+        <circle cx="250" cy="450" r="25" fill="url(#steel-grad)" />
+        <!-- Bottom hole -->
+        <circle cx="250" cy="450" r="10" fill="#020617" />
+      </g>
+
+      <!-- Screwdriver -->
+      <g class="tool-screwdriver" filter="url(#tool-shadow)">
+        <rect x="540" y="270" width="20" height="150" fill="url(#steel-grad)" />
+        <!-- Tip -->
+        <polygon points="540,270 560,270 555,240 545,240" fill="url(#steel-grad)" />
+        <!-- Handle -->
+        <rect x="525" y="400" width="50" height="120" rx="20" fill="#fbbf24" />
+        <rect x="535" y="410" width="30" height="100" rx="10" fill="#0f172a" opacity="0.8" />
+      </g>
+
+      <!-- Hammer (Center) -->
+      <g class="tool-hammer" filter="url(#tool-shadow)">
+        <!-- Wood Handle -->
+        <rect x="385" y="280" width="30" height="200" rx="10" fill="url(#wood-grad)" />
+        <!-- Grip -->
+        <rect x="380" y="380" width="40" height="90" rx="5" fill="#1e293b" />
+        <!-- Steel Head -->
+        <path d="M 330 260 L 440 260 L 440 300 L 330 300 Z" fill="url(#steel-grad)" />
+        <!-- Claw -->
+        <path d="M 330 260 Q 280 280 290 320 Q 320 290 330 300 Z" fill="url(#steel-grad)" />
+      </g>
+    </g>
+
+    <!-- Base Toolbox Body (Foreground) -->
+    <!-- X: 150, Y: 480 (Front Lip) -->
+    <g filter="url(#box-3d)">
+      <!-- Main red tub -->
+      <path d="M 150 480 L 650 480 L 620 650 L 180 650 Z" fill="url(#metal-red)" />
+      
+      <!-- Horizontal metal ridges for strength -->
+      <rect x="170" y="520" width="460" height="15" rx="5" fill="#991b1b" opacity="0.5" />
+      <rect x="175" y="560" width="450" height="15" rx="5" fill="#991b1b" opacity="0.5" />
+      <rect x="180" y="600" width="440" height="15" rx="5" fill="#991b1b" opacity="0.5" />
+
+      <!-- Corner guards -->
+      <path d="M 150 480 L 180 480 L 180 650 Z" fill="url(#metal-dark)" />
+      <path d="M 650 480 L 620 480 L 620 650 Z" fill="url(#metal-dark)" />
+    </g>
+
+    <!-- Toolbox Lid (Animated) -->
+    <g class="toolbox-lid" filter="url(#box-3d)">
+      <!-- Red lid body -->
+      <path d="M 150 480 L 650 480 L 600 350 L 200 350 Z" fill="url(#metal-red)" />
+      
+      <!-- Top flat plateau -->
+      <rect x="200" y="320" width="400" height="30" rx="5" fill="#dc2626" />
+      
+      <!-- Metal Handle Hardware -->
+      <rect x="320" y="310" width="20" height="30" fill="url(#metal-dark)" />
+      <rect x="460" y="310" width="20" height="30" fill="url(#metal-dark)" />
+      
+      <!-- The Grip Handle -->
+      <!-- A solid metallic bar -->
+      <rect x="300" y="270" width="200" height="25" rx="10" fill="url(#handle-grad)" />
+      <rect x="300" y="270" width="20" height="50" rx="5" fill="url(#handle-grad)" />
+      <rect x="480" y="270" width="20" height="50" rx="5" fill="url(#handle-grad)" />
+
+      <!-- Latches (Front edge) -->
+      <rect x="250" y="460" width="40" height="30" rx="5" fill="url(#metal-dark)" />
+      <rect x="510" y="460" width="40" height="30" rx="5" fill="url(#metal-dark)" />
+      
+      <!-- Latch locks -->
+      <circle cx="270" cy="475" r="5" fill="#94a3b8" />
+      <circle cx="530" cy="475" r="5" fill="#94a3b8" />
+    </g>
+  </g>
+</svg>

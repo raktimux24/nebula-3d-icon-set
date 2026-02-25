@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- 3D Shadow -->
+    <filter id="shadow-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.6" result="highlight" />
+    </filter>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="merge-flash">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <linearGradient id="main-branch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <linearGradient id="feature-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    
+    <linearGradient id="feature-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+
+    <linearGradient id="commit-dot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .git-stage {
+      transform-origin: 400px 300px;
+      transform: translateY(150px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    .git-tree {
+      transform-origin: 400px 300px;
+      animation: floatTree 8s ease-in-out infinite;
+    }
+
+    @keyframes floatTree {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    /* Core path drawing for branches */
+    .branch-path { stroke-dasharray: 600; }
+    
+    .draw-main { animation: drawPath 8s infinite; }
+    .draw-f1 { animation: drawPath 8s infinite; animation-delay: 2s; stroke-dashoffset: 600; opacity: 0; }
+    .draw-f2 { animation: drawPath 8s infinite; animation-delay: 3s; stroke-dashoffset: 600; opacity: 0; }
+    .draw-merge { animation: drawMerge 8s infinite; stroke-dashoffset: 600; opacity: 0; }
+    
+    @keyframes drawPath {
+      0%, 20% { stroke-dashoffset: 600; opacity: 0; }
+      25% { opacity: 1; }
+      50%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 600; opacity: 0; }
+    }
+
+    @keyframes drawMerge {
+      0%, 65% { stroke-dashoffset: 600; opacity: 0; }
+      70% { opacity: 1; }
+      80%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 600; opacity: 0; }
+    }
+
+    /* Glowing Commit Dot traveling */
+    .travel-dot {
+      offset-path: path("M 200 600 L 200 400 L 200 200");
+      animation: travelDot 8s infinite;
+      filter: url(#glow);
+    }
+    .travel-f1 {
+      offset-path: path("M 200 400 L 350 400 L 350 200");
+      animation: travelF1 8s infinite;
+      filter: url(#glow);
+      opacity: 0;
+    }
+    .travel-f2 {
+      offset-path: path("M 200 400 L 50 400 L 50 200");
+      animation: travelF2 8s infinite;
+      filter: url(#glow);
+      opacity: 0;
+    }
+    .travel-merge {
+      offset-path: path("M 350 200 L 200 200");
+      animation: travelMerge 8s infinite;
+      filter: url(#glow);
+      opacity: 0;
+    }
+
+    @keyframes travelDot {
+      0%, 15% { offset-distance: 0%; opacity: 0; scale: 0.5; }
+      20% { opacity: 1; scale: 1; }
+      40%, 90% { offset-distance: 100%; opacity: 1; scale: 1; }
+      95%, 100% { offset-distance: 100%; opacity: 0; scale: 0; }
+    }
+    @keyframes travelF1 {
+      0%, 35% { offset-distance: 0%; opacity: 0; scale: 0.5; }
+      40% { opacity: 1; scale: 1; }
+      60%, 90% { offset-distance: 100%; opacity: 1; scale: 1; }
+      95%, 100% { offset-distance: 100%; opacity: 0; scale: 0; }
+    }
+    @keyframes travelF2 {
+      0%, 45% { offset-distance: 0%; opacity: 0; scale: 0.5; }
+      50% { opacity: 1; scale: 1; }
+      70%, 90% { offset-distance: 100%; opacity: 1; scale: 1; }
+      95%, 100% { offset-distance: 100%; opacity: 0; scale: 0; }
+    }
+    @keyframes travelMerge {
+      0%, 65% { offset-distance: 0%; opacity: 0; scale: 0.5; }
+      70% { opacity: 1; scale: 1; }
+      80%, 90% { offset-distance: 100%; opacity: 1; scale: 1; }
+      95%, 100% { offset-distance: 100%; opacity: 0; scale: 0; }
+    }
+
+    /* Union Flash on merge */
+    .flash {
+      animation: mergeFlash 8s infinite;
+      transform-origin: 200px 200px;
+    }
+    @keyframes mergeFlash {
+      0%, 78% { opacity: 0; transform: scale(0); }
+      80% { opacity: 1; transform: scale(1.5); }
+      85%, 100% { opacity: 0; transform: scale(3); }
+    }
+
+    /* Node popping in sequentially */
+    .node { animation: nodePop 8s infinite; }
+    .n1 { animation-delay: 0.5s; opacity: 0; fill: #64748b; }
+    .n2 { animation-delay: 1.5s; opacity: 0; fill: #64748b; }
+    .n3 { animation-delay: 2.5s; opacity: 0; fill: #64748b; }
+    .n-f1-1 { animation-delay: 3s; opacity: 0; fill: #c084fc; }
+    .n-f1-2 { animation-delay: 4.5s; opacity: 0; fill: #c084fc; }
+    .n-f2-1 { animation-delay: 3.5s; opacity: 0; fill: #34d399; }
+    .n-f2-2 { animation-delay: 5s; opacity: 0; fill: #34d399; }
+    
+    @keyframes nodePop {
+      0% { transform: scale(0); opacity: 0; }
+      5% { transform: scale(1.2); opacity: 1; }
+      10%, 90% { transform: scale(1); opacity: 1; }
+      95%, 100% { transform: scale(0); opacity: 0; }
+    }
+  </style>
+
+  <g class="git-stage">
+
+    <g class="git-tree" filter="url(#shadow-3d)">
+      
+      <!-- Paths -->
+      <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+        
+        <!-- Main Branch -->
+        <g class="draw-main">
+          <!-- 3D Depth Layer -->
+          <path d="M 200 600 L 200 200" stroke="#475569" transform="translate(-10, 10)" />
+          <path d="M 200 600 L 200 200" stroke="#94a3b8" />
+        </g>
+        
+        <!-- Feature Branch 1 (Purple - Right) -->
+        <g class="draw-f1">
+          <path d="M 200 400 L 350 400 L 350 200" stroke="#7e22ce" transform="translate(-10, 10)" />
+          <path d="M 200 400 L 350 400 L 350 200" stroke="#c084fc" />
+        </g>
+
+        <!-- Feature Branch 2 (Green - Left) -->
+        <g class="draw-f2">
+          <path d="M 200 400 L 50 400 L 50 200" stroke="#047857" transform="translate(-10, 10)" />
+          <path d="M 200 400 L 50 400 L 50 200" stroke="#34d399" />
+        </g>
+
+        <!-- Merge path (Feature 1 back to Main) -->
+        <g class="draw-merge">
+          <path d="M 350 200 L 200 200" stroke="#7e22ce" transform="translate(-10, 10)" />
+          <path d="M 350 200 L 200 200" stroke="#c084fc" />
+        </g>
+      </g>
+
+      <!-- Nodes (Commits as 3D Cylinders) -->
+      <!-- We define a template for the 3D node and instance it -->
+      <defs>
+        <g id="node-3d">
+          <!-- Cylinder Base -->
+          <circle cx="0" cy="0" r="25" fill="inherit" filter="brightness(0.5)" transform="translate(-10, 10)" />
+          <!-- Cylinder Body -->
+          <path d="M -17.6 -17.6 L -27.6 -7.6 C -37.6 15 -15 37.6 7.6 27.6 L 17.6 17.6 Z" fill="inherit" filter="brightness(0.7)" />
+          <!-- Cylinder Top -->
+          <circle cx="0" cy="0" r="25" fill="inherit" stroke="#ffffff" stroke-width="4" />
+        </g>
+      </defs>
+      
+      <g>
+        <!-- Main -->
+        <use href="#node-3d" x="200" y="600" class="node n1" transform-origin="200 600" />
+        <use href="#node-3d" x="200" y="400" class="node n2" transform-origin="200 400" />
+        <use href="#node-3d" x="200" y="200" class="node n3" transform-origin="200 200" />
+        
+        <!-- Feature 1 -->
+        <use href="#node-3d" x="350" y="400" class="node n-f1-1" transform-origin="350 400" />
+        <use href="#node-3d" x="350" y="200" class="node n-f1-2" transform-origin="350 200" />
+        
+        <!-- Feature 2 -->
+        <use href="#node-3d" x="50" y="400" class="node n-f2-1" transform-origin="50 400" />
+        <use href="#node-3d" x="50" y="200" class="node n-f2-2" transform-origin="50 200" />
+      </g>
+
+    </g>
+
+    <!-- Traveling Commit Dots -->
+    <g class="git-tree">
+      <!-- To use offset-path correctly in Safari/older browsers, we center a small group and animate it.
+           We explicitly use inline styles for the path definitions up in the CSS. -->
+      <circle r="15" fill="url(#commit-dot)" class="travel-dot" />
+      <circle r="15" fill="url(#commit-dot)" class="travel-f1" />
+      <circle r="15" fill="url(#commit-dot)" class="travel-f2" />
+      <circle r="15" fill="url(#commit-dot)" class="travel-merge" />
+
+      <!-- Merge Union Flash -->
+      <circle cx="200" cy="200" r="30" fill="#ffffff" filter="url(#merge-flash)" class="flash" />
+      <polygon points="200,160 215,240 185,240" fill="#eab308" filter="url(#merge-flash)" class="flash" transform="rotate(-45 200 200)" />
+      <polygon points="160,200 240,185 240,215" fill="#eab308" filter="url(#merge-flash)" class="flash" transform="rotate(-45 200 200)" />
+    </g>
+
+  </g>
+</svg>

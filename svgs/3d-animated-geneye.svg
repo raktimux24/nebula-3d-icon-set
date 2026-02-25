@@ -1,0 +1,196 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Eye Sclera Drop Shadow -->
+    <filter id="eye-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="-10" dy="-10" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.8" inset="true" result="highlight" />
+      <feDropShadow dx="10" dy="10" stdDeviation="15" flood-color="#334155" flood-opacity="0.3" inset="true" result="innerShadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerShadow" />
+        <feMergeNode in="highlight" />
+      </feMerge>
+    </filter>
+
+    <!-- Pupil Glow / Creativity Burst -->
+    <filter id="pupil-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" flood-color="#ec4899" result="blur1" />
+      <feGaussianBlur stdDeviation="16" flood-color="#8b5cf6" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Radial Gradients for Iris -->
+    <radialGradient id="iris-base" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#1e1b4b" />
+      <stop offset="90%" stop-color="#312e81" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </radialGradient>
+
+    <radialGradient id="pupil-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#fbcfe8" />
+      <stop offset="80%" stop-color="#d946ef" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+
+  </defs>
+
+  <style>
+    /* Blink and Float */
+    .eye-body {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatEye 6s ease-in-out infinite;
+    }
+
+    @keyframes floatEye {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Outer Iris Ring Rotation */
+    .iris-ring-outer {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinOuter 20s linear infinite;
+    }
+
+    @keyframes spinOuter {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Inner Iris Ring Rotation (Opposite direction) */
+    .iris-ring-inner {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinInner 15s linear infinite reverse;
+    }
+
+    @keyframes spinInner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Pupil Dilation and Glow Burst (Generative Effect) */
+    .pupil-burst {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: dilationBurst 4s ease-in-out infinite;
+    }
+
+    @keyframes dilationBurst {
+      0%, 100% { transform: scale(1); filter: url(#pupil-glow); opacity: 0.8; }
+      50% { transform: scale(1.4); filter: url(#pupil-glow); opacity: 1; }
+    }
+
+    /* Eyelids Blink */
+    .eyelid-top {
+      animation: upperBlink 5s infinite;
+    }
+
+    .eyelid-bottom {
+      animation: lowerBlink 5s infinite;
+    }
+
+    @keyframes upperBlink {
+      0%, 46% { d: path("M 150 400 C 300 150, 500 150, 650 400 C 500 150, 300 150, 150 400 Z"); }
+      48%, 52% { d: path("M 150 400 C 300 380, 500 380, 650 400 C 500 380, 300 380, 150 400 Z"); }
+      54%, 100% { d: path("M 150 400 C 300 150, 500 150, 650 400 C 500 150, 300 150, 150 400 Z"); }
+    }
+
+    @keyframes lowerBlink {
+      0%, 46% { d: path("M 150 400 C 300 650, 500 650, 650 400 C 500 650, 300 650, 150 400 Z"); }
+      48%, 52% { d: path("M 150 400 C 300 420, 500 420, 650 400 C 500 420, 300 420, 150 400 Z"); }
+      54%, 100% { d: path("M 150 400 C 300 650, 500 650, 650 400 C 500 650, 300 650, 150 400 Z"); }
+    }
+
+    /* Sparkles shooting out of pupil */
+    .spark {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: shootSpark 4s cubic-bezier(0.25, 1, 0.4, 1) infinite;
+    }
+    .s1 { animation-delay: 1.8s; }
+    .s2 { animation-delay: 2.0s; }
+    .s3 { animation-delay: 2.2s; }
+    .s4 { animation-delay: 2.4s; }
+
+    @keyframes shootSpark {
+      0%, 50% { transform: translate(400px, 400px) scale(0); opacity: 0; }
+      60% { opacity: 1; filter: url(#pupil-glow); }
+      80%, 100% { opacity: 0; transform: var(--end-pos) scale(1.5); }
+    }
+  </style>
+
+  <g class="eye-body">
+
+    <!-- The Sclera (White of the eye) -->
+    <!-- Represents the outer shell of the camera/eye -->
+    <g filter="url(#eye-3d)">
+      <!-- Combine upper and lower curves to form the eye shape -->
+      <!-- A solid background for the internal components -->
+      <path d="M 150 400 C 300 150, 500 150, 650 400 C 500 650, 300 650, 150 400 Z" fill="#f8fafc" />
+    </g>
+
+    <!-- Clip Path to boundary of the eye -->
+    <clipPath id="eye-boundary">
+      <path d="M 150 400 C 300 150, 500 150, 650 400 C 500 650, 300 650, 150 400 Z" />
+    </clipPath>
+
+    <!-- Iris and Pupil Assembly (Clipped within the eye) -->
+    <g clip-path="url(#eye-boundary)">
+      
+      <!-- Base Iris Background -->
+      <circle cx="400" cy="400" r="140" fill="url(#iris-base)" />
+
+      <!-- Outer Iris Cyber Ring -->
+      <g class="iris-ring-outer" stroke="#818cf8" stroke-width="4" fill="none" opacity="0.6">
+        <circle cx="400" cy="400" r="120" stroke-dasharray="10 20" />
+        <circle cx="400" cy="400" r="130" stroke-dasharray="80 40" stroke-width="2" />
+        <!-- Tech spokes -->
+        <path d="M 400 280 L 400 260" />
+        <path d="M 400 520 L 400 540" />
+        <path d="M 280 400 L 260 400" />
+        <path d="M 520 400 L 540 400" />
+      </g>
+
+      <!-- Inner Iris Cyber Ring -->
+      <g class="iris-ring-inner" stroke="#c084fc" stroke-width="6" fill="none" opacity="0.8">
+        <circle cx="400" cy="400" r="90" stroke-dasharray="40 30" />
+        <!-- Aperture Blades (Geometric lines) -->
+        <polygon points="400,310 460,350 460,450 400,490 340,450 340,350" stroke-width="2" />
+      </g>
+
+      <!-- The Pupil (Glowing Core) -->
+      <g class="pupil-burst">
+        <circle cx="400" cy="400" r="45" fill="url(#pupil-grad)" />
+        <!-- Tiny white highlight inside pupil -->
+        <circle cx="385" cy="385" r="15" fill="#ffffff" opacity="0.9" />
+      </g>
+      
+      <!-- Generative Magic Sparks shooting from the center -->
+      <!-- Utilizing CSS variables to set unique end positions for each spark -->
+      <circle class="spark s1" r="5" fill="#fbcfe8" style="--end-pos: translate(250px, 250px);" />
+      <circle class="spark s2" r="8" fill="#d946ef" style="--end-pos: translate(550px, 200px);" />
+      <circle class="spark s3" r="6" fill="#8b5cf6" style="--end-pos: translate(200px, 500px);" />
+      <circle class="spark s4" r="7" fill="#ec4899" style="--end-pos: translate(600px, 550px);" />
+
+    </g>
+
+    <!-- The Eyelids (Skin/Shell colored covers that animate to blink) -->
+    <!-- Top Eyelid -->
+    <path class="eyelid-top" d="M 150 400 C 300 150, 500 150, 650 400 C 500 150, 300 150, 150 400 Z" fill="#cbd5e1" filter="url(#eye-3d)" />
+    <!-- Bottom Eyelid -->
+    <path class="eyelid-bottom" d="M 150 400 C 300 650, 500 650, 650 400 C 500 650, 300 650, 150 400 Z" fill="#94a3b8" filter="url(#eye-3d)" />
+    
+    <!-- Glossy reflection covering the whole eye to make it look like convex glass -->
+    <path d="M 250 250 C 350 180, 500 200, 550 300 C 450 220, 300 220, 250 250 Z" fill="#ffffff" opacity="0.3" clip-path="url(#eye-boundary)" />
+
+  </g>
+</svg>

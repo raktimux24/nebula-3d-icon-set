@@ -1,0 +1,95 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .panel { animation: slide-panel 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 100px; }
+        @keyframes slide-panel {
+            0%, 10% { transform: translateY(10px); opacity: 0; }
+            30%, 80% { transform: translateY(0); opacity: 1; }
+            90%, 100% { transform: translateY(-10px); opacity: 0; }
+        }
+        
+        .p1 { animation-delay: 0s; }
+        .p2 { animation-delay: 0.2s; }
+        .p3 { animation-delay: 0.4s; }
+
+        .dashboard { animation: float-dash 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float-dash {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        #base-shadow { animation: shadow-dash 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-dash {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.3; }
+        }
+    </style>
+    <defs>
+        <!-- Background Frame -->
+        <rect id="dash-frame" x="20" y="40" width="160" height="120" rx="12" />
+        
+        <!-- Panels -->
+        <rect id="panel-left" x="35" y="55" width="45" height="90" rx="6" />
+        <rect id="panel-top-right" x="90" y="55" width="75" height="40" rx="6" />
+        <rect id="panel-bottom-right" x="90" y="105" width="75" height="40" rx="6" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <linearGradient id="frame-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#334155" />
+            <stop offset="100%" stop-color="#0F172A" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="70" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="dashboard">
+        <!-- Frame 3D Depth -->
+        <use href="#dash-frame" transform="translate(0,6)" fill="#0F172A" />
+        <use href="#dash-frame" transform="translate(0,3)" fill="#1E293B" />
+        
+        <!-- Frame Front -->
+        <use href="#dash-frame" fill="url(#frame-grad)" />
+        <use href="#dash-frame" fill="url(#metal-grad)" />
+
+        <!-- Inner Screen Area -->
+        <rect x="25" y="45" width="150" height="110" rx="10" fill="#F8FAFC" />
+
+        <!-- Panels animated in -->
+        <g class="panel p1">
+            <use href="#panel-left" transform="translate(0,3)" fill="#64748B" />
+            <use href="#panel-left" fill="#94A3B8" />
+            <use href="#panel-left" fill="url(#metal-grad)" />
+            
+            <!-- Details -->
+            <rect x="43" y="65" width="29" height="6" rx="3" fill="#F8FAFC" opacity="0.8" />
+            <circle cx="58" cy="110" r="15" fill="#3B82F6" opacity="0.8" />
+            <circle cx="58" cy="110" r="8" fill="#F8FAFC" />
+        </g>
+
+        <g class="panel p2">
+            <use href="#panel-top-right" transform="translate(0,3)" fill="#1D4ED8" />
+            <use href="#panel-top-right" fill="#3B82F6" />
+            <use href="#panel-top-right" fill="url(#metal-grad)" />
+            
+            <!-- Details -->
+            <path d="M 100 80 L 115 65 L 130 75 L 155 60" fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g class="panel p3">
+            <use href="#panel-bottom-right" transform="translate(0,3)" fill="#047857" />
+            <use href="#panel-bottom-right" fill="#10B981" />
+            <use href="#panel-bottom-right" fill="url(#metal-grad)" />
+            
+            <!-- Details -->
+            <rect x="100" y="125" width="10" height="10" rx="2" fill="#F8FAFC" />
+            <rect x="115" y="115" width="10" height="20" rx="2" fill="#F8FAFC" />
+            <rect x="130" y="120" width="10" height="15" rx="2" fill="#F8FAFC" />
+            <rect x="145" y="110" width="10" height="25" rx="2" fill="#F8FAFC" />
+        </g>
+    </g>
+
+</svg>

@@ -1,0 +1,231 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="robot-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.2" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+      <feDropShadow dx="-2" dy="2" stdDeviation="1" flood-color="#64748b" flood-opacity="0.5" inset="true" />
+    </filter>
+
+    <!-- Screen Bezel Filter -->
+    <filter id="screen-bezel" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6" inset="true" />
+      <feDropShadow dx="-2" dy="-2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.2" inset="true" />
+    </filter>
+
+    <!-- Neon Eyes Glow Filter -->
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" flood-color="#0ea5e9" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="metal-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="metal-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <linearGradient id="screen-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    
+    <linearGradient id="bubble-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Head hovering */
+    .robot-head {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatHead 4s ease-in-out infinite;
+    }
+
+    @keyframes floatHead {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(-2deg); }
+      75% { transform: translateY(10px) rotate(2deg); }
+    }
+
+    /* Antenna bobbing independent of head */
+    .antenna {
+      transform-origin: bottom;
+      transform-box: fill-box;
+      animation: bobAntenna 2s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+    }
+    
+    .antenna-light {
+      animation: blinkRed 1s step-end infinite;
+    }
+
+    @keyframes bobAntenna {
+      0% { transform: scaleY(1); }
+      100% { transform: scaleY(0.8); }
+    }
+    
+    @keyframes blinkRed {
+      0%, 50% { fill: #ef4444; filter: url(#neon-glow); }
+      51%, 100% { fill: #7f1d1d; filter: none; }
+    }
+
+    /* Eye Expression Cycles (12s total loop) */
+    /* 0-4s: Happy, 4-8s: Thinking, 8-12s: Surprised */
+    .eyes-happy { animation: showHappy 12s infinite; }
+    .eyes-thinking { animation: showThinking 12s infinite; opacity: 0; }
+    .eyes-surprised { animation: showSurprised 12s infinite; opacity: 0; }
+
+    @keyframes showHappy { 
+      0%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } 
+    }
+    @keyframes showThinking { 
+      0%, 33% { opacity: 0; } 35%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } 
+    }
+    @keyframes showSurprised { 
+      0%, 66% { opacity: 0; } 68%, 97% { opacity: 1; } 100% { opacity: 0; } 
+    }
+
+    /* Speaker Waveform pulsing */
+    .speaker-bar {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseBar 0.5s ease-in-out infinite alternate;
+    }
+    .speaker-bar:nth-child(even) { animation-delay: 0.25s; }
+    .speaker-bar:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes pulseBar {
+      0% { transform: scaleX(0.5); }
+      100% { transform: scaleX(1); }
+    }
+
+    /* Speech Bubble / Binary Popup */
+    .speech-bubble {
+      transform-origin: bottom left;
+      animation: popupBubble 12s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+      opacity: 0;
+    }
+
+    /* Pops up during "Thinking" phase (4-8s) */
+    @keyframes popupBubble {
+      0%, 35% { transform: scale(0); opacity: 0; }
+      40%, 60% { transform: scale(1); opacity: 1; }
+      65%, 100% { transform: scale(0); opacity: 0; }
+    }
+    
+    .binary-text {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      font-size: 48px;
+      fill: #ffffff;
+    }
+  </style>
+
+  <!-- Speech Bubble (Behind robot somewhat but pops out top right) -->
+  <g class="speech-bubble">
+    <g transform="translate(550, 150)">
+      <path d="M 0 0 C -20 -100, 150 -100, 180 -50 C 220 0, 150 100, 50 80 L -10 120 L 0 0 Z" fill="url(#bubble-grad)" filter="url(#robot-3d)" />
+      <text x="50" y="30" class="binary-text">01</text>
+      <text x="80" y="60" class="binary-text">10</text>
+    </g>
+  </g>
+
+  <g class="robot-head">
+    <!-- Antenna -->
+    <g transform="translate(400, 170)">
+      <g class="antenna">
+        <!-- Base mount -->
+        <path d="M -30 0 L 30 0 L 20 -20 L -20 -20 Z" fill="url(#metal-dark)" />
+        <!-- Antenna pole -->
+        <rect x="-6" y="-80" width="12" height="60" fill="url(#metal-dark)" />
+        <!-- Glowing Bulb -->
+        <circle cx="0" cy="-90" r="15" class="antenna-light" />
+      </g>
+    </g>
+
+    <!-- Main Robot Head Block -->
+    <!-- Centered securely around (400, 400) for floating -->
+    <g filter="url(#robot-3d)">
+      <!-- Ears / Side bolts -->
+      <rect x="140" y="320" width="40" height="120" rx="15" fill="url(#metal-dark)" />
+      <rect x="620" y="320" width="40" height="120" rx="15" fill="url(#metal-dark)" />
+      <ellipse cx="140" cy="380" rx="10" ry="30" fill="#334155" />
+      <ellipse cx="660" cy="380" rx="10" ry="30" fill="#334155" />
+
+      <!-- Head Chassis -->
+      <rect x="180" y="170" width="440" height="380" rx="80" fill="url(#metal-body)" />
+      
+      <!-- Top Bevel highlight -->
+      <path d="M 260 170 L 540 170 C 600 170, 620 200, 620 250 L 620 270 C 620 230, 580 190, 540 190 L 260 190 C 220 190, 180 230, 180 270 L 180 250 C 180 200, 200 170, 260 170 Z" fill="#ffffff" opacity="0.8" />
+    </g>
+
+    <!-- Glowing Screen Face -->
+    <g transform="translate(220, 220)">
+      <rect x="0" y="0" width="360" height="180" rx="40" fill="url(#screen-bg)" filter="url(#screen-bezel)" />
+      
+      <!-- Screen Glass Reflection -->
+      <path d="M 20 20 C 100 0, 260 0, 340 20 C 350 50, 300 100, 200 100 C 100 100, 10 50, 20 20 Z" fill="#ffffff" opacity="0.1" />
+
+      <!-- Eyes Container (All share the neon glow filter) -->
+      <g filter="url(#neon-glow)" fill="none" stroke="#0ea5e9" stroke-linecap="round" stroke-linejoin="round">
+        
+        <!-- Happy Eyes: Upside down arcs -->
+        <g class="eyes-happy" stroke-width="15">
+          <path d="M 80 100 Q 110 50 140 100" />
+          <path d="M 220 100 Q 250 50 280 100" />
+          <!-- Cheeks glowing happily -->
+          <circle cx="60" cy="120" r="10" fill="#0ea5e9" opacity="0.5" stroke="none" />
+          <circle cx="300" cy="120" r="10" fill="#0ea5e9" opacity="0.5" stroke="none" />
+        </g>
+
+        <!-- Thinking Eyes: One narrow, one wide -->
+        <g class="eyes-thinking" stroke-width="15">
+          <line x1="80" y1="90" x2="140" y2="90" />
+          <circle cx="250" cy="90" r="25" />
+          <!-- Little processing dots underneath -->
+          <circle cx="250" cy="140" r="4" fill="#0ea5e9" stroke="none" />
+          <circle cx="270" cy="140" r="4" fill="#0ea5e9" stroke="none" />
+        </g>
+
+        <!-- Surprised/Scanning Eyes: Large overlapping circles -->
+        <g class="eyes-surprised" stroke-width="15">
+          <circle cx="110" cy="90" r="30" />
+          <circle cx="250" cy="90" r="30" />
+          <circle cx="110" cy="90" r="10" fill="#0ea5e9" stroke="none" />
+          <circle cx="250" cy="90" r="10" fill="#0ea5e9" stroke="none" />
+        </g>
+
+      </g>
+    </g>
+
+    <!-- Speaker Mouth Area -->
+    <g transform="translate(320, 440)">
+      <rect x="-20" y="0" width="200" height="70" rx="35" fill="url(#metal-dark)" filter="url(#screen-bezel)" />
+      
+      <g fill="#0ea5e9" filter="url(#neon-glow)">
+        <rect x="20" y="20" width="120" height="6" rx="3" class="speaker-bar" />
+        <rect x="40" y="32" width="80" height="6" rx="3" class="speaker-bar" />
+        <rect x="30" y="44" width="100" height="6" rx="3" class="speaker-bar" />
+      </g>
+    </g>
+
+    <!-- Neck Joint connecting to unseen body -->
+    <g transform="translate(360, 550)">
+      <rect x="0" y="0" width="80" height="40" fill="#334155" />
+      <line x1="0" y1="10" x2="80" y2="10" stroke="#0f172a" stroke-width="4" />
+      <line x1="0" y1="20" x2="80" y2="20" stroke="#0f172a" stroke-width="4" />
+      <line x1="0" y1="30" x2="80" y2="30" stroke="#0f172a" stroke-width="4" />
+    </g>
+  </g>
+</svg>

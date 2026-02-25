@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(0deg);
+    }
+
+    /* Iris scanning motion */
+    .iris-spin {
+      transform-origin: 400px 380px;
+      animation: scanSpin 6s infinite ease-in-out;
+    }
+    @keyframes scanSpin {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(45deg); }
+      40% { transform: rotate(45deg) scale(1.1); }
+      60% { transform: rotate(-30deg) scale(1.1); }
+      80% { transform: rotate(-30deg) scale(1.0); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Outer lens focus / zoom */
+    .lens-focus {
+      transform-origin: 400px 380px;
+      animation: zoomFocus 4s infinite alternate;
+    }
+    @keyframes zoomFocus {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    /* Target reticle blink */
+    .reticle {
+      animation: blinkLock 3s infinite;
+    }
+    @keyframes blinkLock {
+      0%, 40% { opacity: 0.3; }
+      45%, 50% { opacity: 1; stroke: #38bdf8; }
+      55%, 100% { opacity: 0.3; }
+    }
+
+    /* Data rings sweeping */
+    .data-ring {
+      stroke-dasharray: 40 20;
+      transform-origin: 400px 380px;
+      animation: ringSweep 3s infinite linear;
+    }
+    @keyframes ringSweep {
+      100% { transform: rotate(360deg); stroke-dashoffset: -60; }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="550" rx="140" ry="20" fill="#000" opacity="0.1" filter="blur(5px)" />
+
+    <!-- Cybernetic Eye Sphere (Isometric-ish/Perspective approach using flat shapes) -->
+    <!-- We will draw it mostly front-facing but with mechanical casing suggesting depth -->
+    <g filter="url(#shadow)">
+      
+      <!-- Mechanical casing / Socket (Back/Outer) -->
+      <path d="M 230,380 A 170 170 0 1 0 570,380 A 170 170 0 1 0 230,380 Z" fill="#64748b" />
+      <path d="M 250,380 A 150 150 0 1 0 550,380 A 150 150 0 1 0 250,380 Z" fill="#475569" />
+      
+      <!-- The Sclera (White of the eye, metallic here) -->
+      <path d="M 270,380 A 130 130 0 1 0 530,380 A 130 130 0 1 0 270,380 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="4"/>
+
+      <!-- Mechanical panel lines on the sclera -->
+      <path d="M 270,380 Q 300,300 400,250" fill="none" stroke="#94a3b8" stroke-width="2" />
+      <path d="M 530,380 Q 500,460 400,510" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+      <!-- Inner mechanical structure before the lens -->
+      <path d="M 320,380 A 80 80 0 1 0 480,380 A 80 80 0 1 0 320,380 Z" fill="#1e293b" />
+
+      <!-- Iris/Lens Assembly -->
+      <g class="lens-focus">
+        
+        <!-- Spinning Iris mechanism -->
+        <g class="iris-spin">
+          <!-- Multi-layered glowing aperture -->
+          <circle cx="400" cy="380" r="70" fill="none" stroke="#0ea5e9" stroke-width="8" />
+          <path d="M 340,380 A 60 60 0 1 0 460,380 A 60 60 0 1 0 340,380 Z" fill="#38bdf8" opacity="0.4" />
+          
+          <!-- Aperture blades (Polygon overlapping) -->
+          <g fill="#1e293b" stroke="#38bdf8" stroke-width="1">
+            <polygon points="400,340 460,380 400,370" />
+            <polygon points="460,380 400,420 410,380" />
+            <polygon points="400,420 340,380 400,390" />
+            <polygon points="340,380 400,340 390,380" />
+          </g>
+
+          <!-- Core pupil -->
+          <circle cx="400" cy="380" r="25" fill="#020617" stroke="#e0f2fe" stroke-width="4" />
+          <circle cx="400" cy="380" r="15" fill="#bae6fd" opacity="0.8" />
+          <circle cx="405" cy="375" r="5" fill="#fff" /> <!-- Glint -->
+        </g>
+
+        <!-- Outer Lens glass / Reflection (Static relative to eye) -->
+        <path d="M 330,350 Q 400,300 470,350 Q 450,450 330,350 Z" fill="#e0f2fe" opacity="0.2" />
+        
+        <!-- Target Reticle Overlay -->
+        <g class="reticle" fill="none" stroke="#94a3b8" stroke-width="3">
+          <!-- Crosshairs -->
+          <line x1="390" y1="380" x2="350" y2="380" />
+          <line x1="410" y1="380" x2="450" y2="380" />
+          <line x1="400" y1="370" x2="400" y2="330" />
+          <line x1="400" y1="390" x2="400" y2="430" />
+          
+          <!-- Outer corners -->
+          <path d="M 330,330 L 350,330 M 330,330 L 330,350" />
+          <path d="M 470,330 L 450,330 M 470,330 L 470,350" />
+          <path d="M 330,430 L 350,430 M 330,430 L 330,410" />
+          <path d="M 470,430 L 450,430 M 470,430 L 470,410" />
+        </g>
+        
+        <!-- Scanning Data Ring -->
+        <circle cx="400" cy="380" r="100" fill="none" stroke="#38bdf8" stroke-width="2" class="data-ring" />
+      </g>
+      
+      <!-- Cybernetic wiring/mounts on the outside -->
+      <path d="M 250,380 C 200,420 180,450 200,500" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" />
+      <path d="M 550,380 C 600,420 620,450 600,500" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" />
+      <!-- Power coupling -->
+      <polygon points="190,490 210,490 215,510 185,510" fill="#475569" />
+      <polygon points="590,490 610,490 615,510 585,510" fill="#475569" />
+
+    </g>
+
+  </g>
+</svg>

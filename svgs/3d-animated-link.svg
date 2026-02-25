@@ -1,0 +1,120 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .link-left { animation: pull-left 3s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+        @keyframes pull-left {
+            0%, 20%, 80%, 100% { transform: translateX(0); }
+            45%, 55% { transform: translateX(-15px); }
+        }
+
+        .link-right { animation: pull-right 3s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+        @keyframes pull-right {
+            0%, 20%, 80%, 100% { transform: translateX(0); }
+            45%, 55% { transform: translateX(15px); }
+        }
+
+        .impact-sparks { animation: spark 3s ease-out infinite; stroke-dasharray: 20; stroke-dashoffset: 20; opacity: 0; }
+        @keyframes spark {
+            0%, 10% { stroke-dashoffset: 20; opacity: 1; }
+            15% { stroke-dashoffset: 0; opacity: 1; }
+            20%, 100% { stroke-dashoffset: -20; opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-pull 3s cubic-bezier(0.25, 1, 0.5, 1) infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pull {
+            0%, 20%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+            45%, 55% { transform: scale(1.2); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- A single chain link (Horizontal oval with a hole) -->
+        <!-- Will draw using stroke for simplicity with 3D overlay -->
+        <rect id="link-path" x="-30" y="-15" width="60" height="30" rx="15" fill="none" stroke-width="12" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.6" />
+        </linearGradient>
+
+        <clipPath id="left-clip">
+            <rect x="0" y="0" width="100" height="200" />
+        </clipPath>
+        <clipPath id="right-clip">
+            <rect x="100" y="0" width="100" height="200" />
+        </clipPath>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Left Link (Rotated 45deg) -->
+    <g class="link-left" transform="translate(80, 100) rotate(45)">
+        <use href="#link-path" transform="translate(0,4)" stroke="#475569" />
+        <use href="#link-path" stroke="#94A3B8" />
+        <!-- Front surface -->
+        <use href="#link-path" stroke="url(#metal-grad)" />
+    </g>
+
+    <!-- Right Link (Rotated -45deg). 
+         To make them interlink in 2D, we have to split the right link into two parts (back half, front half). 
+         A simpler trick for flat vector is to let the left link be entirely Behind the right link, except for a cut out.
+         We will use clip-paths to render the right link in two overlapping layers. -->
+         
+    <g class="link-right">
+        <!-- Right Link BACK half (clipped left) -->
+        <g clip-path="url(#left-clip)">
+            <g transform="translate(120, 100) rotate(-45)">
+                <use href="#link-path" transform="translate(0,4)" stroke="#475569" />
+                <use href="#link-path" stroke="#94A3B8" />
+                <use href="#link-path" stroke="url(#metal-grad)" />
+            </g>
+        </g>
+    </g>
+
+    <!-- The actual front part of the left link needs to overlay the back part of the right link we just drew? -->
+    <!-- Wait, simpler linking logic:
+         Left link drawn first. 
+         Right link drawn second.
+         Right link's left side goes INSIDE the left link.
+         Right link's far right side is OUTSIDE.
+         So Right Link's left half needs to be drawn, then Left Link's right half on top, then Right Link's right half on top. -->
+
+    <!-- We already drew the entire Left Link. -->
+    <!-- So Right Link is completely ON TOP of Left Link currently. -->
+    <!-- We want the left link's top arm to be ABOVE the right link's left arm. -->
+    
+    <!-- Redraw the top right quadrant of the left link ON TOP -->
+    <g class="link-left">
+        <clipPath id="top-right-clip">
+            <rect x="80" y="0" width="100" height="100" />
+        </clipPath>
+        <g clip-path="url(#top-right-clip)">
+            <g transform="translate(80, 100) rotate(45)">
+                <use href="#link-path" transform="translate(0,4)" stroke="#475569" />
+                <use href="#link-path" stroke="#94A3B8" />
+                <use href="#link-path" stroke="url(#metal-grad)" />
+            </g>
+        </g>
+    </g>
+
+    <!-- Draw the rest of the Right Link -->
+    <g class="link-right">
+        <!-- Right Link FRONT half (clipped right) -->
+        <!-- No, the right link is naturally on top. We already drew its back half. Now draw its front half (the right side). -->
+        <g clip-path="url(#right-clip)">
+            <g transform="translate(120, 100) rotate(-45)">
+                <use href="#link-path" transform="translate(0,4)" stroke="#475569" />
+                <use href="#link-path" stroke="#94A3B8" />
+                <use href="#link-path" stroke="url(#metal-grad)" />
+            </g>
+        </g>
+    </g>
+
+    <!-- Impact Sparks -->
+    <g>
+        <line x1="100" y1="90" x2="100" y2="70" stroke="#FDE047" stroke-width="3" stroke-linecap="round" class="impact-sparks" />
+        <line x1="100" y1="110" x2="100" y2="130" stroke="#FDE047" stroke-width="3" stroke-linecap="round" class="impact-sparks" />
+        <line x1="90" y1="100" x2="70" y2="100" stroke="#FDE047" stroke-width="3" stroke-linecap="round" class="impact-sparks" />
+        <line x1="110" y1="100" x2="130" y2="100" stroke="#FDE047" stroke-width="3" stroke-linecap="round" class="impact-sparks" />
+    </g>
+
+</svg>

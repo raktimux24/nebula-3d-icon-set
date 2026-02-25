@@ -1,0 +1,68 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .check { 
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: draw-check 3s cubic-bezier(0.5, 0, 0.2, 1) infinite; 
+        }
+        @keyframes draw-check {
+            0%, 20% { stroke-dashoffset: 100; opacity: 1; }
+            40%, 80% { stroke-dashoffset: 0; opacity: 1; }
+            90%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+
+        .board { animation: subtle-tilt 3s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes subtle-tilt {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        #base-shadow { animation: shadow-tilt 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-tilt {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.02) translateX(2px); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <rect id="board-base" x="50" y="40" width="100" height="130" rx="8" />
+        <rect id="paper" x="55" y="50" width="90" height="110" rx="2" />
+        
+        <g id="clip">
+            <rect x="80" y="25" width="40" height="25" rx="4" />
+            <circle cx="100" cy="35" r="5" fill="#0F172A" />
+        </g>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="board">
+        <!-- Clipboard Base -->
+        <use href="#board-base" transform="translate(0,6)" fill="#8B5CF6" />
+        <use href="#board-base" transform="translate(0,3)" fill="#A78BFA" />
+        <use href="#board-base" fill="#C4B5FD" />
+        <use href="#board-base" fill="url(#metal-grad)" opacity="0.5" />
+
+        <!-- Paper -->
+        <use href="#paper" transform="translate(0,2)" fill="#94A3B8" />
+        <use href="#paper" fill="#F8FAFC" />
+        <line x1="70" y1="70" x2="130" y2="70" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+        <line x1="70" y1="90" x2="130" y2="90" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+        <line x1="70" y1="110" x2="130" y2="110" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+        <line x1="70" y1="130" x2="130" y2="130" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Animated Checkmark -->
+        <path class="check" d="M 80 100 L 95 115 L 130 75" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Clip -->
+        <use href="#clip" transform="translate(0,4)" fill="#475569" />
+        <use href="#clip" fill="#94A3B8" />
+        <use href="#clip" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

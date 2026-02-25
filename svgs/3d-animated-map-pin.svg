@@ -1,0 +1,75 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .pin { animation: drop-bounce 3s cubic-bezier(0.5, 0, 0.5, 1) infinite; transform-origin: 100px 150px; }
+        @keyframes drop-bounce {
+            0% { transform: translateY(-100px); }
+            30% { transform: translateY(0) scaleY(0.85); }
+            45% { transform: translateY(-30px); }
+            60% { transform: translateY(0) scaleY(0.9); }
+            70% { transform: translateY(-10px); }
+            80%, 100% { transform: translateY(0); }
+        }
+
+        .pulse { animation: ripple 3s ease-out infinite; transform-origin: 100px 160px; opacity: 0; }
+        @keyframes ripple {
+            0%, 25% { transform: scale(0) scaleY(0.4); opacity: 0; }
+            30% { transform: scale(0.5) scaleY(0.4); opacity: 0.8; }
+            80%, 100% { transform: scale(2) scaleY(0.4); opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-drop 3s cubic-bezier(0.5, 0, 0.5, 1) infinite; transform-origin: 100px 160px; }
+        @keyframes shadow-drop {
+            0% { transform: scale(0.2); opacity: 0.1; }
+            30% { transform: scale(1.1); opacity: 0.6; }
+            45% { transform: scale(0.7); opacity: 0.3; }
+            60% { transform: scale(1.05); opacity: 0.55; }
+            70% { transform: scale(0.9); opacity: 0.45; }
+            80%, 100% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <!-- Map Pin Shape (Teardrop) -->
+        <!-- Center circle at 100,70 r=40. Bottom point at 100,150. -->
+        <path id="pin-shape" d="M 60 70 A 40 40 0 1 1 140 70 C 140 110, 105 140, 100 150 C 95 140, 60 110, 60 70 Z" />
+
+        <linearGradient id="red-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F87171" />
+            <stop offset="50%" stop-color="#DC2626" />
+            <stop offset="100%" stop-color="#991B1B" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="160" rx="40" ry="10" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Circular Ripple Pulse -->
+    <circle cx="100" cy="160" r="40" fill="none" stroke="#DC2626" stroke-width="4" class="pulse" />
+    <circle cx="100" cy="160" r="20" fill="none" stroke="#EF4444" stroke-width="6" class="pulse" style="animation-delay: 0.1s" />
+
+    <g class="pin">
+        <!-- 3D Extrusion -->
+        <!-- Note: the pin point gets complicated with Y translation, 
+             but we just shift it for shadow depth anyway -->
+        <use href="#pin-shape" transform="translate(0,6)" fill="#450A0A" />
+        <use href="#pin-shape" transform="translate(0,3)" fill="#7F1D1D" />
+        
+        <!-- Front Face -->
+        <use href="#pin-shape" fill="url(#red-grad)" />
+
+        <!-- Inner Hole (Dot) -->
+        <circle cx="100" cy="70" r="16" fill="#1E293B" transform="translate(0,2)" />
+        <circle cx="100" cy="70" r="16" fill="#F8FAFC" />
+
+        <!-- Metal Bevel overlay -->
+        <use href="#pin-shape" fill="url(#metal-grad)" />
+
+        <!-- Top highlight for plastic/metal look -->
+        <path d="M 65 60 A 35 35 0 0 1 135 60 A 40 40 0 0 0 65 60 Z" fill="#FFFFFF" opacity="0.4" />
+    </g>
+
+</svg>

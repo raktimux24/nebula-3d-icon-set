@@ -1,0 +1,109 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .palette { animation: float-palette 4s ease-in-out infinite alternate; transform-origin: 100px 100px; }
+        @keyframes float-palette {
+            0% { transform: translateY(0) rotate(-2deg); }
+            100% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .brush { animation: paint-dabs 4s cubic-bezier(0.5, 0, 0.5, 1) infinite; transform-origin: 150px 70px; }
+        @keyframes paint-dabs {
+            0%, 15% { transform: translate(20px, -20px) rotate(20deg); opacity: 0; }
+            20% { transform: translate(-10px, -30px) rotate(-10deg); opacity: 1; } /* Over red */
+            30% { transform: translate(15px, -10px) rotate(-5deg); opacity: 1; } /* Over yellow */
+            40% { transform: translate(-15px, 20px) rotate(-20deg); opacity: 1; } /* Over blue */
+            50%, 70% { transform: translate(5px, 15px) rotate(45deg); opacity: 1; } /* Swirling in center */
+            80%, 100% { transform: translate(50px, -50px) rotate(45deg); opacity: 0; } /* Away */
+        }
+
+        .swirl { animation: reveal-swirl 4s ease-in-out infinite; stroke-dasharray: 60; stroke-dashoffset: 60; }
+        @keyframes reveal-swirl {
+            0%, 50% { stroke-dashoffset: 60; opacity: 1; }
+            65%, 85% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-wood 4s ease-in-out infinite alternate; transform-origin: 100px 180px; }
+        @keyframes shadow-wood {
+            0% { transform: scale(1) translateX(-2px); opacity: 0.5; }
+            100% { transform: scale(0.95) translateX(2px); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- Palette Board Shape (Ovalish with thumb hole) -->
+        <!-- Center roughly 90, 100 for visual balance -->
+        <path id="board" d="M 100 30 C 160 30, 180 80, 160 140 C 140 200, 60 180, 40 140 C 20 100, 40 30, 100 30 Z" />
+        
+        <!-- Thumb hole -->
+        <!-- Actually, we use a path with a hole via fill-rule -->
+        <path id="board-with-hole" fill-rule="evenodd" d="M 100 30 C 160 30, 180 80, 160 140 C 140 190, 60 180, 40 140 C 20 100, 40 30, 100 30 Z M 135 125 A 15 15 0 1 0 135 155 A 15 15 0 0 0 135 125 Z" />
+
+        <linearGradient id="wood-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE68A" />
+            <stop offset="50%" stop-color="#D97706" />
+            <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="palette">
+        <!-- Palette 3D Extrusion -->
+        <!-- Just translating the path with hole -->
+        <use href="#board-with-hole" transform="translate(0,6)" fill="#78350F" />
+        <use href="#board-with-hole" transform="translate(0,3)" fill="#92400E" />
+        
+        <!-- Face -->
+        <use href="#board-with-hole" fill="url(#wood-grad)" />
+        
+        <!-- Wood grain aesthetic lines -->
+        <path d="M 50 60 C 80 50, 120 70, 150 50" fill="none" stroke="#B45309" stroke-width="2" opacity="0.3" />
+        <path d="M 40 100 C 70 80, 130 110, 150 90" fill="none" stroke="#B45309" stroke-width="2" opacity="0.3" />
+
+        <!-- Bevel -->
+        <use href="#board-with-hole" fill="url(#metal-grad)" />
+        <path d="M 100 30 C 160 30, 180 80, 160 140 C 150 100, 120 40, 100 30 Z" fill="#FFFFFF" opacity="0.4" />
+
+        <!-- Paint Dabs (3D dots) -->
+        <g transform="translate(50, 50)">
+            <!-- Red -->
+            <circle cx="10" cy="20" r="10" fill="#991B1B" transform="translate(0,2)" />
+            <circle cx="10" cy="20" r="10" fill="#EF4444" />
+            <circle cx="8" cy="18" r="4" fill="#FFFFFF" opacity="0.5" />
+        </g>
+        <g transform="translate(75, 45)">
+            <!-- Yellow -->
+            <circle cx="10" cy="20" r="12" fill="#A16207" transform="translate(0,2)" />
+            <circle cx="10" cy="20" r="12" fill="#FDE047" />
+            <circle cx="7" cy="17" r="4" fill="#FFFFFF" opacity="0.5" />
+        </g>
+        <g transform="translate(45, 90)">
+            <!-- Blue -->
+            <circle cx="10" cy="20" r="14" fill="#1E3A8A" transform="translate(0,2)" />
+            <circle cx="10" cy="20" r="14" fill="#3B82F6" />
+            <circle cx="7" cy="16" r="4" fill="#FFFFFF" opacity="0.5" />
+        </g>
+
+        <!-- Swirl marks from mixing -->
+        <path class="swirl" d="M 85 110 C 100 130, 120 105, 105 95 C 90 85, 80 110, 95 120" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round" />
+
+        <!-- The Animated Paint Brush -->
+        <g class="brush">
+            <!-- Brush handle -->
+            <polygon points="170,10 180,10 150,80 145,75" fill="#475569" />
+            <!-- Ferrule/Metal -->
+            <polygon points="150,80 145,75 140,85 145,90" fill="#CBD5E1" />
+            <!-- Bristles -->
+            <path d="M 140 85 L 145 90 C 135 100, 125 95, 125 95 C 130 90, 140 85, 140 85 Z" fill="#1E293B" />
+            <!-- Paint on brush tip -->
+            <circle cx="130" cy="94" r="4" fill="#A855F7" />
+        </g>
+    </g>
+
+</svg>

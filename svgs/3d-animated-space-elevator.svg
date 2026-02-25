@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(120px) rotateX(55deg) rotateZ(35deg);
+    }
+
+    /* Climber pod animation moving up and down the cable */
+    .climber {
+      animation: climb 12s ease-in-out infinite;
+    }
+    @keyframes climb {
+      0% { transform: translateY(0px); }
+      40% { transform: translateY(-380px); }
+      50% { transform: translateY(-400px) translateX(-20px); } /* detach and float */
+      60% { transform: translateY(-400px) translateX(20px); }  /* float */
+      70% { transform: translateY(-380px); } /* re-attach */
+      100% { transform: translateY(0px); }
+    }
+
+    /* Thruster pulse animation */
+    .thruster {
+      animation: thrustPulse 0.5s infinite alternate;
+    }
+    @keyframes thrustPulse {
+      0% { transform: scaleY(0.5); }
+      100% { transform: scaleY(1.5); }
+    }
+
+    /* Stars fading in at the top */
+    .star {
+      opacity: 0;
+      animation: starFade 12s ease-in-out infinite;
+    }
+    @keyframes starFade {
+      0%, 20% { opacity: 0; }
+      40%, 70% { opacity: 1; transform: scale(1.2); }
+      90%, 100% { opacity: 0; }
+    }
+    .star-1 { animation-delay: 0s; }
+    .star-2 { animation-delay: 0.5s; }
+    .star-3 { animation-delay: 1s; }
+
+  </style>
+
+
+  <!-- Minimalist Flat Stars -->
+  <g fill="#cbd5e1">
+    <polygon points="200,95 202,100 207,102 202,104 200,109 198,104 193,102 198,100" class="star star-1" />
+    <polygon points="300,45 303,50 308,52 303,54 300,59 297,54 292,52 297,50" class="star star-2" />
+    <polygon points="500,75 502,80 507,82 502,84 500,89 498,84 493,82 498,80" class="star star-3" />
+    <polygon points="600,145 602,150 607,152 602,154 600,159 598,154 593,152 598,150" class="star star-1" />
+  </g>
+
+  <g class="icon-stage">
+    
+    <!-- Ground Station Shadow -->
+    <ellipse cx="400" cy="400" rx="80" ry="80" fill="#000" opacity="0.1" filter="blur(5px)" />
+
+    <!-- Ground Station Base (Flat Polygons) -->
+    <g transform="translate(0, 0)">
+      <polygon points="320,400 400,480 480,400 400,320" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="320,400 400,480 400,500 320,420" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="480,400 400,480 400,500 480,420" fill="#94a3b8" stroke="#64748b" stroke-width="2"/>
+      
+      <polygon points="360,400 400,440 440,400 400,360" fill="#e2e8f0" />
+    </g>
+
+    <!-- The Cable -->
+    <line x1="400" y1="400" x2="400" y2="-400" stroke="#64748b" stroke-width="6" />
+    <line x1="400" y1="400" x2="400" y2="-400" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 10"/>
+
+    <!-- Orbital Platform at the top -->
+    <g transform="translate(0, -420)" filter="url(#shadow)">
+      <!-- Platform Base -->
+      <polygon points="340,400 460,400 460,410 340,410" fill="#94a3b8" />
+      <polygon points="340,400 460,400 480,380 360,380" fill="#e2e8f0" />
+      <polygon points="460,400 480,380 480,390 460,410" fill="#64748b" />
+      
+      <!-- Docking arms -->
+      <polyline points="360,390 340,370 320,370" fill="none" stroke="#64748b" stroke-width="6" />
+      <polyline points="440,390 460,370 480,370" fill="none" stroke="#64748b" stroke-width="6" />
+      
+      <!-- Solar arrays -->
+      <polygon points="320,370 300,330 340,330" fill="#0284c7" />
+      <polygon points="480,370 460,330 500,330" fill="#0284c7" />
+      
+      <!-- Grid on solar arrays -->
+      <line x1="310" y1="350" x2="330" y2="350" stroke="#7dd3fc" stroke-width="1"/>
+      <line x1="470" y1="350" x2="490" y2="350" stroke="#7dd3fc" stroke-width="1"/>
+
+      <!-- Center hub -->
+      <polygon points="380,390 420,390 420,370 380,370" fill="#38bdf8" />
+      <polygon points="380,390 420,390 420,400 380,400" fill="#0284c7" />
+    </g>
+
+    <!-- The Climber Pod -->
+    <g class="climber" filter="url(#shadow)">
+      <g transform="translate(400, 380)">
+        <!-- Pod Body (Flat style) -->
+        <polygon points="0,15 -20,0 0,-15 20,0" fill="#f8fafc" />
+        <polygon points="-20,0 0,15 0,35 -20,20" fill="#cbd5e1" />
+        <polygon points="20,0 0,15 0,35 20,20" fill="#94a3b8" />
+        
+        <!-- Window -->
+        <polygon points="-10,10 0,20 10,10 0,0" fill="#38bdf8" />
+        <polygon points="-10,10 0,20 0,25 -10,15" fill="#0284c7" />
+        <polygon points="10,10 0,20 0,25 10,15" fill="#0ea5e9" />
+        
+        <!-- Bottom thrusters -->
+        <rect x="-12" y="25" width="6" height="4" fill="#334155" />
+        <rect x="6" y="25" width="6" height="4" fill="#334155" />
+        
+        <!-- Thruster flames -->
+        <g class="thruster">
+          <polygon points="-12,29 -6,29 -9,40" fill="#38bdf8" />
+          <polygon points="6,29 12,29 9,40" fill="#38bdf8" />
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- 3D Shadow -->
+    <filter id="shadow-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <linearGradient id="docker-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="whale-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Corrugated Texture for Container -->
+    <pattern id="corrugated" patternUnits="userSpaceOnUse" width="40" height="40" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="20" height="40" fill="#1d4ed8" />
+      <rect x="20" y="0" width="20" height="40" fill="#2563eb" />
+      <line x1="20" y1="0" x2="20" y2="40" stroke="#1e3a8a" stroke-width="2" />
+    </pattern>
+
+  </defs>
+
+  <style>
+    .docker-stage {
+      transform-origin: 400px 300px;
+      /* Isometric */
+      transform: translateY(80px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    .whale-swim {
+      animation: whaleSwim 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-origin: center;
+    }
+
+    /* Container floats down onto the whale */
+    .container-load {
+      animation: loadContainer 12s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+      transform-origin: center;
+    }
+
+    /* Lid opening */
+    .container-lid {
+      animation: openLid 12s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+      transform-origin: 500px 300px; /* Hinge right side */
+    }
+
+    /* Tiny app boxes stacking inside */
+    .app-box { transform-origin: center; opacity: 0; }
+    .box-1 { animation: stackBox1 12s infinite; }
+    .box-2 { animation: stackBox2 12s infinite; }
+    .box-3 { animation: stackBox3 12s infinite; }
+    
+    .seal-flash {
+      animation: flashSeal 12s infinite;
+      transform-origin: 300px 300px;
+    }
+
+    /* Keyframes 
+       0-20: Empty container, open lid
+       20-50: Boxes fall in
+       50-60: Lid closes, flash
+       60-80: Drops onto whale
+       80-100: Whale swims away, fades out
+    */
+    @keyframes whaleSwim {
+      0%, 60% { transform: translateY(0) scaleX(1); opacity: 1; }
+      80% { transform: translate(150px, 150px) scaleX(1); opacity: 1; }
+      90%, 100% { transform: translate(300px, 300px) scaleX(1); opacity: 0; }
+    }
+
+    @keyframes loadContainer {
+      0%, 60% { transform: translate(-80px, -80px); } /* Hovering above */
+      70%, 100% { transform: translate(0px, 0px); } /* Nested on whale */
+    }
+
+    @keyframes openLid {
+      0%, 45% { transform: rotateY(120deg) translate(-122.5px, -122.5px); } /* Open wide */
+      55%, 100% { transform: rotateY(0deg) translate(0.0px, 0.0px); } /* Closed tight */
+    }
+
+    @keyframes stackBox1 {
+      0%, 20% { transform: translate(0, 0) scale(0); opacity: 0; }
+      25% { opacity: 1; transform: translate(0, 0) scale(1.5); }
+      30%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+    }
+    @keyframes stackBox2 {
+      0%, 30% { transform: translate(0, -60px) scale(0); opacity: 0; }
+      35% { opacity: 1; transform: translate(0, -60px) scale(1.5); }
+      40%, 100% { transform: translate(0, -60px) scale(1); opacity: 1; }
+    }
+    @keyframes stackBox3 {
+      0%, 40% { transform: translate(0, -120px) scale(0); opacity: 0; }
+      45% { opacity: 1; transform: translate(0, -120px) scale(1.5); }
+      50%, 100% { transform: translate(0, -120px) scale(1); opacity: 1; }
+    }
+
+    @keyframes flashSeal {
+      0%, 54% { opacity: 0; }
+      55% { opacity: 1; stroke-width: 15; stroke: #38bdf8; }
+      60% { opacity: 1; stroke-width: 4; stroke: #22c55e; }
+      70%, 100% { opacity: 0; }
+    }
+
+  </style>
+
+  <g class="docker-stage">
+    
+    <g class="whale-swim" filter="url(#shadow-3d)">
+      
+      <!-- True 3D Extruded Whale Body Setup (using defs) -->
+      <!-- We define the paths so we can stack them for a 100% thick 3D look -->
+      <defs>
+        <path id="whalePath" d="M 150 400 L 250 400 C 350 400, 350 300, 450 300 L 550 300 C 650 300, 650 400, 550 500 L 250 500 Z" />
+        <path id="whaleTail" d="M 150 400 C 100 350, 100 450, 150 500 Z" />
+      </defs>
+
+      <!-- Extruded layers (Bottom to Top) -->
+      <g fill="#0c4a6e">
+        <use href="#whaleTail" transform="translate(-20, 20)" />
+        <use href="#whalePath" transform="translate(-20, 20)" />
+        <use href="#whaleTail" transform="translate(-15, 15)" fill="#075985" />
+        <use href="#whalePath" transform="translate(-15, 15)" fill="#075985"/>
+        <use href="#whaleTail" transform="translate(-10, 10)" fill="#0369a1" />
+        <use href="#whalePath" transform="translate(-10, 10)" fill="#0369a1"/>
+        <use href="#whaleTail" transform="translate(-5, 5)" fill="#0284c7" />
+        <use href="#whalePath" transform="translate(-5, 5)" fill="#0284c7" />
+      </g>
+      
+      <!-- Top Face -->
+      <g>
+        <use href="#whaleTail" fill="#0ea5e9" stroke="#bae6fd" stroke-width="3" />
+        <use href="#whalePath" fill="url(#whale-blue)" stroke="#bae6fd" stroke-width="3" />
+      </g>
+      
+      <!-- Whale Eye -->
+      <ellipse cx="480" cy="400" rx="8" ry="12" fill="#ffffff" transform="rotate(-15 480 400)" />
+      <ellipse cx="482" cy="398" rx="3" ry="5" fill="#0f172a" transform="rotate(-15 482 398)" />
+      
+      <!-- The Container dropping onto the Whale -->
+      <g class="container-load">
+        
+        <!-- Floor / Inside of container -->
+        <rect x="300" y="300" width="200" height="200" fill="#1e293b" />
+        <path d="M 300 300 L 350 250 L 550 250 L 500 300 Z" fill="#334155" />
+        <path d="M 500 300 L 550 250 L 550 450 L 500 500 Z" fill="#0f172a" />
+
+        <!-- Stacking App Boxes -->
+        <g transform="translate(350, 350)">
+          <!-- App Box 1 -->
+          <g class="app-box box-1">
+            <rect x="0" y="0" width="80" height="80" rx="10" fill="#10b981" />
+            <path d="M 0 0 L 20 -20 L 100 -20 L 80 0 Z" fill="#34d399" />
+            <path d="M 80 0 L 100 -20 L 100 60 L 80 80 Z" fill="#047857" />
+            <!-- App Logo / Grid -->
+            <rect x="20" y="20" width="15" height="15" fill="#ffffff" />
+            <rect x="45" y="20" width="15" height="15" fill="#ffffff" />
+            <rect x="20" y="45" width="15" height="15" fill="#ffffff" />
+            <rect x="45" y="45" width="15" height="15" fill="#ffffff" />
+          </g>
+
+          <!-- App Box 2 -->
+          <g class="app-box box-2">
+            <rect x="0" y="0" width="80" height="80" rx="10" fill="#f59e0b" />
+            <path d="M 0 0 L 20 -20 L 100 -20 L 80 0 Z" fill="#fbbf24" />
+            <path d="M 80 0 L 100 -20 L 100 60 L 80 80 Z" fill="#b45309" />
+            <circle cx="40" cy="40" r="20" fill="#ffffff" />
+          </g>
+
+          <!-- App Box 3 -->
+          <g class="app-box box-3">
+            <rect x="0" y="0" width="80" height="80" rx="10" fill="#ec4899" />
+            <path d="M 0 0 L 20 -20 L 100 -20 L 80 0 Z" fill="#f472b6" />
+            <path d="M 80 0 L 100 -20 L 100 60 L 80 80 Z" fill="#be185d" />
+            <polygon points="40,20 60,60 20,60" fill="#ffffff" />
+          </g>
+        </g>
+
+        <!-- Container Front Wall -->
+        <rect x="300" y="300" width="200" height="200" fill="url(#corrugated)" stroke="#ffffff" stroke-width="4" />
+        <!-- Container Left Wall (Shadowed) -->
+        <path d="M 300 300 L 300 500 L 250 450 L 250 250 Z" fill="#1e3a8a" stroke="#ffffff" stroke-width="4" />
+        <!-- Whale Logo on Container -->
+        <path d="M 350 400 Q 400 350 450 400 Q 450 450 400 450 Q 350 450 350 400 Z" fill="#ffffff" opacity="0.8" />
+        <rect x="400" y="350" width="10" height="10" fill="#ffffff" opacity="0.8" />
+        
+        <!-- Animated Lid (Top of Container) -->
+        <!-- Translating Z inside rotated parent isn't reliable everywhere so we'll simulate the hinge. -->
+        <g class="container-lid">
+          <path d="M 300 300 L 250 250 L 450 250 L 500 300 Z" fill="#2563eb" stroke="#ffffff" stroke-width="4" />
+        </g>
+
+        <!-- Flash border when perfectly sealed -->
+        <path class="seal-flash" d="M 300 300 L 250 250 L 450 250 L 500 300 Z M 250 250 L 250 450 M 300 500 L 500 500 L 500 300" fill="none" />
+
+      </g> <!-- end container-load -->
+    </g> <!-- end whale-swim -->
+
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .shield { animation: hover-shield 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes hover-shield {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .aura { animation: pulse-aura 4s ease-out infinite; transform-origin: 100px 100px; opacity: 0; }
+        @keyframes pulse-aura {
+            0%, 40% { transform: scale(0.8); opacity: 0; }
+            45% { transform: scale(1.05); opacity: 0.6; filter: drop-shadow(0 0 10px #60A5FA); }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        .check-flash { animation: flash-emblem 4s ease-in-out infinite; }
+        @keyframes flash-emblem {
+            0%, 40% { fill: #FFFFFF; filter: none; }
+            45% { fill: #60A5FA; filter: drop-shadow(0 0 15px #FFFFFF); }
+            60%, 100% { fill: #FFFFFF; filter: none; }
+        }
+
+        #base-shadow { animation: shadow-shield 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-shield {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.9); opacity: 0.3; }
+        }
+    </style>
+    <defs>
+        <!-- Shield Path -->
+        <path id="shield-shape" d="M 100 25 L 160 45 C 160 100, 140 140, 100 175 C 60 140, 40 100, 40 45 Z" />
+
+        <!-- Aura Path (Same as shield but thicker profile to push outwards) -->
+        <path id="shield-aura" d="M 100 25 L 160 45 C 160 100, 140 140, 100 175 C 60 140, 40 100, 40 45 Z" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#CBD5E1" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="#475569" stop-opacity="0.8" />
+        </linearGradient>
+
+        <linearGradient id="blue-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="50%" stop-color="#2563EB" />
+            <stop offset="100%" stop-color="#1E3A8A" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="shield">
+        <!-- Protective Aura -->
+        <use href="#shield-aura" class="aura" />
+
+        <!-- Shield Depth 3D -->
+        <use href="#shield-shape" transform="translate(0,6)" fill="#0F172A" />
+        <use href="#shield-shape" transform="translate(0,3)" fill="#1E293B" />
+        
+        <!-- Shield Body (Metallic) -->
+        <use href="#shield-shape" fill="url(#metal-grad)" />
+
+        <!-- Inner Blue Plating -->
+        <path d="M 100 35 L 150 50 C 145 95, 130 130, 100 160 C 70 130, 55 95, 50 50 Z" fill="url(#blue-grad)" />
+
+        <!-- Highlight line on Left half -->
+        <path d="M 100 35 L 50 50 C 55 95, 70 130, 100 160 L 100 35 Z" fill="#60A5FA" opacity="0.3" />
+
+        <!-- Center Checkmark Emblem -->
+        <path d="M 75 100 L 90 115 L 125 75 Z" class="check-flash" />
+
+        <!-- Metallic gloss top left -->
+        <path d="M 100 25 L 160 45 C 160 55, 140 70, 100 50 C 60 70, 40 55, 40 45 Z" fill="#FFFFFF" opacity="0.4" />
+    </g>
+</svg>

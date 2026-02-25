@@ -1,0 +1,147 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="metal-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <filter id="dish-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+
+    <filter id="beam-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" flood-color="#3b82f6" flood-opacity="1" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="pedestal-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <!-- The concave dish gradient -->
+    <radialGradient id="dish-inner" cx="40%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#64748b" />
+    </radialGradient>
+
+    <linearGradient id="dish-outer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <radialGradient id="base-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline:
+      1. Pedestal base stays still.
+      2. The dish assembly pans left and right slowly (tracking).
+      3. Signal beam data dots stream outwards relative to the dish angle.
+    */
+
+    /* The dish and feed horn slowly rotate */
+    .tracking-assembly {
+      transform-origin: 400px 550px; /* Pivot at the mount point */
+      animation: panTrack 10s ease-in-out infinite;
+    }
+
+    /* Individual data packets flying out */
+    .data-dot {
+      animation: emitData 2s linear infinite;
+    }
+
+    @keyframes panTrack {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-20deg); } /* Look left */
+      75% { transform: rotate(20deg); }  /* Look right */
+    }
+
+    @keyframes emitData {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { transform: translateY(-300px); opacity: 1; }
+      100% { transform: translateY(-350px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="730" rx="180" ry="25" fill="url(#base-shadow)" />
+
+  <!-- Fixed Pedestal Base -->
+  <g filter="url(#metal-3d)">
+    <path d="M 320 730 L 480 730 L 460 550 L 340 550 Z" fill="url(#pedestal-grad)" />
+    <!-- Base plate -->
+    <ellipse cx="400" cy="730" rx="160" ry="15" fill="#64748b" />
+    <!-- Mount pivot joint -->
+    <circle cx="400" cy="550" r="30" fill="#334155" />
+    <circle cx="400" cy="550" r="15" fill="#0f172a" />
+  </g>
+
+  <!-- Rotating Tracking Assembly -->
+  <g class="tracking-assembly">
+
+    <!-- Emitting Signal Beam (Behind the dish for trailing effect, or in front for visual) -->
+    <!-- Placing it here so it launches from the focal point and goes straight up -->
+    <g transform="translate(400, 300)">
+      <!-- Faint continuous glow beam -->
+      <polygon points="-10,0 10,0 80,-400 -80,-400" fill="#3b82f6" opacity="0.1" filter="url(#beam-glow)" />
+      
+      <!-- Glowing data packets -->
+      <circle cx="0" cy="0" r="6" fill="#60a5fa" filter="url(#beam-glow)" class="data-dot" />
+      <circle cx="-15" cy="0" r="4" fill="#93c5fd" filter="url(#beam-glow)" class="data-dot" style="animation-delay: 0.4s" />
+      <circle cx="20" cy="0" r="5" fill="#3b82f6" filter="url(#beam-glow)" class="data-dot" style="animation-delay: 0.8s" />
+      <circle cx="-30" cy="0" r="7" fill="#60a5fa" filter="url(#beam-glow)" class="data-dot" style="animation-delay: 1.2s" />
+      <circle cx="10" cy="0" r="3" fill="#bfdbfe" filter="url(#beam-glow)" class="data-dot" style="animation-delay: 1.6s" />
+      <circle cx="40" cy="0" r="5" fill="#3b82f6" filter="url(#beam-glow)" class="data-dot" style="animation-delay: 1.0s" />
+      <circle cx="-50" cy="0" r="4" fill="#60a5fa" filter="url(#beam-glow)" class="data-dot" style="animation-delay: 0.2s" />
+    </g>
+
+    <!-- Parabolic Dish Structure -->
+    <!-- To make a 3D dish, we draw the back/thick outer rim, then the inner concave face -->
+    <!-- The dish is tilted back slightly (e.g. 45 degrees), so it appears oval. -->
+    <g transform="translate(400, 350)">
+      
+      <!-- Mount Arms holding the dish to the pivot -->
+      <rect x="-15" y="100" width="30" height="120" rx="5" fill="#475569" filter="url(#dish-3d)" />
+
+      <!-- Dish back / outer bulk (shifted down to simulate depth) -->
+      <ellipse cx="0" cy="20" rx="250" ry="150" fill="url(#dish-outer)" filter="url(#dish-3d)" />
+      
+      <!-- Dish interior (concave face) -->
+      <ellipse cx="0" cy="0" rx="250" ry="150" fill="url(#dish-inner)" />
+      
+      <!-- Concentric rings inside the dish (panels/structure) -->
+      <ellipse cx="0" cy="0" rx="180" ry="105" fill="none" stroke="#cbd5e1" stroke-width="2" opacity="0.6" />
+      <ellipse cx="0" cy="0" rx="100" ry="55" fill="none" stroke="#cbd5e1" stroke-width="2" opacity="0.4" />
+      <ellipse cx="0" cy="0" rx="40" ry="20" fill="none" stroke="#94a3b8" stroke-width="3" />
+
+      <!-- LNB Feed Horn (The receiver/transmitter at the focal point) -->
+      <!-- Holding rods attached from the edge of the dish to the center LNB -->
+      <g filter="url(#metal-3d)">
+        <!-- Rod 1 (Left) -->
+        <line x1="-240" y1="0" x2="-20" y2="-100" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+        <!-- Rod 2 (Right) -->
+        <line x1="240" y1="0" x2="20" y2="-100" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+        <!-- Rod 3 (Bottom) -->
+        <line x1="0" y1="140" x2="0" y2="-80" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+
+        <!-- LNB Box at focal point -->
+        <path d="M -30 -120 L 30 -120 L 20 -80 L -20 -80 Z" fill="#334155" />
+        <!-- LNB Sensor cap -->
+        <ellipse cx="0" cy="-120" rx="30" ry="15" fill="#f8fafc" />
+        <ellipse cx="0" cy="-120" rx="15" ry="7" fill="#0f172a" />
+      </g>
+
+    </g>
+
+  </g>
+
+</svg>

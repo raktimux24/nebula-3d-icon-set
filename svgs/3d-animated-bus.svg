@@ -1,0 +1,249 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="bus-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.2" result="highlight" />
+    </filter>
+
+    <!-- Glowing lights -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#fef08a" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="body-main" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+
+    <linearGradient id="door-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="50%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <!-- Windows are warmer to show interior light -->
+    <linearGradient id="window-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Bus enters from left, braking (dips front down slightly).
+      2. Stops.
+      3. Doors fold open.
+      4. Passenger steps out, moves left and down, fades.
+      5. Doors close.
+      6. Bus leaves to the right.
+    */
+
+    /* Main vehicle translate */
+    .bus-vehicle {
+      animation: driveBus 8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    /* Slight dip on braking */
+    .bus-body-pitch {
+      transform-origin: 300px 480px; /* Pivots near rear wheel */
+      animation: busPitch 8s ease-in-out infinite;
+    }
+
+    .wheels {
+      transform-origin: 0px 0px;
+      animation: spinWheels 8s ease-in-out infinite;
+    }
+
+    /* Front Door (Right panel scales right, Left panel scales left) */
+    .door-left {
+      transform-origin: 570px 380px; /* Hinge left */
+      animation: openDoorL 8s ease-in-out infinite;
+    }
+    .door-right {
+      transform-origin: 610px 380px; /* Hinge right */
+      animation: openDoorR 8s ease-in-out infinite;
+    }
+
+    .passenger-exit {
+      animation: walkOff 8s ease-out infinite;
+    }
+
+    @keyframes driveBus {
+      0%, 15% { transform: translateX(-800px); } /* Offscreen left */
+      25%, 70% { transform: translateX(0); } /* Stopped in center */
+      85%, 100% { transform: translateX(800px); } /* Offscreen right */
+    }
+
+    @keyframes busPitch {
+      0%, 20% { transform: rotate(0deg); }
+      22% { transform: rotate(-2deg); } /* Front dips on hard stop */
+      28%, 70% { transform: rotate(0deg); } /* Settled */
+      72% { transform: rotate(1deg); } /* Lifts slightly on acceleration */
+      80%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes spinWheels {
+      0%, 15% { transform: rotate(-360deg); } /* Spinning in */
+      25%, 70% { transform: rotate(0deg); } /* Stopped */
+      85%, 100% { transform: rotate(360deg); } /* Spinning out */
+    }
+
+    @keyframes openDoorL {
+      0%, 30% { transform: scaleX(1); } /* Closed */
+      35%, 60% { transform: scaleX(0.1); } /* Open (folded flat) */
+      65%, 100% { transform: scaleX(1); } /* Closed */
+    }
+    @keyframes openDoorR {
+      0%, 30% { transform: scaleX(1); } 
+      35%, 60% { transform: scaleX(0.1); } 
+      65%, 100% { transform: scaleX(1); } 
+    }
+
+    @keyframes walkOff {
+      0%, 35% { transform: translate(590px, 440px) scale(0.6); opacity: 0; } /* Inside bus */
+      36% { transform: translate(590px, 440px) scale(0.6); opacity: 1; } /* Steps to door */
+      40% { transform: translate(590px, 490px) scale(0.8); opacity: 1; } /* Steps down to curb */
+      55% { transform: translate(510px, 550px) scale(1); opacity: 1; } /* Walks away */
+      65%, 100% { transform: translate(450px, 600px) scale(1); opacity: 0; } /* Walking out of frame/fades */
+    }
+  </style>
+
+  <!-- Bus System -->
+  <g class="bus-vehicle">
+    <g class="bus-body-pitch">
+      
+      <!-- Inside passenger box (behind the transparent doors) -->
+      <rect x="560" y="280" width="60" height="200" fill="#1e293b" />
+      <rect x="570" y="300" width="40" height="150" fill="#334155" />
+
+      <!-- Main Bus Body -->
+      <g filter="url(#bus-3d)">
+        <!-- Bus profile -->
+        <path d="M 120 480 Q 110 480 110 460 L 110 240 Q 110 210 140 210 L 640 210 Q 680 210 680 250 L 680 460 Q 680 480 670 480 Z" fill="url(#body-main)" />
+        
+        <!-- White stripe design -->
+        <rect x="110" y="360" width="570" height="20" fill="#f8fafc" />
+        
+        <!-- Rear Bumper -->
+        <rect x="100" y="440" width="30" height="30" rx="5" fill="#94a3b8" />
+        <!-- Front Bumper -->
+        <rect x="660" y="440" width="30" height="30" rx="5" fill="#94a3b8" />
+
+        <!-- Front Windshield -->
+        <path d="M 670 240 L 670 340 L 640 340 L 640 240 Z" fill="url(#window-glass)" />
+
+        <!-- Passenger Windows (Lit interior) -->
+        <!-- Window 1 (Rear) -->
+        <rect x="140" y="240" width="80" height="100" rx="10" fill="url(#window-glass)" />
+        <!-- Window 2 -->
+        <rect x="240" y="240" width="100" height="100" rx="10" fill="url(#window-glass)" />
+        <!-- Window 3 -->
+        <rect x="360" y="240" width="100" height="100" rx="10" fill="url(#window-glass)" />
+        <!-- Window 4 -->
+        <rect x="480" y="240" width="60" height="100" rx="10" fill="url(#window-glass)" />
+
+        <!-- Passenger Silhouettes inside windows -->
+        <!-- Sil 1 -->
+        <circle cx="180" cy="285" r="15" fill="#1e293b" />
+        <path d="M 160 340 Q 180 300 200 340 Z" fill="#1e293b" />
+        <!-- Sil 2 -->
+        <circle cx="280" cy="275" r="12" fill="#1e293b" />
+        <path d="M 260 340 Q 280 300 300 340 Z" fill="#1e293b" />
+        <!-- Sil 3 -->
+        <circle cx="410" cy="280" r="14" fill="#1e293b" />
+        <path d="M 380 340 Q 410 300 440 340 Z" fill="#1e293b" />
+
+        <!-- Headlights -->
+        <circle cx="675" cy="420" r="8" fill="#fef08a" />
+        <circle cx="675" cy="420" r="8" fill="#fef08a" filter="url(#glow)" />
+        <!-- Taillights -->
+        <rect x="110" y="400" width="5" height="40" fill="#ef4444" />
+        <rect x="110" y="400" width="5" height="40" fill="#ef4444" filter="url(#glow)" />
+        
+        <!-- Route Display marquee (Front top) -->
+        <rect x="620" y="215" width="50" height="20" rx="3" fill="#0f172a" />
+        <text x="645" y="229" font-family="monospace" font-size="12" fill="#a3e635" text-anchor="middle" font-weight="bold">CITY</text>
+
+        <!-- Folding Doors -->
+        <g>
+          <!-- Door frame -->
+          <rect x="560" y="230" width="60" height="240" fill="none" stroke="#64748b" stroke-width="4" />
+          
+          <!-- Left Panel -->
+          <g class="door-left">
+            <rect x="560" y="230" width="30" height="240" fill="url(#door-glass)" stroke="#475569" stroke-width="2" />
+            <rect x="566" y="240" width="18" height="100" fill="#f8fafc" opacity="0.3" rx="2" />
+            <rect x="566" y="350" width="18" height="110" fill="#f8fafc" opacity="0.3" rx="2" />
+          </g>
+          <!-- Right Panel -->
+          <g class="door-right">
+            <rect x="590" y="230" width="30" height="240" fill="url(#door-glass)" stroke="#475569" stroke-width="2" />
+            <rect x="596" y="240" width="18" height="100" fill="#f8fafc" opacity="0.3" rx="2" />
+            <rect x="596" y="350" width="18" height="110" fill="#f8fafc" opacity="0.3" rx="2" />
+          </g>
+        </g>
+        
+        <!-- Wheel Arches (Covered by shadow/dark area) -->
+        <path d="M 180 480 A 60 60 0 0 1 300 480 Z" fill="#0f172a" />
+        <path d="M 460 480 A 60 60 0 0 1 580 480 Z" fill="#0f172a" />
+      </g>
+    </g>
+
+    <!-- Wheels Base Translation -->
+    <!-- Rear Wheel -->
+    <g transform="translate(240, 480)">
+      <g class="wheels">
+        <circle cx="0" cy="0" r="50" fill="#1e293b" />
+        <circle cx="0" cy="0" r="45" fill="none" stroke="#0f172a" stroke-width="5" stroke-dasharray="10 6" />
+        <!-- Large flat hubcap common on buses -->
+        <circle cx="0" cy="0" r="30" fill="#94a3b8" />
+        <circle cx="0" cy="0" r="25" fill="#cbd5e1" />
+        <circle cx="0" cy="0" r="10" fill="#475569" />
+        <!-- Hubcap details to show spin -->
+        <circle cx="0" cy="15" r="4" fill="#64748b" />
+        <circle cx="0" cy="-15" r="4" fill="#64748b" />
+        <circle cx="15" cy="0" r="4" fill="#64748b" />
+        <circle cx="-15" cy="0" r="4" fill="#64748b" />
+      </g>
+    </g>
+    
+    <!-- Front Wheel -->
+    <g transform="translate(520, 480)">
+      <g class="wheels">
+        <circle cx="0" cy="0" r="50" fill="#1e293b" />
+        <circle cx="0" cy="0" r="45" fill="none" stroke="#0f172a" stroke-width="5" stroke-dasharray="10 6" />
+        <circle cx="0" cy="0" r="30" fill="#94a3b8" />
+        <circle cx="0" cy="0" r="25" fill="#cbd5e1" />
+        <circle cx="0" cy="0" r="10" fill="#475569" />
+        <circle cx="0" cy="15" r="4" fill="#64748b" />
+        <circle cx="0" cy="-15" r="4" fill="#64748b" />
+        <circle cx="15" cy="0" r="4" fill="#64748b" />
+        <circle cx="-15" cy="0" r="4" fill="#64748b" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Stepping off passenger (Independent of bus movement to stay grounded) -->
+  <!-- Note: Bus body obscures the start state, fading helps transitions -->
+  <g class="passenger-exit">
+    <!-- Body silhouette -->
+    <!-- Scale and translations apply to the 0,0 center so we draw around origin -->
+    <path d="M -15 20 Q 0 -10 15 20 L 10 50 L -10 50 Z" fill="#1e293b" />
+    <circle cx="0" cy="-25" r="15" fill="#1e293b" />
+    
+    <!-- Legs walking -->
+    <rect x="-10" y="50" width="8" height="25" rx="3" fill="#1e293b" />
+    <rect x="2" y="50" width="8" height="25" rx="3" fill="#1e293b" />
+    <!-- Carrying a briefcase -->
+    <rect x="-25" y="10" width="10" height="15" rx="2" fill="#334155" />
+    
+    <g filter="url(#bus-3d)">
+       <path d="M -15 20 Q 0 -10 15 20 L 10 50 L -10 50 Z" fill="#334155" opacity="0.5"/>
+    </g>
+  </g>
+
+</svg>

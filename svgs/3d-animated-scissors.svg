@@ -1,0 +1,168 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="body-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-3" dy="10" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <!-- Confetti Glow -->
+    <filter id="confetti-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#38bdf8" flood-opacity="0.7" />
+    </filter>
+
+    <!-- Metallic Gradient for Scissors -->
+    <linearGradient id="metal-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Plastic Loop Gradient -->
+    <linearGradient id="plastic-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+
+    <linearGradient id="plastic-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <!-- Full Blade Component for reuse -->
+    <g id="blade-assembly" filter="url(#body-3d)">
+      <!-- Long metallic blade -->
+      <path d="M 250 400 L 650 380 Q 750 400 650 420 L 250 400 Z" fill="url(#metal-dark)" />
+      <!-- Sharp cutting edge (Light highlight along bottom) -->
+      <path d="M 300 400 L 650 380 Q 750 400 650 420 Z" fill="#ffffff" opacity="0.6" />
+      
+      <!-- Finger Loop (Plastic handle end) -->
+      <circle cx="150" cy="400" r="100" fill="url(#plastic-red)" />
+      <circle cx="150" cy="400" r="60" fill="#020617" />
+      
+      <!-- Thick 3D edge on inside of loop -->
+      <circle cx="150" cy="405" r="60" fill="none" stroke="#fca5a5" stroke-width="8" opacity="0.5" />
+      
+      <!-- Join piece from loop to blade -->
+      <rect x="220" y="380" width="100" height="40" rx="15" fill="url(#plastic-red)" />
+    </g>
+  </defs>
+
+  <style>
+    /* Dotted line feeds into scissors */
+    .dotted-line {
+      stroke-dasharray: 20 20;
+      animation: lineFeed 4s linear infinite;
+    }
+
+    /* Top blade rotates down */
+    .blade-top {
+      transform-origin: 300px 400px;
+      animation: snipTop 4s ease-in-out infinite;
+    }
+
+    /* Bottom blade rotates up */
+    .blade-bottom {
+      transform-origin: 300px 400px;
+      animation: snipBottom 4s ease-in-out infinite;
+    }
+
+    /* Confetti popping after cut */
+    .scatter-grp { transform-origin: 600px 400px; }
+    .confetti-1 { animation: scatter1 4s ease-out infinite; }
+    .confetti-2 { animation: scatter2 4s ease-out infinite; }
+    .confetti-3 { animation: scatter3 4s ease-out infinite; }
+    .confetti-4 { animation: scatter4 4s ease-out infinite; }
+
+    @keyframes lineFeed {
+      0% { stroke-dashoffset: 80; }
+      20% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0; } /* It gets 'cut' */
+    }
+
+    /* Snipping motion (Pivot around x=300, y=400) */
+    @keyframes snipTop {
+      0%, 20% { transform: rotate(-15deg); } /* Open */
+      30%, 40% { transform: rotate(0deg); }   /* Closed */
+      50%, 100% { transform: rotate(-15deg); }
+    }
+
+    @keyframes snipBottom {
+      0%, 20% { transform: rotate(15deg); }
+      30%, 40% { transform: rotate(0deg); }
+      50%, 100% { transform: rotate(15deg); }
+    }
+
+    @keyframes scatter1 {
+      0%, 28% { transform: translate(0, 0) scale(0); opacity: 0; }
+      30% { opacity: 1; transform: translate(30px, -50px) rotate(45deg) scale(1); }
+      40% { opacity: 1; transform: translate(60px, -100px) rotate(90deg) scale(1.2); }
+      50%, 100% { opacity: 0; transform: translate(90px, 0px) rotate(180deg) scale(0); }
+    }
+    
+    @keyframes scatter2 {
+      0%, 28% { transform: translate(0, 0) scale(0); opacity: 0; }
+      30% { opacity: 1; transform: translate(40px, 40px) rotate(-45deg) scale(1); }
+      40% { opacity: 1; transform: translate(80px, 80px) rotate(-90deg) scale(1.2); }
+      50%, 100% { opacity: 0; transform: translate(120px, 0px) rotate(-180deg) scale(0); }
+    }
+
+    @keyframes scatter3 {
+      0%, 28% { transform: translate(0, 0) scale(0); opacity: 0; }
+      30% { opacity: 1; transform: translate(50px, -10px) rotate(60deg) scale(1); }
+      40% { opacity: 1; transform: translate(100px, -20px) rotate(120deg) scale(1.2); }
+      50%, 100% { opacity: 0; transform: translate(150px, 50px) rotate(240deg) scale(0); }
+    }
+
+    @keyframes scatter4 {
+      0%, 28% { transform: translate(0, 0) scale(0); opacity: 0; }
+      30% { opacity: 1; transform: translate(30px, 60px) rotate(-60deg) scale(1); }
+      40% { opacity: 1; transform: translate(60px, 120px) rotate(-120deg) scale(1.2); }
+      50%, 100% { opacity: 0; transform: translate(90px, 20px) rotate(-240deg) scale(0); }
+    }
+  </style>
+
+  <!-- Scissors are pointed to the right. The paper feeds from right to left into jaws. -->
+
+  <!-- Dotted line feeding into the scissors -->
+  <!-- Start at x=800, end at x=600 (cutting point) -->
+  <line class="dotted-line" x1="800" y1="400" x2="600" y2="400" stroke="#fef08a" stroke-width="8" stroke-linecap="round" />
+
+  <!-- Confetti scattering out (Right side of cut) -->
+  <g class="scatter-grp" filter="url(#confetti-glow)">
+    <rect class="confetti-1" x="600" y="390" width="20" height="20" fill="#38bdf8" />
+    <circle class="confetti-2" cx="600" cy="410" r="10" fill="#facc15" />
+    <polygon class="confetti-3" points="600,400 620,380 620,420" fill="#a78bfa" />
+    <rect class="confetti-4" x="600" y="390" width="15" height="15" fill="#f87171" />
+  </g>
+
+  <!-- Bottom Blade Assembly -->
+  <!-- Overrides the base template to make handle blue, but blade is symmetrical -->
+  <g class="blade-bottom">
+    <g filter="url(#body-3d)">
+      <!-- Blade (Mirrored Y slightly) -->
+      <path d="M 280 400 L 650 420 Q 750 400 650 380 L 280 400 Z" fill="url(#metal-dark)" />
+      
+      <!-- Loop Handle (Blue) -->
+      <circle cx="150" cy="400" r="100" fill="url(#plastic-blue)" />
+      <circle cx="150" cy="400" r="60" fill="#020617" />
+      <circle cx="150" cy="405" r="60" fill="none" stroke="#93c5fd" stroke-width="8" opacity="0.5" />
+      
+      <rect x="220" y="380" width="100" height="40" rx="15" fill="url(#plastic-blue)" />
+    </g>
+  </g>
+
+  <!-- Top Blade Assembly -->
+  <!-- Handle is Red (Uses the template) -->
+  <g class="blade-top">
+    <use href="#blade-assembly" />
+  </g>
+
+  <!-- Center Pivot Screw & Nut -->
+  <circle cx="300" cy="400" r="15" fill="#e2e8f0" filter="url(#body-3d)" />
+  <circle cx="300" cy="400" r="12" fill="none" stroke="#020617" stroke-width="2" />
+  <!-- Screw slot -->
+  <line x1="290" y1="390" x2="310" y2="410" stroke="#020617" stroke-width="3" />
+</svg>

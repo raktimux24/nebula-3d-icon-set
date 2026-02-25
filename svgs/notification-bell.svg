@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="bell-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="6" flood-opacity="0.25" flood-color="#78350f" />
+    </filter>
+  </defs>
+  <style>
+    @keyframes bell-swing {
+      0%, 50% { transform: rotate(0); }
+      60% { transform: rotate(15deg); }
+      70% { transform: rotate(-15deg); }
+      80% { transform: rotate(10deg); }
+      90% { transform: rotate(-5deg); }
+      100% { transform: rotate(0); }
+    }
+    @keyframes clapper-swing {
+      0%, 50% { transform: translateX(0); }
+      60% { transform: translateX(12px); }
+      70% { transform: translateX(-12px); }
+      80% { transform: translateX(8px); }
+      90% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes bell-waves {
+      0%, 50% { opacity: 0; transform: scale(0.8); }
+      60%, 80% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+    .bell-group { filter: url(#bell-shadow); }
+    .bell-body { transform-origin: 100px 30px; animation: bell-swing 3s infinite ease-in-out; }
+    .clapper { animation: clapper-swing 3s infinite ease-in-out; }
+    .waves { transform-origin: 100px 100px; animation: bell-waves 3s infinite ease-out; }
+  </style>
+
+  <!-- Sound Waves (arcs) -->
+  <g class="waves" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M 40,80 A 30 30 0 0 1 40,120" />
+    <path d="M 25,70 A 45 45 0 0 1 25,130" opacity="0.6" />
+    <path d="M 160,80 A 30 30 0 0 0 160,120" />
+    <path d="M 175,70 A 45 45 0 0 0 175,130" opacity="0.6" />
+  </g>
+
+  <g class="bell-group">
+    <g class="bell-body">
+      <!-- Top hanger -->
+      <rect x="85" y="25" width="30" height="15" rx="5" fill="#d97706" />
+
+      <!-- Inner shadow / inside of the bell -->
+      <ellipse cx="100" cy="142" rx="65" ry="20" fill="#78350f" />
+
+      <!-- Clapper (swings inside) -->
+      <g class="clapper">
+        <line x1="100" y1="130" x2="100" y2="155" stroke="#92400e" stroke-width="6" />
+        <circle cx="100" cy="155" r="14" fill="#f59e0b" />
+        <circle cx="95" cy="151" r="5" fill="#fef3c7" opacity="0.5" />
+      </g>
+
+      <!-- Main bell dome -->
+      <path d="M 100 40 C 60 40, 50 100, 35 142 L 165 142 C 150 100, 140 40, 100 40 Z" fill="#f59e0b" />
+
+      <!-- Lower rim (front cover) -->
+      <rect x="30" y="137" width="140" height="15" rx="7" fill="#fbbf24" />
+      <!-- Lower rim depth (3D effect) -->
+      <rect x="30" y="145" width="140" height="12" rx="6" fill="#d97706" />
+    </g>
+  </g>
+</svg>

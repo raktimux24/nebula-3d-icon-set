@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- 3D Shadow -->
+    <filter id="shadow-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <linearGradient id="shape-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .stage {
+      transform-origin: 400px 400px;
+      /* Subtle isometric float */
+      transform: translateY(50px) rotateX(45deg) rotateZ(30deg);
+      animation: floatRotate 12s ease-in-out infinite;
+    }
+    
+    @keyframes floatRotate {
+      0%, 100% { transform: translateY(50px) rotateX(45deg) rotateZ(30deg); }
+      50% { transform: translateY(20px) rotateX(50deg) rotateZ(35deg); }
+    }
+
+    /* SVG SMIL handles the path morphing, but we can animate the points for the UI handles via CSS */
+    .anchor-point {
+      animation: pulseNode 8s infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    
+    .anchor-1 { animation: moveA1 8s infinite ease-in-out; }
+    .anchor-2 { animation: moveA2 8s infinite ease-in-out; }
+    .anchor-3 { animation: moveA3 8s infinite ease-in-out; }
+    .anchor-4 { animation: moveA4 8s infinite ease-in-out; }
+    .anchor-5 { animation: moveA5 8s infinite ease-in-out; }
+
+    @keyframes pulseNode {
+      0%, 100% { r: 8; stroke-width: 4; }
+      5% { r: 12; stroke-width: 6; stroke: #fbbf24; }
+      15% { r: 8; stroke-width: 4; stroke: #3b82f6; }
+    }
+
+    /* 
+      Pentagon points (centered around 400,400 r=200):
+      1: 400, 200
+      2: 590, 338
+      3: 517, 562
+      4: 283, 562
+      5: 210, 338
+      
+      Star points (centered 400,400 inner r=80, outer r=200):
+      Wait, to morph beautifully with 5 points, a 5-point star needs 10 points. 
+      If we only have 5 points, we can morph a pentagon into an inverted/twisted pentagon or different 5-sided shapes (like a flat house, a distorted kite, etc).
+      Let's do: Regular Pentagon -> Pointy Kite -> Chevron -> Regular Pentagon.
+    */
+    
+    /* Center translates for nodes */
+    
+    /* Top Node (Point 1) */
+    @keyframes moveA1 {
+      0%, 15% { transform: translate(400px, 200px); }  /* Pentagon */
+      30%, 45% { transform: translate(400px, 100px); } /* Tall Kite */
+      60%, 75% { transform: translate(400px, 300px); } /* Chevron dent */
+      90%, 100% { transform: translate(400px, 200px); }
+    }
+    /* Right Top Node (Point 2) */
+    @keyframes moveA2 {
+      0%, 15% { transform: translate(590px, 338px); }
+      30%, 45% { transform: translate(650px, 400px); }
+      60%, 75% { transform: translate(650px, 200px); }
+      90%, 100% { transform: translate(590px, 338px); }
+    }
+    /* Right Bottom Node (Point 3) */
+    @keyframes moveA3 {
+      0%, 15% { transform: translate(517px, 562px); }
+      30%, 45% { transform: translate(400px, 600px); }
+      60%, 75% { transform: translate(650px, 600px); }
+      90%, 100% { transform: translate(517px, 562px); }
+    }
+    /* Left Bottom Node (Point 4) */
+    @keyframes moveA4 {
+      0%, 15% { transform: translate(283px, 562px); }
+      30%, 45% { transform: translate(400px, 600px); }
+      60%, 75% { transform: translate(150px, 600px); }
+      90%, 100% { transform: translate(283px, 562px); }
+    }
+    /* Left Top Node (Point 5) */
+    @keyframes moveA5 {
+      0%, 15% { transform: translate(210px, 338px); }
+      30%, 45% { transform: translate(150px, 400px); }
+      60%, 75% { transform: translate(150px, 200px); }
+      90%, 100% { transform: translate(210px, 338px); }
+    }
+  </style>
+
+  <g class="stage">
+    
+    <!-- Background Grid / Axis -->
+    <g opacity="0.2" stroke="#64748b" stroke-width="2">
+        <line x1="100" y1="400" x2="700" y2="400" />
+        <line x1="400" y1="100" x2="400" y2="700" />
+        <circle cx="400" cy="400" r="200" fill="none" stroke-dasharray="10 10" />
+    </g>
+
+    <!-- 3D Shape Depth Layer (Offset copy) -->
+    <polygon fill="#1e293b" transform="translate(-10, 15)">
+      <animate attributeName="points"
+        dur="8s" repeatCount="indefinite"
+        values="
+          400,200 590,338 517,562 283,562 210,338;
+          400,100 650,400 400,600 400,600 150,400;
+          400,300 650,200 650,600 150,600 150,200;
+          400,200 590,338 517,562 283,562 210,338
+        "
+        keyTimes="0; 0.3; 0.6; 1"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" />
+    </polygon>
+
+    <!-- Main Morphing Shape -->
+    <!-- SMIL Path Animation for the visual polygon -->
+    <polygon fill="url(#shape-fill)" stroke="#ffffff" stroke-width="4" filter="url(#shadow-3d)">
+      <animate attributeName="points"
+        dur="8s" repeatCount="indefinite"
+        values="
+          400,200 590,338 517,562 283,562 210,338;
+          400,100 650,400 400,600 400,600 150,400;
+          400,300 650,200 650,600 150,600 150,200;
+          400,200 590,338 517,562 283,562 210,338
+        "
+        keyTimes="0; 0.3; 0.6; 1"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" />
+    </polygon>
+    
+    <!-- We also need the drawing lines connecting the points actively -->
+    <polygon fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.8" filter="url(#glow)">
+      <animate attributeName="points"
+        dur="8s" repeatCount="indefinite"
+        values="
+          400,200 590,338 517,562 283,562 210,338;
+          400,100 650,400 400,600 400,600 150,400;
+          400,300 650,200 650,600 150,600 150,200;
+          400,200 590,338 517,562 283,562 210,338
+        "
+        keyTimes="0; 0.3; 0.6; 1"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" />
+    </polygon>
+
+    <!-- UI Anchor Points (Animated via CSS translations using centers at 0,0 locally) -->
+    <!-- Point 1 -->
+    <circle class="anchor-point anchor-1" cx="0" cy="0" r="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+    <!-- Point 2 -->
+    <circle class="anchor-point anchor-2" cx="0" cy="0" r="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+    <!-- Point 3 -->
+    <circle class="anchor-point anchor-3" cx="0" cy="0" r="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+    <!-- Point 4 -->
+    <circle class="anchor-point anchor-4" cx="0" cy="0" r="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+    <!-- Point 5 -->
+    <circle class="anchor-point anchor-5" cx="0" cy="0" r="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+
+  </g>
+
+</svg>

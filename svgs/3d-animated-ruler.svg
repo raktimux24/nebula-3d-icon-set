@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- 3D Shadow -->
+    <filter id="shadow-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="15" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.9" result="highlight" />
+    </filter>
+
+    <!-- Metal Ruler Gradient -->
+    <linearGradient id="metal-ruler" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Blue Guide Marker -->
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 10 0 L 0 5 L 10 10 Z" fill="#3b82f6" />
+    </marker>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#3b82f6" />
+    </marker>
+
+    <!-- Pink Guide Marker -->
+    <marker id="pink-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 10 0 L 0 5 L 10 10 Z" fill="#ec4899" />
+    </marker>
+    <marker id="pink-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#ec4899" />
+    </marker>
+  </defs>
+
+  <style>
+    /* Isometric Stage */
+    .ruler-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(120px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    /* Ruler hovering subtly */
+    .metal-l-ruler {
+      animation: floatRuler 10s ease-in-out infinite;
+    }
+    @keyframes floatRuler {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Target Box animating size */
+    .target-box {
+      transform-origin: 300px 400px;
+      animation: scaleBox 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes scaleBox {
+      0%, 20% { transform: scale(0.6); }
+      30%, 70% { transform: scale(1); }
+      80%, 100% { transform: scale(0.6); }
+    }
+
+    /* Measurement Lines / Guides */
+    .measure-x {
+      stroke-dasharray: 400;
+      animation: drawLineX 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .measure-y {
+      stroke-dasharray: 400;
+      animation: drawLineY 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes drawLineX {
+      0%, 25% { stroke-dashoffset: 400; opacity: 0; }
+      35%, 75% { stroke-dashoffset: 0; opacity: 1; }
+      85%, 100% { stroke-dashoffset: 400; opacity: 0; }
+    }
+    @keyframes drawLineY {
+      0%, 30% { stroke-dashoffset: 400; opacity: 0; }
+      40%, 75% { stroke-dashoffset: 0; opacity: 1; }
+      85%, 100% { stroke-dashoffset: 400; opacity: 0; }
+    }
+
+    /* Measurement Pills Pop */
+    .pill-x { animation: popPillX 10s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 300px 170px; }
+    .pill-y { animation: popPillY 10s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 510px 400px; }
+
+    @keyframes popPillX {
+      0%, 35% { transform: scale(0); opacity: 0; }
+      40%, 75% { transform: scale(1); opacity: 1; }
+      80%, 100% { transform: scale(0); opacity: 0; }
+    }
+    @keyframes popPillY {
+      0%, 40% { transform: scale(0); opacity: 0; }
+      45%, 75% { transform: scale(1); opacity: 1; }
+      80%, 100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Alignment Flashes */
+    .align-flash {
+      animation: flashGuide 10s infinite;
+    }
+    @keyframes flashGuide {
+      0%, 45% { opacity: 0; stroke-dashoffset: 50; }
+      50%, 70% { opacity: 0.6; stroke-dashoffset: 0; }
+      75%, 100% { opacity: 0; stroke-dashoffset: 50; }
+    }
+  </style>
+
+  <g class="ruler-stage">
+    
+    <!-- Blueprint Grid Floor -->
+    <g stroke="#3b82f6" stroke-width="2" opacity="0.15">
+      <line x1="-200" y1="200" x2="800" y2="200" />
+      <line x1="-200" y1="400" x2="800" y2="400" />
+      <line x1="-200" y1="600" x2="800" y2="600" />
+      <line x1="200" y1="-200" x2="200" y2="800" />
+      <line x1="400" y1="-200" x2="400" y2="800" />
+      <line x1="600" y1="-200" x2="600" y2="800" />
+    </g>
+
+    <!-- Target Box Being Measured -->
+    <g class="target-box" filter="url(#shadow-3d)">
+      <!-- 3D Box Stack -->
+      <rect x="200" y="300" width="200" height="200" rx="20" fill="#3b82f6" opacity="0.8" />
+      <rect x="200" y="300" width="200" height="200" rx="20" fill="#60a5fa" transform="translate(-10, -10)" />
+      <rect x="200" y="300" width="200" height="200" rx="20" fill="#93c5fd" transform="translate(-20, -20)" stroke="#ffffff" stroke-width="4" />
+      
+      <!-- Box inner grid -->
+      <line x1="180" y1="380" x2="380" y2="380" stroke="#ffffff" stroke-width="2" opacity="0.5" />
+      <line x1="280" y1="280" x2="280" y2="480" stroke="#ffffff" stroke-width="2" opacity="0.5" />
+    </g>
+
+    <!-- The Extruded Metal Ruler Structure -->
+    <g class="metal-l-ruler" filter="url(#shadow-3d)">
+      
+      <!-- Ruler Shadow/Depth (Extruded Base) -->
+      <polygon points="100,200 150,200 150,650 600,650 600,700 100,700" fill="#475569" transform="translate(-12, -12)" />
+      <polygon points="100,200 150,200 150,650 600,650 600,700 100,700" fill="#64748b" transform="translate(-6, -6)" />
+      
+      <!-- Ruler Top Surface -->
+      <polygon points="100,200 150,200 150,650 600,650 600,700 100,700" fill="url(#metal-ruler)" stroke="#ffffff" stroke-width="3" />
+      
+      <!-- Engraved Tick Marks (Vertical Arm) -->
+      <g stroke="#334155" stroke-width="2" opacity="0.8">
+        <line x1="150" y1="250" x2="130" y2="250" stroke-width="4" />
+        <line x1="150" y1="300" x2="140" y2="300" />
+        <line x1="150" y1="350" x2="120" y2="350" stroke-width="5" />
+        <line x1="150" y1="400" x2="140" y2="400" />
+        <line x1="150" y1="450" x2="130" y2="450" stroke-width="4" />
+        <line x1="150" y1="500" x2="140" y2="500" />
+        <line x1="150" y1="550" x2="120" y2="550" stroke-width="5" />
+        <line x1="150" y1="600" x2="140" y2="600" />
+      </g>
+      
+      <!-- Engraved Tick Marks (Horizontal Arm) -->
+      <g stroke="#334155" stroke-width="2" opacity="0.8">
+        <line x1="200" y1="650" x2="200" y2="670" stroke-width="4" />
+        <line x1="250" y1="650" x2="250" y2="660" />
+        <line x1="300" y1="650" x2="300" y2="680" stroke-width="5" />
+        <line x1="350" y1="650" x2="350" y2="660" />
+        <line x1="400" y1="650" x2="400" y2="670" stroke-width="4" />
+        <line x1="450" y1="650" x2="450" y2="660" />
+        <line x1="500" y1="650" x2="500" y2="680" stroke-width="5" />
+        <line x1="550" y1="650" x2="550" y2="660" />
+      </g>
+
+    </g>
+
+    <!-- Measurement Nodes & Guides overlay -->
+    
+    <!-- Alignment Flashing Lines -->
+    <line class="align-flash" x1="-100" y1="280" x2="500" y2="280" stroke="#ec4899" stroke-width="2" stroke-dasharray="10 5" />
+    <line class="align-flash" x1="-100" y1="480" x2="500" y2="480" stroke="#ec4899" stroke-width="2" stroke-dasharray="10 5" />
+    <line class="align-flash" x1="180" y1="-100" x2="180" y2="500" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10 5" />
+    <line class="align-flash" x1="380" y1="-100" x2="380" y2="500" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10 5" />
+    
+    <!-- Width Measurement (X) -->
+    <line class="measure-x" x1="180" y1="200" x2="380" y2="200" stroke="#3b82f6" stroke-width="4" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)" />
+    <!-- Width Pill -->
+    <g class="pill-x" filter="url(#shadow-3d)">
+      <!-- Since text doesn't un-rotate well within a heavily rotated isometric parent, we counter-rotate the pill -->
+      <!-- The stage is rotated X 60, Z 45. Counter rotating is complicated. We'll just rotate Z -45 to make it align with the isometric axes cleanly instead -->
+      <!-- Actually, a solid floating block looks nice isometric! -->
+      <rect x="235" y="180" width="90" height="40" rx="20" fill="#3b82f6" stroke="#ffffff" stroke-width="3" />
+      <text x="280" y="206" fill="#ffffff" font-family="monospace" font-weight="900" font-size="20" text-anchor="middle">200px</text>
+    </g>
+
+    <!-- Height Measurement (Y) -->
+    <line class="measure-y" x1="450" y1="280" x2="450" y2="480" stroke="#ec4899" stroke-width="4" marker-start="url(#pink-start)" marker-end="url(#pink-end)" />
+    <!-- Height Pill -->
+    <g class="pill-y" filter="url(#shadow-3d)">
+      <rect x="425" y="350" width="90" height="40" rx="20" fill="#ec4899" stroke="#ffffff" stroke-width="3" />
+      <text x="470" y="376" fill="#ffffff" font-family="monospace" font-weight="900" font-size="20" text-anchor="middle">200px</text>
+    </g>
+
+    <!-- Edge Snapping Indicators -->
+    <circle cx="180" cy="280" r="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4" class="align-flash" />
+    <circle cx="380" cy="480" r="8" fill="#ffffff" stroke="#ec4899" stroke-width="4" class="align-flash" />
+
+  </g>
+
+</svg>

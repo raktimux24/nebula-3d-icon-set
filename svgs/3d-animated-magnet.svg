@@ -1,0 +1,100 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .magnet { animation: hum 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate; transform-origin: 100px 100px; }
+        @keyframes hum {
+            0% { transform: translateY(0); filter: drop-shadow(0 0 5px rgba(0,0,0,0.1)); }
+            100% { transform: translateY(-5px); filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4)); }
+        }
+
+        .particles { transform-origin: center; animation: attract 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; }
+        @keyframes attract {
+            0% { transform: translate(0, 0) scale(0); opacity: 0; }
+            30% { transform: translate(0, -60px) scale(1); opacity: 1; }
+            70% { transform: translate(0, -60px) scale(1.2); opacity: 1; }
+            100% { transform: translate(0, -100px) scale(0); opacity: 0; }
+        }
+
+        .p1 { animation-delay: 0s; }
+        .p2 { animation-delay: 0.3s; }
+        .p3 { animation-delay: 0.6s; }
+
+        #base-shadow { animation: shadow-hum 3s ease-in-out infinite alternate; transform-origin: 100px 180px; }
+        @keyframes shadow-hum {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- U-Shape Magnet Body -->
+        <!-- Outer radius 60, Inner radius 30 -->
+        <path id="magnet-arc" d="M 40 100 A 60 60 0 0 1 160 100 L 130 100 A 30 30 0 0 0 70 100 Z" />
+        
+        <!-- Left pole (North/Red) -->
+        <rect id="pole-left" x="40" y="100" width="30" height="40" />
+        
+        <!-- Right pole (South/Blue) -->
+        <rect id="pole-right" x="130" y="100" width="30" height="40" />
+
+        <linearGradient id="grey-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2E8F0" />
+            <stop offset="50%" stop-color="#94A3B8" />
+            <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+
+        <linearGradient id="red-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EF4444" />
+            <stop offset="100%" stop-color="#991B1B" />
+        </linearGradient>
+
+        <linearGradient id="blue-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#1E3A8A" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.5" />
+        </linearGradient>
+
+        <circle id="particle" r="6" fill="#94A3B8" />
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Particles flying up to poles -->
+    <!-- Positioned below poles, translating up (-60px is the pole bottom) -->
+    <use href="#particle" x="55" y="200" class="particles p1" />
+    <use href="#particle" x="145" y="220" class="particles p2" />
+    <use href="#particle" x="100" y="200" class="particles p3" fill="#64748B" />
+
+    <g class="magnet">
+        <!-- 3D Depth Arc -->
+        <use href="#magnet-arc" transform="translate(0,8)" fill="#334155" />
+        <use href="#magnet-arc" transform="translate(0,4)" fill="#475569" />
+        
+        <!-- 3D Depth Poles -->
+        <use href="#pole-left" transform="translate(0,8)" fill="#7F1D1D" />
+        <use href="#pole-left" transform="translate(0,4)" fill="#991B1B" />
+
+        <use href="#pole-right" transform="translate(0,8)" fill="#1E3A8A" />
+        <use href="#pole-right" transform="translate(0,4)" fill="#1E40AF" />
+
+        <!-- Front Faces -->
+        <use href="#magnet-arc" fill="url(#grey-grad)" />
+        <use href="#pole-left" fill="url(#red-grad)" />
+        <use href="#pole-right" fill="url(#blue-grad)" />
+
+        <!-- Pole Tip Highlights (Silver tabs) -->
+        <rect x="40" y="132" width="30" height="8" fill="#F8FAFC" />
+        <rect x="130" y="132" width="30" height="8" fill="#F8FAFC" />
+
+        <!-- Bevel & Metal reflection -->
+        <use href="#magnet-arc" fill="url(#metal-grad)" />
+        <use href="#pole-left" fill="url(#metal-grad)" />
+        <use href="#pole-right" fill="url(#metal-grad)" />
+
+        <path d="M 40 100 A 60 60 0 0 1 160 100 L 145 100 A 45 45 0 0 0 55 100 Z" fill="#FFFFFF" opacity="0.3" />
+    </g>
+
+</svg>

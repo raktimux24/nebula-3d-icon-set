@@ -1,0 +1,57 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .filter-obj { transform-origin: 100px 100px; animation: gentle-bob 3s ease-in-out infinite; }
+        @keyframes gentle-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+        .particle { animation: drop-in 3s linear infinite; opacity: 0; }
+        .p1 { animation-delay: 0s; }
+        .p2 { animation-delay: 0.5s; }
+        .p3 { animation-delay: 1.0s; }
+        @keyframes drop-in {
+            0% { transform: translateY(-40px) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            40% { transform: translateY(30px) scale(1); opacity: 1; }
+            45%, 100% { transform: translateY(40px) scale(0); opacity: 0; }
+        }
+        .drop-out { animation: drop-away 3s cubic-bezier(0.5, 0, 1, 0.5) infinite; animation-delay: 1.5s; opacity: 0; }
+        @keyframes drop-away {
+            0% { transform: translateY(110px) scale(0); opacity: 0; }
+            10% { transform: translateY(120px) scale(1.5); opacity: 1; }
+            60% { transform: translateY(200px) scale(1); opacity: 1; }
+            70%, 100% { transform: translateY(220px) scale(0.5); opacity: 0; }
+        }
+        #base-shadow { animation: shadow-bob 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-bob {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <path id="funnel" d="M 30 50 L 170 50 L 115 110 L 115 150 L 85 150 L 85 110 Z" stroke-linejoin="round"/>
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+    
+    <!-- Dropping out particle -->
+    <circle class="drop-out" cx="100" cy="40" r="6" fill="#0EA5E9" />
+    
+    <g class="filter-obj">
+        <use href="#funnel" transform="translate(0,12)" fill="#1E293B" stroke="#1E293B" stroke-width="12" stroke-linejoin="round"/>
+        <use href="#funnel" transform="translate(0,6)" fill="#475569" stroke="#475569" stroke-width="12" stroke-linejoin="round"/>
+        <use href="#funnel" fill="#94A3B8" stroke="#94A3B8" stroke-width="12" stroke-linejoin="round"/>
+        <use href="#funnel" fill="url(#metal-grad)" stroke="url(#metal-grad)" stroke-width="12" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="50" rx="70" ry="12" fill="#334155" opacity="0.8"/>
+    </g>
+
+    <!-- Particles falling in -->
+    <circle class="particle p1" cx="80" cy="30" r="5" fill="#CBD5E1" />
+    <circle class="particle p2" cx="120" cy="20" r="4" fill="#94A3B8" />
+    <circle class="particle p3" cx="100" cy="10" r="6" fill="#F8FAFC" />
+
+</svg>

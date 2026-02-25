@@ -1,0 +1,174 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base 3D Filter for Battery Body -->
+    <filter id="body-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="-4" dy="-4" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Inner Shadow for Screen -->
+    <filter id="inner-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dx="0" dy="5" />
+      <feGaussianBlur stdDeviation="8" result="offset-blur" />
+      <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse" />
+      <feFlood flood-color="black" flood-opacity="0.9" result="color" />
+      <feComposite operator="in" in="color" in2="inverse" result="shadow" />
+      <feComposite operator="over" in="shadow" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Segment 3D Filter (Bevel & Glow) -->
+    <filter id="segment-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <!-- Drop shadow / outer glow -->
+      <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#22c55e" flood-opacity="0.6" result="glow" />
+      <!-- Inner top highlight -->
+      <feDropShadow dx="-2" dy="-3" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="highlight" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Lightning Glow Filter -->
+    <filter id="lightning-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#eab308" flood-opacity="0.8" result="glow1" />
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#fef08a" flood-opacity="1" result="glow2" />
+      <feMerge>
+        <feMergeNode in="glow1" />
+        <feMergeNode in="glow2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Metallic accent around screen -->
+    <linearGradient id="screen-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="segment-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" />
+      <stop offset="50%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+
+    <linearGradient id="lightning-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .seg-1 { transform-origin: 262px 440px; animation: charge1 4s ease-in-out infinite; }
+    .seg-2 { transform-origin: 337px 440px; animation: charge2 4s ease-in-out infinite; }
+    .seg-3 { transform-origin: 412px 440px; animation: charge3 4s ease-in-out infinite; }
+    .seg-4 { transform-origin: 487px 440px; animation: charge4 4s ease-in-out infinite; }
+    
+    .lightning {
+      transform-origin: 390px 210px;
+      animation: flashLightning 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    }
+
+    @keyframes charge1 {
+      0%, 5% { opacity: 0; transform: scale(0.9); }
+      10% { opacity: 1; transform: scale(1.08); }
+      15%, 85% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+
+    @keyframes charge2 {
+      0%, 20% { opacity: 0; transform: scale(0.9); }
+      25% { opacity: 1; transform: scale(1.08); }
+      30%, 85% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+
+    @keyframes charge3 {
+      0%, 35% { opacity: 0; transform: scale(0.9); }
+      40% { opacity: 1; transform: scale(1.08); }
+      45%, 85% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+
+    @keyframes charge4 {
+      0%, 50% { opacity: 0; transform: scale(0.9); }
+      55% { opacity: 1; transform: scale(1.08); }
+      60%, 85% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+
+    @keyframes flashLightning {
+      0%, 55% { opacity: 0; transform: scale(0.5) translateY(20px); }
+      60% { opacity: 1; transform: scale(1.1) translateY(-10px); }
+      65%, 80% { opacity: 1; transform: scale(1) translateY(0); }
+      85%, 100% { opacity: 0; transform: scale(0.8) translateY(-20px); }
+    }
+  </style>
+
+  <!-- Base Group -->
+  <g filter="url(#body-3d)">
+    <!-- Positive Terminal Nub -->
+    <rect x="550" y="400" width="50" height="80" rx="15" fill="url(#body-grad)" />
+
+    <!-- Main Battery Body -->
+    <rect x="200" y="340" width="370" height="200" rx="30" fill="url(#body-grad)" />
+    
+    <!-- Outer edge bevel/border -->
+    <rect x="200" y="340" width="370" height="200" rx="30" fill="none" stroke="#e2e8f0" stroke-width="4" opacity="0.6" />
+    
+    <!-- Screen Border -->
+    <rect x="215" y="355" width="340" height="170" rx="15" fill="url(#screen-border-grad)" />
+    
+    <!-- Screen Inner Dark Area -->
+    <rect x="220" y="360" width="330" height="160" rx="10" fill="#0f172a" filter="url(#inner-shadow)" />
+
+    <!-- Unlit Ghost Segments -->
+    <!-- Segment 1 -->
+    <rect x="230" y="370" width="65" height="140" rx="10" fill="#1e293b" />
+    <!-- Segment 2 -->
+    <rect x="305" y="370" width="65" height="140" rx="10" fill="#1e293b" />
+    <!-- Segment 3 -->
+    <rect x="380" y="370" width="65" height="140" rx="10" fill="#1e293b" />
+    <!-- Segment 4 -->
+    <rect x="455" y="370" width="65" height="140" rx="10" fill="#1e293b" />
+  </g>
+
+  <!-- Animated Green Charged Segments -->
+  <g filter="url(#segment-glow)">
+    <rect x="230" y="370" width="65" height="140" rx="10" fill="url(#segment-grad)" class="seg-1" />
+    <rect x="305" y="370" width="65" height="140" rx="10" fill="url(#segment-grad)" class="seg-2" />
+    <rect x="380" y="370" width="65" height="140" rx="10" fill="url(#segment-grad)" class="seg-3" />
+    <rect x="455" y="370" width="65" height="140" rx="10" fill="url(#segment-grad)" class="seg-4" />
+  </g>
+
+  <!-- Lightning Bolt -->
+  <g class="lightning" filter="url(#lightning-glow)">
+    <!-- Central Lightning Path -->
+    <path d="M400 130 
+             L350 210 
+             L395 210 
+             L370 290 
+             L435 190 
+             L390 190 
+             Z" 
+          fill="url(#lightning-grad)" />
+    <!-- Bright inner core line -->
+    <path d="M400 130 
+             L350 210 
+             L395 210 
+             L370 290 
+             L435 190 
+             L390 190 
+             Z" 
+          fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+  </g>
+
+</svg>

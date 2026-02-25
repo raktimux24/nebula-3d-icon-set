@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Deep Layer Shadows -->
+    <filter id="layer-drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="20" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+
+    <!-- Glassmorphism Effect -->
+    <filter id="glass-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <!-- Backdrop blur effect simulation (mixes some color) -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.4" />
+    </linearGradient>
+
+    <!-- UI Colors -->
+    <linearGradient id="primary-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Full Stage Isometric Transformation */
+    .iso-stage {
+      transform-origin: 400px 400px;
+      /* Precise isometric setup */
+      transform: translateY(120px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    /* Sub-containers that will translate strictly UP on the Y axis before the global transform */
+    /* Since we apply isometric globally on the parent, local translations move along the isometric grid.
+       Wait! If .iso-stage has rotateX and rotateZ, local translateY moves DOWNHILL towards the bottom right.
+       To move visually UPwards (real negative Z axis), local transforms must be translated equally -X and -Y.
+       Let's use -X, -Y equally to move perfectly UP the visual Z axis. */
+
+    .stacking-layer {
+      transform-origin: 400px 400px;
+    }
+
+    /* Base layer (Solid Plate) */
+    .layer-base { animation: stackBase 16s ease-in-out infinite; }
+    /* Image Layer */
+    .layer-image { animation: stackImage 16s ease-in-out infinite; }
+    /* Vector Layer */
+    .layer-vector { animation: stackVector 16s ease-in-out infinite; }
+    /* Top UI Layer */
+    .layer-ui { animation: stackUI 16s ease-in-out infinite; }
+
+    /*
+      Keyframes for the "Explosion / Separation" and "Collapse" cycle
+      0 - 15%: Collapsed
+      25 - 75%: Exploded (Separated)
+      85 - 100%: Collapsed
+    */
+    @keyframes stackBase {
+      0%, 15% { transform: translate(0px, 0px); }
+      25%, 75% { transform: translate(40px, 40px); } /* Push down slightly */
+      85%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes stackImage {
+      0%, 15% { transform: translate(0px, 0px); }
+      25%, 75% { transform: translate(-80px, -80px); } /* Up 120px */
+      85%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes stackVector {
+      0%, 15% { transform: translate(0px, 0px); }
+      25%, 75% { transform: translate(-200px, -200px); } /* Up 300px */
+      85%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes stackUI {
+      0%, 15% { transform: translate(0px, 0px); }
+      25%, 75% { transform: translate(-320px, -320px); } /* Up 480px */
+      85%, 100% { transform: translate(0px, 0px); }
+    }
+
+    /* Dashed Guidelines connecting corners */
+    .guide-lines {
+      animation: guideFade 16s infinite;
+      stroke-width: 3;
+      stroke: #3b82f6;
+      stroke-dasharray: 10 10;
+      opacity: 0.5;
+    }
+
+    @keyframes guideFade {
+       0%, 20% { opacity: 0; stroke-dashoffset: 50; }
+       30%, 70% { opacity: 0.5; stroke-dashoffset: 0; }
+       80%, 100% { opacity: 0; }
+    }
+
+    /* Floating accents inside layers */
+    .float-accent { animation: pulseAccent 4s infinite alternate; transform-origin: center; }
+    @keyframes pulseAccent {
+       from { transform: scale(0.9); }
+       to { transform: scale(1.1); }
+    }
+  </style>
+
+  <g class="iso-stage">
+
+    <!-- Z-Axis Guide Lines connecting the 4 corners of all layers -->
+    <!-- X=200, Y=200 / X=600, Y=200 / X=200, Y=600 / X=600, Y=600 -->
+    <!-- The lines run from the base position (+40,+40) to UI position (-320,-320) -->
+    <g class="guide-lines">
+      <line x1="240" y1="240" x2="-120" y2="-120" />
+      <line x1="640" y1="240" x2="280" y2="-120" />
+      <line x1="240" y1="640" x2="-120" y2="280" />
+      <line x1="640" y1="640" x2="280" y2="280" />
+    </g>
+
+    <!-- LAYER 4: Solid Device Base Plate -->
+    <g class="stacking-layer layer-base" filter="url(#layer-drop)">
+       <!-- Thick metal plate -->
+       <polygon points="200,600 240,640 640,640 600,600" fill="#475569" />
+       <polygon points="600,200 640,240 640,640 600,600" fill="#1e293b" />
+       <rect x="200" y="200" width="400" height="400" rx="30" fill="#0f172a" stroke="#ffffff" stroke-width="4" />
+       <!-- Faint background screen grid -->
+       <g stroke="#334155" stroke-width="2">
+         <line x1="200" y1="300" x2="600" y2="300" />
+         <line x1="200" y1="400" x2="600" y2="400" />
+         <line x1="200" y1="500" x2="600" y2="500" />
+         <line x1="300" y1="200" x2="300" y2="600" />
+         <line x1="400" y1="200" x2="400" y2="600" />
+         <line x1="500" y1="200" x2="500" y2="600" />
+       </g>
+    </g>
+
+    <!-- LAYER 3: Image / Background Layer -->
+    <g class="stacking-layer layer-image" filter="url(#layer-drop)">
+       <!-- Glass base -->
+       <rect x="200" y="200" width="400" height="400" rx="30" fill="url(#glass-grad)" stroke="#ffffff" stroke-width="4" filter="url(#glass-blur)" />
+       <!-- Graphic Content -->
+       <path d="M 230 550 L 330 400 L 400 480 L 480 350 L 570 550 Z" fill="#94a3b8" />
+       <path d="M 400 480 L 480 350 L 570 550 L 300 550 Z" fill="#64748b" />
+       <circle cx="500" cy="280" r="40" fill="#fbbf24" class="float-accent" />
+       <!-- File label tag -->
+       <rect x="230" y="230" width="80" height="24" rx="8" fill="#1d4ed8" />
+       <text x="270" y="247" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">BG.png</text>
+    </g>
+
+    <!-- LAYER 2: Vector Shapes Layer -->
+    <g class="stacking-layer layer-vector" filter="url(#layer-drop)">
+       <rect x="200" y="200" width="400" height="400" rx="30" fill="url(#glass-grad)" stroke="#ffffff" stroke-width="4" filter="url(#glass-blur)" />
+       
+       <!-- Content -->
+       <rect x="300" y="300" width="120" height="120" rx="20" fill="url(#primary-grad)" />
+       <circle cx="480" cy="420" r="60" fill="#ec4899" />
+       <!-- Vector path -->
+       <path d="M 250 450 C 350 350, 450 600, 550 450" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round" />
+       
+       <!-- File label tag -->
+       <rect x="230" y="230" width="110" height="24" rx="8" fill="#d946ef" />
+       <text x="285" y="247" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Shapes.svg</text>
+    </g>
+
+    <!-- LAYER 1: UI / Text / Bounding Box Layer -->
+    <g class="stacking-layer layer-ui" filter="url(#layer-drop)">
+       <rect x="200" y="200" width="400" height="400" rx="30" fill="url(#glass-grad)" stroke="#ffffff" stroke-width="6" filter="url(#glass-blur)" />
+       
+       <!-- Typography Blocks -->
+       <rect x="260" y="300" width="280" height="24" rx="12" fill="#334155" />
+       <rect x="260" y="340" width="180" height="16" rx="8" fill="#64748b" />
+       <rect x="260" y="370" width="220" height="16" rx="8" fill="#64748b" />
+
+       <!-- Interactive UI Button -->
+       <rect x="260" y="450" width="160" height="48" rx="24" fill="#3b82f6" stroke="#ffffff" stroke-width="4" />
+       <rect x="300" y="470" width="80" height="8" rx="4" fill="#ffffff" />
+       
+       <!-- Master Bounding Box Selection -->
+       <g stroke="#3b82f6" stroke-width="4">
+          <rect x="240" y="280" width="320" height="240" fill="none" stroke-dasharray="10 10" />
+          <circle cx="240" cy="280" r="8" fill="#ffffff" />
+          <circle cx="560" cy="280" r="8" fill="#ffffff" />
+          <circle cx="240" cy="520" r="8" fill="#ffffff" />
+          <circle cx="560" cy="520" r="8" fill="#ffffff" />
+       </g>
+
+       <!-- Cursors -->
+       <g transform="translate(450, 450) scale(1.5)">
+           <path d="M0,0 L12,30 L16,18 L30,22 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="2" />
+       </g>
+
+       <!-- Top layer tag -->
+       <rect x="230" y="230" width="80" height="24" rx="8" fill="#3b82f6" />
+       <text x="270" y="247" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">UI Top</text>
+    </g>
+
+  </g>
+</svg>

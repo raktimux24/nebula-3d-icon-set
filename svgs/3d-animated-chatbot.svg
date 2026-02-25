@@ -1,0 +1,194 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Bubble Filter -->
+    <filter id="bubble-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="15" dy="15" stdDeviation="20" flood-color="#000000" flood-opacity="0.2" />
+      <feDropShadow dx="-5" dy="-5" stdDeviation="8" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+      <feDropShadow dx="4" dy="4" stdDeviation="5" flood-color="#cbd5e1" flood-opacity="0.5" inset="true" />
+    </filter>
+
+    <!-- 3D Face Plate Filter -->
+    <filter id="face-plate" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.2" />
+      <feDropShadow dx="0" dy="-2" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.9" inset="true" />
+    </filter>
+
+    <!-- Glowing Text Filter -->
+    <filter id="glow-text" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" flood-color="#0ea5e9" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="bubble-main" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="60%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <linearGradient id="bubble-tail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <linearGradient id="robot-face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Float animation for the entire Chat Bot */
+    .chatbot-body {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: floatBot 5s ease-in-out infinite;
+    }
+
+    /* Antenna bobbing */
+    .bot-antenna {
+      transform-origin: bottom;
+      transform-box: fill-box;
+      animation: antennaWag 3s cubic-bezier(0.25, 1, 0.4, 1) infinite;
+    }
+
+    /* Blinking Eyes (Happy blink) */
+    .bot-eyes {
+      animation: eyeBlink 4s infinite;
+    }
+
+    /* Typing Dots Flow */
+    .typing-phase {
+      animation: phaseToggle 8s step-end infinite;
+    }
+
+    /* Response Text Flow */
+    .response-phase {
+      animation: phaseToggle 8s step-end infinite reverse;
+    }
+
+    /* Typing dots bouncing individually */
+    .dot {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: bounceDot 1.5s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Character-by-character pseudo typing */
+    .res-text { font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 36px; fill: #0ea5e9; }
+    .t1 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 4.2s; }
+    .t2 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 4.4s; }
+    .t3 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 4.6s; }
+    .t4 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 4.8s; }
+    .t5 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 5.0s; }
+    .t6 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 5.2s; }
+    .t7 { opacity: 0; animation: typeChar 8s step-end infinite; animation-delay: 5.4s; }
+
+    @keyframes phaseToggle {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.02); }
+    }
+
+    @keyframes antennaWag {
+      0%, 100% { transform: rotate(0deg); }
+      10%, 20% { transform: rotate(15deg); }
+      30%, 40% { transform: rotate(-10deg); }
+      50%, 60% { transform: rotate(5deg); }
+      70%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 88% { transform: scaleY(1); opacity: 1; }
+      90%, 94% { transform: scaleY(0.1); opacity: 0.5; } /* Rapid double blink */
+      92%, 96%, 100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes bounceDot {
+      0%, 40%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+      20% { transform: translateY(-10px) scale(1.2); opacity: 1; fill: #0ea5e9; }
+    }
+
+    @keyframes typeChar {
+      0% { opacity: 0; }
+      0.1%, 100% { opacity: 1; }
+    }
+  </style>
+
+  <g class="chatbot-body">
+    
+    <!-- Antenna Unit -->
+    <!-- Attached to the bubble -->
+    <g class="bot-antenna" transform="translate(480, 250)">
+      <path d="M 0 0 L 10 -60 L -10 -60 Z" fill="#94a3b8" />
+      <circle cx="0" cy="-75" r="15" fill="#38bdf8" />
+      <circle cx="0" cy="-75" r="5" fill="#ffffff" opacity="0.8" />
+      <!-- Wi-Fi Waves -->
+      <path d="M -20 -95 Q 0 -115 20 -95" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+      <path d="M -35 -110 Q 0 -135 35 -110" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.4" />
+    </g>
+
+    <!-- Main Chat Bubble Body -->
+    <g filter="url(#bubble-3d)">
+      <!-- Bubble Rect -->
+      <rect x="150" y="250" width="500" height="300" rx="80" fill="url(#bubble-main)" />
+      <!-- Bubble Tail (Bottom Left) -->
+      <path d="M 150 500 C 130 550, 80 600, 50 620 C 100 620, 180 580, 220 540 Z" fill="url(#bubble-tail)" />
+    </g>
+
+    <!-- Robot Face Plate Embedded in Left Side of Bubble -->
+    <g transform="translate(200, 300)" filter="url(#face-plate)">
+      <!-- Black Screen Panel -->
+      <rect x="0" y="0" width="160" height="120" rx="40" fill="url(#robot-face)" />
+      
+      <!-- Embedded LED Eyes -->
+      <g stroke="#0ea5e9" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow-text)">
+        <g class="bot-eyes" stroke-width="12" transform="translate(40, 50)">
+          <!-- Left Eye Arc -->
+          <path d="M 0 0 Q 15 -20 30 0" />
+          <!-- Right Eye Arc -->
+          <path d="M 50 0 Q 65 -20 80 0" />
+        </g>
+      </g>
+      
+      <!-- Tiny cute robot cheeks -->
+      <circle cx="45" cy="70" r="8" fill="#ec4899" opacity="0.6" />
+      <circle cx="115" cy="70" r="8" fill="#ec4899" opacity="0.6" />
+    </g>
+
+    <!-- Dynamic Communication Area (Right side of bubble) -->
+    <g transform="translate(420, 350)">
+      
+      <!-- Typing State (Phase 1) -->
+      <g class="typing-phase">
+        <circle cx="0" cy="0" r="10" fill="#94a3b8" class="dot" />
+        <circle cx="40" cy="0" r="10" fill="#94a3b8" class="dot" />
+        <circle cx="80" cy="0" r="10" fill="#94a3b8" class="dot" />
+      </g>
+
+      <!-- Response Text State (Phase 2) -->
+      <g class="response-phase" filter="url(#glow-text)">
+        <text class="res-text t1" x="-20" y="10">A</text>
+        <text class="res-text t2" x="5" y="10">n</text>
+        <text class="res-text t3" x="30" y="10">s</text>
+        <text class="res-text t4" x="55" y="10">w</text>
+        <text class="res-text t5" x="80" y="10">e</text>
+        <text class="res-text t6" x="105" y="10">r</text>
+        <text class="res-text t7" x="130" y="10">!</text>
+      </g>
+      
+    </g>
+
+    <!-- Glossy reflection overlapping both face plate and bubble -->
+    <path d="M 180 260 C 350 250, 600 250, 620 300 C 600 350, 400 350, 200 320 C 180 300, 160 280, 180 260 Z" fill="#ffffff" opacity="0.4" />
+
+  </g>
+</svg>

@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+
+    <!-- Base Platform Gradients -->
+    <linearGradient id="platTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+    <linearGradient id="platFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#17032c"/>
+    </linearGradient>
+    <linearGradient id="platRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <!-- Keycap Gradients -->
+    <linearGradient id="keyTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="keyFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="keyRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+
+    <linearGradient id="keyTopAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="keyFrontAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="keyRightAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+
+    <linearGradient id="keyTopEsc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="keyFrontEsc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="keyRightEsc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+
+    <!-- RGB Glow Filter -->
+    <filter id="rgb-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="drop-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="15" flood-color="#000" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Keycap Definition (1x1 unit) -->
+    <g id="keycap">
+      <path d="M -15 -15 L 15 -15 L 15 15 L -15 15 Z" fill="url(#keyTop)" />
+      <path d="M -15 15 L 15 15 L 15 25 L -15 25 Z" fill="url(#keyFront)" />
+      <path d="M 15 -15 L 25 -15 L 25 15 L 15 15 Z" fill="url(#keyRight)" />
+      <!-- Bevel Highlights -->
+      <path d="M -15 -15 L 15 -15 L 14 -14 L -14 -14 Z" fill="rgba(255,255,255,0.1)" />
+      <path d="M -15 -15 L -15 15 L -14 14 L -14 -14 Z" fill="rgba(255,255,255,0.05)" />
+    </g>
+
+    <!-- Accent Keycap Definition (1x1 unit) -->
+    <g id="keycap-accent">
+      <path d="M -15 -15 L 15 -15 L 15 15 L -15 15 Z" fill="url(#keyTopAccent)" />
+      <path d="M -15 15 L 15 15 L 15 25 L -15 25 Z" fill="url(#keyFrontAccent)" />
+      <path d="M 15 -15 L 25 -15 L 25 15 L 15 15 Z" fill="url(#keyRightAccent)" />
+      <path d="M -15 -15 L 15 -15 L 14 -14 L -14 -14 Z" fill="rgba(255,255,255,0.2)" />
+      <path d="M -15 -15 L -15 15 L -14 14 L -14 -14 Z" fill="rgba(255,255,255,0.1)" />
+    </g>
+
+    <g id="keycap-esc">
+      <path d="M -15 -15 L 15 -15 L 15 15 L -15 15 Z" fill="url(#keyTopEsc)" />
+      <path d="M -15 15 L 15 15 L 15 25 L -15 25 Z" fill="url(#keyFrontEsc)" />
+      <path d="M 15 -15 L 25 -15 L 25 15 L 15 15 Z" fill="url(#keyRightEsc)" />
+      <path d="M -15 -15 L 15 -15 L 14 -14 L -14 -14 Z" fill="rgba(255,255,255,0.2)" />
+      <path d="M -15 -15 L -15 15 L -14 14 L -14 -14 Z" fill="rgba(255,255,255,0.1)" />
+    </g>
+
+    <!-- Spacebar Keycap -->
+    <g id="keycap-space">
+      <path d="M -85 -15 L 85 -15 L 85 15 L -85 15 Z" fill="url(#keyTop)" />
+      <path d="M -85 15 L 85 15 L 85 25 L -85 25 Z" fill="url(#keyFront)" />
+      <path d="M 85 -15 L 95 -15 L 95 15 L 85 15 Z" fill="url(#keyRight)" />
+      <path d="M -85 -15 L 85 -15 L 84 -14 L -84 -14 Z" fill="rgba(255,255,255,0.1)" />
+      <path d="M -85 -15 L -85 15 L -84 14 L -84 -14 Z" fill="rgba(255,255,255,0.05)" />
+    </g>
+
+    <linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0000" />
+      <stop offset="33%" stop-color="#00ff00" />
+      <stop offset="66%" stop-color="#0000ff" />
+      <stop offset="100%" stop-color="#ff00ff" />
+    </linearGradient>
+
+  </defs>
+
+  <style>
+    .stage {
+      transform-origin: 400px 300px;
+      animation: float-stage 6s ease-in-out infinite alternate;
+    }
+    .iso-scene {
+      transform-origin: 400px 300px;
+      transform: translateY(50px) rotateX(60deg) rotateZ(45deg);
+      
+    }
+
+    /* Key Press Animations */
+    .key-press-1 { animation: keydown 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+    .key-press-2 { animation: keydown 2.3s cubic-bezier(0.25, 1, 0.5, 1) infinite 0.5s; }
+    .key-press-3 { animation: keydown 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite 1s; }
+    .key-press-4 { animation: keydown 2.5s cubic-bezier(0.25, 1, 0.5, 1) infinite 1.5s; }
+    .key-press-5 { animation: keydown 2.1s cubic-bezier(0.25, 1, 0.5, 1) infinite 0.8s; }
+
+    /* RGB Wave Animation */
+    .rgb-cable {
+      stroke-dasharray: 200;
+      animation: rgb-flow 4s linear infinite;
+    }
+
+    /* Floating Keys */
+    .float-key-1 { animation: explode-key 5s ease-in-out infinite alternate; }
+    .float-key-2 { animation: explode-key 6s ease-in-out infinite alternate-reverse 1s; }
+    .float-key-3 { animation: explode-key 4.5s ease-in-out infinite alternate 2s; }
+
+    @keyframes float-stage {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-15px); }
+    }
+    @keyframes keydown {
+      0%, 100% { transform: translate(0.0px, 0.0px); }
+      10%, 20% { transform: translate(9.8px, 9.8px); }
+      30% { transform: translate(0.0px, 0.0px); }
+    }
+    @keyframes rgb-flow {
+      from { stroke-dashoffset: 400; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes explode-key {
+      0% { transform: translate(0.0px, 0.0px) translateY(0px) rotateZ(0deg); opacity: 1; }
+      100% { transform: translate(-122.5px, -122.5px) translateY(-50px) rotateZ(30deg); opacity: 0.8; }
+    }
+    @keyframes rgb-panel-shift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+  </style>
+
+  <rect width="800" height="600" fill="url(#bgGlow)" />
+
+  <g class="stage">
+    <g class="iso-scene">
+      
+      <!-- Base Keyboard Chassis Shadow -->
+      <path d="M -180 -100 L 180 -100 L 180 100 L -180 100 Z" fill="#020617" filter="url(#drop-shadow)" transform="translate(24.5px, 24.5px) scale(1.05)"/>
+      
+      <!-- RGB Underglow Plate -->
+      <path d="M -185 -105 L 185 -105 L 185 105 L -185 105 Z" fill="url(#rainbow)" filter="url(#rgb-glow)" style="animation: rgb-panel-shift 5s linear infinite" transform="translate(18.4px, 18.4px)"/>
+
+      <!-- Keyboard Chassis -->
+      <g>
+        <!-- Top Board -->
+        <path d="M -180 -100 L 180 -100 L 180 100 L -180 100 Z" fill="url(#platTop)" />
+        <!-- Front Bezel -->
+        <path d="M -180 100 L 180 100 L 180 120 L -180 120 Z" fill="url(#platFront)" />
+        <!-- Right Bezel -->
+        <path d="M 180 -100 L 200 -100 L 200 120 L 180 100 Z" fill="url(#platRight)" />
+      </g>
+
+      <!-- Cable sticking out back -->
+      <g>
+        <path d="M 0 -100 C 0 -130 50 -150 100 -120 C 150 -90 180 -180 200 -180" fill="none" stroke="#2e1065" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 0 -100 C 0 -130 50 -150 100 -120 C 150 -90 180 -180 200 -180" fill="none" class="rgb-cable" stroke="url(#rainbow)" stroke-width="3" stroke-linecap="round" filter="url(#rgb-glow)" style="animation: rgb-flow 2s linear infinite, rgb-panel-shift 5s linear infinite" />
+      </g>
+
+      <!-- Keys Grid Base Offset -->
+      <g transform="translate(-140, -60)">
+        
+        <!-- ROW 1 -->
+        <g class="key-press-1"><use href="#keycap-esc" x="0" y="0" /></g>
+        <g class="key-press-2"><use href="#keycap" x="40" y="0" /></g>
+        <g><use href="#keycap" x="80" y="0" /></g>
+        <g><use href="#keycap" x="120" y="0" /></g>
+        <g><use href="#keycap" x="160" y="0" /></g>
+        <g class="key-press-4"><use href="#keycap" x="200" y="0" /></g>
+        <g><use href="#keycap" x="240" y="0" /></g>
+        <g><use href="#keycap-accent" x="280" y="0" /></g>
+
+        <!-- ROW 2 -->
+        <g><use href="#keycap" x="10" y="40" /></g>
+        <g class="key-press-3"><use href="#keycap" x="50" y="40" /></g>
+        <g><use href="#keycap" x="90" y="40" /></g>
+        <g class="float-key-1"><use href="#keycap-accent" x="130" y="40" /></g> <!-- Floating Key -->
+        <g><use href="#keycap" x="170" y="40" /></g>
+        <g class="key-press-5"><use href="#keycap" x="210" y="40" /></g>
+        <g><use href="#keycap" x="250" y="40" /></g>
+        <g><use href="#keycap" x="290" y="40" /></g>
+
+        <!-- ROW 3 -->
+        <g class="key-press-2"><use href="#keycap-accent" x="10" y="80" /></g>
+        <g><use href="#keycap" x="50" y="80" /></g>
+        <g><use href="#keycap" x="90" y="80" /></g>
+        <g><use href="#keycap" x="130" y="80" /></g>
+        <g class="float-key-2"><use href="#keycap-esc" x="170" y="80" /></g> <!-- Floating Key -->
+        <g><use href="#keycap" x="210" y="80" /></g>
+        <g><use href="#keycap" x="250" y="80" /></g>
+        <g class="key-press-1"><use href="#keycap-accent" x="290" y="80" /></g>
+
+        <!-- ROW 4 (Bottom) -->
+        <g><use href="#keycap-accent" x="0" y="120" /></g>
+        <g><use href="#keycap-accent" x="40" y="120" /></g>
+        <!-- SPACEBAR -->
+        <g class="key-press-3" transform="translate(150, 120)"><use href="#keycap-space" x="0" y="0" /></g>
+        <g class="float-key-3"><use href="#keycap-accent" x="260" y="120" /></g> <!-- Floating Key -->
+        <g><use href="#keycap-accent" x="300" y="120" /></g>
+
+      </g>
+      
+    </g>
+  </g>
+</svg>

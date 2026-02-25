@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Tides moving in and out */
+    .tide-flow {
+      stroke-dasharray: 20 15;
+      animation: waterFlow 1.5s infinite linear;
+    }
+    .tide-high {
+      animation: tideRise 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes waterFlow {
+      to { stroke-dashoffset: -35; }
+    }
+    @keyframes tideRise {
+      0% { transform: translateY(20px); }
+      100% { transform: translateY(-30px); }
+    }
+
+    /* Underwater turbines spinning */
+    .turbine-spin {
+      transform-origin: center;
+      animation: spinProp 2s infinite linear;
+    }
+    @keyframes spinProp {
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Water swirling at turbine exhaust */
+    .whirlpool {
+      stroke-dasharray: 50 20;
+      transform-origin: center;
+      animation: swirl 2s infinite linear;
+    }
+    @keyframes swirl {
+      100% { transform: rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="650" rx="200" ry="40" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- TIDE WATER (High Side / Ocean) -->
+    <!-- Positioned behind the barrage -->
+    <g class="tide-high">
+      <polygon points="100,500 500,300 700,450 300,650" fill="#2563eb" opacity="0.5" />
+      <polygon points="100,500 500,300 700,450 300,650" fill="none" stroke="#60a5fa" stroke-width="2" />
+    </g>
+
+    <g filter="url(#shadow)">
+      
+      <!-- Barrage Wall (Concrete structure spanning the bay) -->
+      <!-- Draw as thick interlocking blocks -->
+      
+      <!-- Left Anchor (Landmass / Concrete block) -->
+      <polygon points="100,400 200,350 250,400 150,450" fill="#e2e8f0" />
+      <polygon points="150,450 250,400 250,600 150,650" fill="#cbd5e1" />
+      
+      <!-- Right Anchor -->
+      <polygon points="550,250 650,200 700,250 600,300" fill="#e2e8f0" />
+      <polygon points="600,300 700,250 700,450 600,500" fill="#94a3b8" />
+      <polygon points="550,250 600,300 600,500 550,450" fill="#cbd5e1" />
+
+      <!-- The Barrage Dam Structure across the middle -->
+      <!-- Top bridge / road -->
+      <polygon points="200,350 650,200 600,250 150,400" fill="#64748b" />
+      <!-- Dam Front Face (facing the low tide side we view) -->
+      <polygon points="150,400 600,250 600,500 150,650" fill="#94a3b8" />
+
+      <!-- Penstocks / Turbine Tunnels (Cutouts in front face) -->
+      
+      <!-- Tunnel 1 -->
+      <g transform="translate(300, 480)">
+        <polygon points="-30,30 30,-20 30,-100 -30,-50" fill="#334155" />
+        <!-- Turbine Grid/Mesh -->
+        <g stroke="#64748b" stroke-width="2">
+          <line x1="-30" y1="10" x2="30" y2="-40" />
+          <line x1="-30" y1="-10" x2="30" y2="-60" />
+          <line x1="-30" y1="-30" x2="30" y2="-80" />
+          <line x1="-10" y1="15" x2="-10" y2="-65" />
+          <line x1="10" y1="-5" x2="10" y2="-85" />
+        </g>
+        
+        <!-- Glowing turbine center -->
+        <!-- We'll draw an isometric circle (ellipse) inside -->
+        <g transform="translate(0, -35)">
+          <ellipse cx="0" cy="0" rx="15" ry="30" fill="#0f172a" />
+          <!-- Spinner -->
+          <g class="turbine-spin" style="transform-origin: 0px 0px;">
+            <line x1="0" y1="-25" x2="0" y2="25" stroke="#facc15" stroke-width="4" />
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#facc15" stroke-width="4" />
+          </g>
+          <!-- Water flow pushing out -->
+          <line x1="-40" y1="50" x2="10" y2="100" stroke="#7dd3fc" stroke-width="6" class="tide-flow" />
+          <line x1="-20" y1="70" x2="30" y2="120" stroke="#bae6fd" stroke-width="4" class="tide-flow" style="animation-delay: -0.5s;" />
+        </g>
+      </g>
+
+      <!-- Tunnel 2 -->
+      <g transform="translate(450, 430)">
+        <polygon points="-30,30 30,-20 30,-100 -30,-50" fill="#334155" />
+        <g stroke="#64748b" stroke-width="2">
+          <line x1="-30" y1="10" x2="30" y2="-40" />
+          <line x1="-30" y1="-10" x2="30" y2="-60" />
+          <line x1="-30" y1="-30" x2="30" y2="-80" />
+          <line x1="-10" y1="15" x2="-10" y2="-65" />
+          <line x1="10" y1="-5" x2="10" y2="-85" />
+        </g>
+        
+        <g transform="translate(0, -35)">
+          <ellipse cx="0" cy="0" rx="15" ry="30" fill="#0f172a" />
+          <g class="turbine-spin" style="transform-origin: 0px 0px; animation-duration: 1.5s;">
+            <line x1="0" y1="-25" x2="0" y2="25" stroke="#facc15" stroke-width="4" />
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#facc15" stroke-width="4" />
+          </g>
+          <!-- Water flow pushing out -->
+          <line x1="-40" y1="50" x2="10" y2="100" stroke="#7dd3fc" stroke-width="6" class="tide-flow" />
+          <line x1="-20" y1="70" x2="30" y2="120" stroke="#bae6fd" stroke-width="4" class="tide-flow" style="animation-delay: -0.5s;" />
+        </g>
+      </g>
+
+    </g>
+
+    <!-- ESTUARY / LOW TIDE WATER (Front) -->
+    <g>
+      <polygon points="150,650 600,500 650,550 200,700" fill="#3b82f6" opacity="0.8" />
+      <!-- Swirling pools where exhaust comes out -->
+      <ellipse cx="270" cy="620" rx="30" ry="15" fill="none" stroke="#fff" stroke-width="3" class="whirlpool" style="transform-origin: 270px 620px;" />
+      <ellipse cx="420" cy="570" rx="30" ry="15" fill="none" stroke="#fff" stroke-width="3" class="whirlpool" style="transform-origin: 420px 570px; animation-duration: 1.5s;" />
+    </g>
+
+  </g>
+</svg>

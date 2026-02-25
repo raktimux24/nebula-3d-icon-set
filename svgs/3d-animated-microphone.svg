@@ -1,0 +1,59 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .mic { animation: bob 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .wave-line { animation: flicker 0.6s infinite alternate; transform-origin: 100px 60px; }
+        .wl1 { animation-delay: 0.1s; animation-duration: 0.5s; }
+        .wl2 { animation-delay: 0.3s; animation-duration: 0.7s; }
+        .wl3 { animation-delay: 0.2s; animation-duration: 0.4s; }
+        .wl4 { animation-delay: 0.5s; animation-duration: 0.6s; }
+        .wl5 { animation-delay: 0.0s; animation-duration: 0.5s; }
+
+        @keyframes flicker {
+            0% { transform: scaleY(0.4); opacity: 0.3; }
+            100% { transform: scaleY(1.2); opacity: 0.8; }
+        }
+
+        #base-shadow { animation: shadow-bob 2.5s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-bob {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(0.9); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <g id="mic-head">
+            <rect x="75" y="40" width="50" height="70" rx="25" />
+            <path d="M 65 80 A 35 35 0 0 0 135 80" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+            <line x1="100" y1="115" x2="100" y2="140" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+            <line x1="75" y1="140" x2="125" y2="140" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+        </g>
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="45" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="mic">
+        <use href="#mic-head" transform="translate(0,10)" fill="#1E293B" color="#1E293B" />
+        <use href="#mic-head" transform="translate(0,5)" fill="#475569" color="#475569" />
+        <use href="#mic-head" fill="#94A3B8" color="#94A3B8" />
+        <use href="#mic-head" fill="url(#metal-grad)" color="url(#metal-grad)" />
+        <rect x="75" y="40" width="50" height="70" rx="25" fill="#334155" opacity="0.8" />
+        <rect x="80" y="45" width="40" height="60" rx="20" fill="#0F172A" opacity="0.6" />
+        
+        <!-- Waveform inside mic -->
+        <line class="wave-line wl1" x1="86" y1="65" x2="86" y2="85" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+        <line class="wave-line wl2" x1="93" y1="55" x2="93" y2="95" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+        <line class="wave-line wl3" x1="100" y1="50" x2="100" y2="100" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+        <line class="wave-line wl4" x1="107" y1="60" x2="107" y2="90" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+        <line class="wave-line wl5" x1="114" y1="70" x2="114" y2="80" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+</svg>

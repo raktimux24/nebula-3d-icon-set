@@ -1,0 +1,152 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="plane-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-5" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="2" dy="-5" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.6" result="highlight" />
+    </filter>
+
+    <!-- Vapor trail blur -->
+    <filter id="vapor-blur" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="fuselage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="engine-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <linearGradient id="tail-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Plane follows a precise cubic bezier curved path using animateMotion.
+      2. Scales dynamically to simulate 3D distance and banks into turns.
+      3. Vapor trail uses stroke-dashoffset matching pathLength=100 for a perfect tail.
+    */
+
+    .distance-scale {
+      animation: distScale 10s linear infinite;
+    }
+    
+    .bank-effect {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: bankRoll 10s linear infinite;
+    }
+
+    .vapor-trail {
+      stroke-dasharray: 25 100; /* 25% curve length, 100% gap */
+      animation: flyTrail 10s linear infinite;
+    }
+
+    /* Scaling distance */
+    @keyframes distScale {
+      0% { transform: scale(0.6); }
+      15% { transform: scale(1); }    /* close in foreground */
+      40% { transform: scale(0.5); }
+      60% { transform: scale(0.2); }  /* far in background */
+      85% { transform: scale(0.35); }
+      100% { transform: scale(0.6); }
+    }
+
+    @keyframes bankRoll {
+      0% { transform: rotate(0deg) skewX(0); }
+      20% { transform: rotate(20deg) skewX(-15deg); } /* Banking right */
+      45% { transform: rotate(35deg) skewX(-20deg); } /* Sharp turn */
+      65% { transform: rotate(5deg) skewX(-5deg); }   /* Leveling out */
+      85% { transform: rotate(-10deg) skewX(10deg); } /* Banking left */
+      100% { transform: rotate(0deg) skewX(0); }
+    }
+
+    /* Vapor trail offset moves forward along the 100-unit path linearly */
+    @keyframes flyTrail {
+      0% { stroke-dashoffset: 25; }
+      100% { stroke-dashoffset: -75; }
+    }
+  </style>
+
+  <!-- Sky/Background context -->
+
+  <!-- Vapor trail paths mapped exactly to airplane route via pathLength=100 -->
+  <path id="plane-path" class="vapor-trail" d="M -100 600 C 200 700, 600 500, 700 300 C 800 100, 600 -100, 300 0 C 0 100, -200 300, -100 600 Z" fill="none" stroke="#f8fafc" stroke-width="20" stroke-linecap="round" filter="url(#vapor-blur)" pathLength="100" />
+  
+  <!-- Second trail layer to give volume to the vapor -->
+  <path class="vapor-trail" d="M -100 600 C 200 700, 600 500, 700 300 C 800 100, 600 -100, 300 0 C 0 100, -200 300, -100 600 Z" transform="translate(10, 20)" fill="none" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round" filter="url(#vapor-blur)" pathLength="100" />
+
+  <!-- The Airplane -->
+  <g>
+    <!-- animateMotion precisely follows the path -->
+    <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#plane-path" />
+    </animateMotion>
+    
+    <g class="distance-scale">
+      <g class="bank-effect">
+        <!-- Center the plane art around 0,0 for perfect path coupling -->
+        <g transform="translate(-400, -400)">
+          
+          <g filter="url(#plane-3d)">
+            <!-- Left Wing (Back layer) -->
+            <path d="M 400 400 L 300 300 L 450 380 Z" fill="url(#fuselage)" />
+            <!-- Left Engine -->
+            <ellipse cx="360" cy="330" rx="20" ry="10" fill="url(#engine-grad)" transform="rotate(-15 360 330)" />
+            <ellipse cx="340" cy="325" rx="5" ry="10" fill="#0f172a" transform="rotate(-15 340 325)" />
+
+            <!-- Main Fuselage Base -->
+            <path d="M 200 400 C 200 370, 500 370, 600 400 C 500 430, 200 430, 200 400 Z" fill="url(#fuselage)" />
+            
+            <!-- Tail section -->
+            <path d="M 250 400 L 220 300 L 280 300 C 300 350, 280 400, 250 400 Z" fill="url(#tail-accent)" />
+            <path d="M 230 400 L 150 460 L 270 410 Z" fill="url(#fuselage)" />
+
+            <!-- Cockpit Windows -->
+            <path d="M 520 385 C 540 380, 560 385, 570 395 L 530 395 Z" fill="#0ea5e9" />
+            <path d="M 522 387 C 538 382, 555 387, 565 394 L 528 394 Z" fill="#ffffff" opacity="0.6" />
+
+            <!-- Passenger Windows -->
+            <g fill="#0284c7" opacity="0.8">
+              <circle cx="480" cy="395" r="3" />
+              <circle cx="460" cy="395" r="3" />
+              <circle cx="440" cy="395" r="3" />
+              <circle cx="420" cy="395" r="3" />
+              <circle cx="400" cy="395" r="3" />
+              <circle cx="380" cy="395" r="3" />
+              <circle cx="360" cy="395" r="3" />
+              <circle cx="340" cy="395" r="3" />
+              <circle cx="320" cy="395" r="3" />
+              <circle cx="300" cy="395" r="3" />
+            </g>
+            
+            <path d="M 240 405 C 300 405, 450 405, 510 405 C 500 410, 300 410, 240 405 Z" fill="url(#tail-accent)" />
+
+            <!-- Right Wing (Front layer) -->
+            <path d="M 380 400 L 280 500 L 480 410 Z" fill="url(#fuselage)" />
+            <polygon points="280,500 270,480 305,483" fill="url(#tail-accent)" />
+            <line x1="330" y1="460" x2="430" y2="415" stroke="#cbd5e1" stroke-width="2" />
+            
+            <!-- Right Engine -->
+            <ellipse cx="340" cy="460" rx="25" ry="12" fill="url(#engine-grad)" transform="rotate(-15 340 460)" />
+            <ellipse cx="315" cy="453" rx="6" ry="12" fill="#0f172a" transform="rotate(-15 315 453)" />
+            <ellipse cx="365" cy="466" rx="6" ry="12" fill="#1e293b" transform="rotate(-15 365 466)" />
+            <path d="M 340 450 L 370 410 L 380 410 Z" fill="url(#engine-grad)" />
+
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+</svg>

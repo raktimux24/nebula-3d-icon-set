@@ -1,0 +1,68 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .scanner { animation: scan-line 4s ease-in-out infinite; }
+        @keyframes scan-line {
+            0%, 10% { transform: translateY(0); opacity: 0; }
+            20% { opacity: 1; }
+            80% { transform: translateY(90px); opacity: 1; }
+            90%, 100% { transform: translateY(100px); opacity: 0; }
+        }
+
+        .bar-group { animation: pop 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes pop {
+            0%, 40%, 60%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); } /* Pop when scanner passes */
+        }
+
+        #base-shadow { animation: shadow-pop 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-pop {
+            0%, 40%, 60%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <g id="barcode-lines">
+            <rect x="40" y="60" width="10" height="80" rx="2" />
+            <rect x="55" y="60" width="4" height="80" rx="2" />
+            <rect x="65" y="60" width="15" height="80" rx="2" />
+            <rect x="86" y="60" width="6" height="80" rx="2" />
+            <rect x="98" y="60" width="12" height="80" rx="2" />
+            <rect x="116" y="60" width="4" height="80" rx="2" />
+            <rect x="126" y="60" width="14" height="80" rx="2" />
+            <rect x="146" y="60" width="8" height="80" rx="2" />
+            <rect x="160" y="60" width="4" height="80" rx="2" />
+        </g>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="65" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="bar-group">
+        <!-- 3D Barcode Extrusion (Shadows) -->
+        <use href="#barcode-lines" transform="translate(0,6)" fill="#475569" />
+        <use href="#barcode-lines" transform="translate(0,3)" fill="#64748B" />
+        
+        <!-- Front Bars -->
+        <use href="#barcode-lines" fill="#1E293B" />
+        <use href="#barcode-lines" fill="url(#metal-grad)" />
+
+        <!-- Mock Numbers below barcode -->
+        <text x="50" y="160" font-family="monospace" font-weight="bold" font-size="14" fill="#475569">0</text>
+        <text x="80" y="160" font-family="monospace" font-weight="bold" font-size="14" fill="#475569">101</text>
+        <text x="130" y="160" font-family="monospace" font-weight="bold" font-size="14" fill="#475569">203</text>
+        <text x="165" y="160" font-family="monospace" font-weight="bold" font-size="14" fill="#475569">4</text>
+    </g>
+
+    <!-- Animated Red Laser Scanner Line -->
+    <g class="scanner">
+        <rect x="20" y="55" width="160" height="4" rx="2" fill="#EF4444" />
+        <!-- Red glow under the laser -->
+        <rect x="25" y="55" width="150" height="12" rx="4" fill="#EF4444" opacity="0.3" />
+    </g>
+
+</svg>

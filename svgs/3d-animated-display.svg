@@ -1,0 +1,91 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .monitor { animation: screen-float 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes screen-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .screen-flash { animation: screen-on 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        @keyframes screen-on {
+            0%, 5% { fill: #0F172A; } /* Off */
+            10% { fill: #38BDF8; } /* Flash */
+            15%, 85% { fill: #0284C7; } /* On completely */
+            90%, 100% { fill: #0F172A; } /* Off */
+        }
+
+        .code-line { stroke-dasharray: 80; stroke-dashoffset: 80; animation: type-code 4s steps(10, end) infinite; opacity: 0; }
+        @keyframes type-code {
+            0%, 15% { stroke-dashoffset: 80; opacity: 0; }
+            30%, 80% { stroke-dashoffset: 0; opacity: 1; }
+            85%, 100% { opacity: 0; }
+        }
+        .c1 { animation-delay: 0s; }
+        .c2 { animation-delay: 0.5s; }
+        .c3 { animation-delay: 1.0s; }
+
+        #base-shadow { animation: shadow-mon 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-mon {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- Monitor Frame -->
+        <rect id="frame" x="20" y="40" width="160" height="100" rx="8" />
+        
+        <!-- Stand Base -->
+        <rect id="stand-base" x="70" y="160" width="60" height="10" rx="4" />
+        
+        <!-- Stand Neck -->
+        <rect id="stand-neck" x="90" y="140" width="20" height="20" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <linearGradient id="body-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2E8F0" />
+            <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Stand (Static or minimally animated) -->
+    <g class="monitor">
+        <!-- Neck 3D -->
+        <use href="#stand-neck" transform="translate(0,6)" fill="#64748B" />
+        <use href="#stand-neck" fill="#94A3B8" />
+        <use href="#stand-neck" fill="url(#metal-grad)" />
+
+        <!-- Base 3D -->
+        <use href="#stand-base" transform="translate(0,6)" fill="#64748B" />
+        <use href="#stand-base" transform="translate(0,3)" fill="#94A3B8" />
+        <use href="#stand-base" fill="url(#body-grad)" />
+        <use href="#stand-base" fill="url(#metal-grad)" />
+
+        <!-- Frame 3D Depth -->
+        <use href="#frame" transform="translate(0,6)" fill="#64748B" />
+        <use href="#frame" transform="translate(0,3)" fill="#94A3B8" />
+        
+        <!-- Frame Front -->
+        <use href="#frame" fill="url(#body-grad)" />
+        
+        <!-- Screen inner -->
+        <rect x="25" y="45" width="150" height="90" rx="4" class="screen-flash" />
+
+        <!-- Code Lines on screen -->
+        <line x1="35" y1="65" x2="105" y2="65" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" class="code-line c1" />
+        <line x1="35" y1="85" x2="145" y2="85" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" class="code-line c2" />
+        <line x1="35" y1="105" x2="85" y2="105" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" class="code-line c3" />
+
+        <use href="#frame" fill="url(#metal-grad)" />
+        
+        <!-- Screen glare reflection -->
+        <path d="M 25 45 L 80 45 L 40 135 L 25 135 Z" fill="#FFFFFF" opacity="0.1" />
+    </g>
+
+</svg>

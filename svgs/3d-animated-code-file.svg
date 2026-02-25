@@ -1,0 +1,74 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .doc-float { animation: float 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .code-cascade { 
+            animation: cascade 3s linear infinite; 
+            clip-path: inset(0 0 0 0); /* Keeps it inside bounding box if needed, though we use SVG clipPath */
+        }
+        @keyframes cascade {
+            0% { transform: translateY(-30px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(60px); opacity: 0; }
+        }
+
+        #base-shadow { animation: shadow-float 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-float {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <path id="doc-base" d="M 50 30 L 125 30 L 150 55 L 150 160 A 8 8 0 0 1 142 168 L 58 168 A 8 8 0 0 1 50 160 Z" />
+        <clipPath id="doc-clip">
+            <use href="#doc-base" />
+        </clipPath>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="doc-float">
+        <!-- Render Base Document, dark theme for code file -->
+        <use href="#doc-base" transform="translate(-4,6)" fill="#0F172A" />
+        <use href="#doc-base" fill="#1E293B" />
+        
+        <!-- Fold -->
+        <path d="M 125 30 L 125 55 L 150 55 Z" fill="#334155" />
+        <polyline points="125,30 125,55 150,55" fill="none" stroke="#475569" stroke-width="2" />
+
+        <!-- Cascading Code Lines -->
+        <g clip-path="url(#doc-clip)">
+            <!-- Matrix style lines -->
+            <g class="code-cascade" fill="#10B981" font-family="monospace" font-size="20" font-weight="bold" opacity="0.8">
+                <!-- Staggered positions entirely within the doc bounds (50-150 x, 30-160 y) -->
+                <!-- First col -->
+                <text x="65" y="80">&lt;</text>
+                <text x="65" y="100">/</text>
+                <text x="65" y="120">&gt;</text>
+                <!-- Second col -->
+                <text x="100" y="60">{</text>
+                <text x="100" y="80">x</text>
+                <text x="100" y="100">}</text>
+                <!-- Third col -->
+                <text x="125" y="90">[</text>
+                <text x="125" y="110">0</text>
+                <text x="125" y="130">]</text>
+            </g>
+        </g>
+        
+        <!-- Static Code Badge Outline on top -->
+        <text x="100" y="150" fill="#34D399" font-family="monospace" font-weight="bold" font-size="28" text-anchor="middle" letter-spacing="-2">&lt;/&gt;</text>
+    </g>
+
+</svg>

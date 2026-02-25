@@ -1,0 +1,217 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Disc/Platter Filter -->
+    <filter id="disc-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.5" inset="true" result="highlight" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="highlight" />
+      </feMerge>
+    </filter>
+
+    <!-- Matrix Glow Filter -->
+    <filter id="matrix-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" flood-color="#22c55e" result="blur1" />
+      <feGaussianBlur stdDeviation="8" flood-color="#4ade80" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Data Node Glow Filter -->
+    <filter id="node-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" flood-color="#0ea5e9" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="disc-grad-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <linearGradient id="disc-grad-2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="disc-top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Stack Bobbing */
+    .data-stack {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: stackFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes stackFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Matrix Rain effect */
+    .matrix-drop {
+      font-family: monospace;
+      font-weight: bold;
+      font-size: 24px;
+      fill: #22c55e;
+      opacity: 0;
+      animation: matrixFall 4s linear infinite;
+    }
+    
+    .matrix-drop.delay-1 { animation-delay: 0.5s; font-size: 20px; }
+    .matrix-drop.delay-2 { animation-delay: 1.2s; font-size: 28px; }
+    .matrix-drop.delay-3 { animation-delay: 2.1s; font-size: 18px; }
+    .matrix-drop.delay-4 { animation-delay: 2.8s; font-size: 32px; }
+    .matrix-drop.delay-5 { animation-delay: 3.5s; font-size: 22px; }
+
+    @keyframes matrixFall {
+      0% { transform: translateY(-100px); opacity: 0; }
+      10% { opacity: 0.8; }
+      50% { opacity: 1; fill: #4ade80; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(400px); opacity: 0; }
+    }
+
+    /* Data Points Sucking In */
+    .data-node {
+      animation: suckIn 3s cubic-bezier(0.5, 0, 1, 1) infinite;
+    }
+    .data-node.d1 { animation-delay: 0.2s; }
+    .data-node.d2 { animation-delay: 1.5s; }
+    .data-node.d3 { animation-delay: 2.7s; }
+
+    @keyframes suckIn {
+      0% { transform: translate(0, 0) scale(1.5); opacity: 0; }
+      15% { opacity: 1; fill: #0ea5e9; }
+      60% { transform: translate(150px, 80px) scale(0.5); opacity: 1; fill: #7dd3fc; }
+      100% { transform: translate(300px, 150px) scale(0); opacity: 0; }
+    }
+
+    .data-node-right {
+      animation: suckInRight 3s cubic-bezier(0.5, 0, 1, 1) infinite;
+    }
+    .data-node-right.dr1 { animation-delay: 0.8s; }
+    .data-node-right.dr2 { animation-delay: 2.1s; }
+
+    @keyframes suckInRight {
+      0% { transform: translate(0, 0) scale(1.5); opacity: 0; }
+      15% { opacity: 1; fill: #0ea5e9; }
+      60% { transform: translate(-150px, 80px) scale(0.5); opacity: 1; fill: #7dd3fc; }
+      100% { transform: translate(-300px, 150px) scale(0); opacity: 0; }
+    }
+
+    /* Disc Light Pulses */
+    .disc-light {
+      animation: discPulse 2s infinite;
+    }
+    .dl2 { animation-delay: 0.6s; }
+    .dl3 { animation-delay: 1.2s; }
+
+    @keyframes discPulse {
+      0%, 100% { fill: #0284c7; filter: none; }
+      50% { fill: #38bdf8; filter: url(#node-glow); }
+    }
+  </style>
+
+  <g class="data-stack">
+    
+    <!-- Matrix Code Background Rain -->
+    <g filter="url(#matrix-glow)">
+      <text x="250" y="200" class="matrix-drop">1</text>
+      <text x="320" y="150" class="matrix-drop delay-1">0</text>
+      <text x="400" y="100" class="matrix-drop delay-2">1</text>
+      <text x="480" y="220" class="matrix-drop delay-3">0</text>
+      <text x="550" y="120" class="matrix-drop delay-4">1</text>
+      <text x="350" y="180" class="matrix-drop delay-5">0</text>
+      <text x="450" y="250" class="matrix-drop delay-1">1</text>
+      <text x="500" y="140" class="matrix-drop delay-2">0</text>
+    </g>
+
+    <!-- Bottom Disc -->
+    <g transform="translate(400, 600)" filter="url(#disc-3d)">
+      <!-- Cylinder Body -->
+      <path d="M -200 0 L -200 40 A 200 60 0 0 0 200 40 L 200 0 Z" fill="url(#disc-grad-2)" />
+      <!-- Top Surface -->
+      <ellipse cx="0" cy="0" rx="200" ry="60" fill="url(#disc-top)" />
+      <!-- Activity Lights -->
+      <circle cx="-150" cy="15" r="5" fill="#0284c7" class="disc-light dl3" />
+      <circle cx="-130" cy="22" r="5" fill="#0284c7" class="disc-light dl3" />
+      <!-- Center Hole -->
+      <ellipse cx="0" cy="0" rx="30" ry="10" fill="#0f172a" />
+    </g>
+
+    <!-- Middle Disc -->
+    <g transform="translate(400, 520)" filter="url(#disc-3d)">
+      <!-- Cylinder Body -->
+      <path d="M -200 0 L -200 40 A 200 60 0 0 0 200 40 L 200 0 Z" fill="url(#disc-grad-1)" />
+      <!-- Top Surface -->
+      <ellipse cx="0" cy="0" rx="200" ry="60" fill="url(#disc-top)" />
+      <!-- Activity Lights -->
+      <circle cx="-150" cy="15" r="5" fill="#0284c7" class="disc-light dl2" />
+      <circle cx="-130" cy="22" r="5" fill="#0284c7" class="disc-light dl2" />
+      <!-- Center Hole -->
+      <ellipse cx="0" cy="0" rx="30" ry="10" fill="#0f172a" />
+    </g>
+
+    <!-- Top Disc -->
+    <g transform="translate(400, 440)" filter="url(#disc-3d)">
+      <!-- Cylinder Body -->
+      <path d="M -200 0 L -200 40 A 200 60 0 0 0 200 40 L 200 0 Z" fill="url(#disc-grad-2)" />
+      <!-- Top Surface -->
+      <ellipse cx="0" cy="0" rx="200" ry="60" fill="url(#disc-top)" />
+      <!-- Activity Lights -->
+      <circle cx="-150" cy="15" r="5" fill="#0284c7" class="disc-light" />
+      <circle cx="-130" cy="22" r="5" fill="#0284c7" class="disc-light" />
+      <!-- Center Hole -->
+      <ellipse cx="0" cy="0" rx="30" ry="10" fill="#0f172a" />
+      
+      <!-- Top Spindle Hub -->
+      <path d="M -40 -10 C -40 10, 40 10, 40 -10 L 30 -50 C 30 -60, -30 -60, -30 -50 Z" fill="#94a3b8" />
+      <ellipse cx="0" cy="-50" rx="30" ry="10" fill="#cbd5e1" />
+    </g>
+
+    <!-- Data Nodes (Files/Points) getting sucked into the stack -->
+    <g filter="url(#node-glow)">
+      <!-- Left side incoming -->
+      <g transform="translate(100, 200)">
+        <polygon points="0,-15 15,0 0,15 -15,0" fill="#0ea5e9" class="data-node d1" />
+      </g>
+      <g transform="translate(50, 300)">
+        <polygon points="0,-10 10,0 0,10 -10,0" fill="#0ea5e9" class="data-node d2" />
+      </g>
+      <g transform="translate(150, 150)">
+        <polygon points="0,-12 12,0 0,12 -12,0" fill="#0ea5e9" class="data-node d3" />
+      </g>
+
+      <!-- Right side incoming -->
+      <g transform="translate(700, 250)">
+        <polygon points="0,-12 12,0 0,12 -12,0" fill="#0ea5e9" class="data-node-right dr1" />
+      </g>
+      <g transform="translate(650, 180)">
+        <polygon points="0,-15 15,0 0,15 -15,0" fill="#0ea5e9" class="data-node-right dr2" />
+      </g>
+    </g>
+    
+    <!-- Matrix Code Foreground Rain (Overlaps the discs slightly) -->
+    <g filter="url(#matrix-glow)">
+      <text x="300" y="300" class="matrix-drop delay-3">1</text>
+      <text x="380" y="350" class="matrix-drop delay-1">0</text>
+      <text x="460" y="280" class="matrix-drop delay-4">1</text>
+      <text x="520" y="420" class="matrix-drop delay-2">0</text>
+    </g>
+
+  </g>
+</svg>

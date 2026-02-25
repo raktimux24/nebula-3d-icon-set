@@ -1,0 +1,170 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Wand 3D Filter -->
+    <filter id="wand-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-10" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.8" inset="true" result="highlight" />
+      <feDropShadow dx="-5" dy="5" stdDeviation="8" flood-color="#64748b" flood-opacity="0.5" inset="true" result="innerShadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerShadow" />
+        <feMergeNode in="highlight" />
+      </feMerge>
+    </filter>
+
+    <!-- Magic Tip Glow Filter -->
+    <filter id="magic-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" flood-color="#fbbf24" result="blur1" />
+      <feGaussianBlur stdDeviation="20" flood-color="#f59e0b" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="wand-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="tip-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Wand Sweeping Animation */
+    /* Handled by SVG animateMotion below */
+
+    /* Trailing Magic Dust Path */
+    .magic-trail {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: 
+        drawTrail 4s ease-in-out infinite,
+        fadeTrail 4s linear infinite;
+    }
+
+    @keyframes drawTrail {
+      0% { stroke-dashoffset: 1; }
+      100% { stroke-dashoffset: 0; }
+    }
+    
+    @keyframes fadeTrail {
+      0%, 5% { opacity: 0; }
+      15%, 85% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+
+    /* Tip Pulsing Orb */
+    .tip-orb {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseTip 1s infinite alternate;
+    }
+
+    @keyframes pulseTip {
+      0% { transform: scale(0.9); filter: url(#magic-glow); opacity: 0.8; }
+      100% { transform: scale(1.3); filter: url(#magic-glow); opacity: 1; }
+    }
+
+    /* Orbiting Particles around Tip */
+    .particle-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinParticles 2s linear infinite;
+    }
+
+    @keyframes spinParticles {
+      0% { transform: rotate(0deg) scale(1.1); }
+      50% { transform: rotate(180deg) scale(0.9); }
+      100% { transform: rotate(360deg) scale(1.1); }
+    }
+
+    /* Popping Magic Stars */
+    .star-pop {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: popOut 4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+    }
+    .sp1 { animation-delay: 0.8s; }
+    .sp2 { animation-delay: 1.6s; }
+    .sp3 { animation-delay: 2.4s; }
+
+    @keyframes popOut {
+      0%, 10% { transform: scale(0) rotate(0deg); opacity: 0; }
+      30% { transform: scale(1) rotate(180deg); opacity: 1; filter: url(#magic-glow); }
+      60%, 100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+  </style>
+
+  <!-- The common path that both the trail and the wand tip follow -->
+  <!-- pathLength="1" allows us to animate dashoffset from 1 to 0 perfectly without measuring path -->
+  <path id="sweep-path" d="M 300 350 C 400 150, 200 100, 300 250 C 400 400, 600 200, 650 150" fill="none" stroke="none" pathLength="1" />
+
+  <!-- Magic Trail Drawn by Wand -->
+  <!-- Coordinates match the path of the wand tip during its sweep -->
+  <g filter="url(#magic-glow)">
+    <use href="#sweep-path" class="magic-trail" stroke="#fcd34d" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <!-- Stars popping along the trail -->
+  <g fill="url(#tip-grad)">
+    <path class="star-pop sp1" d="M 360 220 Q 365 240 380 245 Q 365 250 360 270 Q 355 250 340 245 Q 355 240 360 220 Z" />
+    <path class="star-pop sp2" d="M 450 280 Q 455 300 470 305 Q 455 310 450 330 Q 445 310 430 305 Q 445 300 450 280 Z" />
+    <path class="star-pop sp3" d="M 580 180 Q 585 200 600 205 Q 585 210 580 230 Q 575 210 560 205 Q 575 200 580 180 Z" />
+  </g>
+
+  <!-- The Magic Wand / Automation Pen -->
+  <!-- The wand uses animateMotion to follow the exact same path -->
+  <g class="magic-wand-group">
+    
+    <!-- Animating the wand along the path -->
+    <!-- keySplines match CSS "ease-in-out" so wand speed perfectly syncs with drawTrail speed -->
+    <animateMotion dur="4s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0; 1" keySplines="0.42 0 0.58 1">
+      <mpath href="#sweep-path" />
+    </animateMotion>
+
+    <!-- Adjust orientation so the tip points straight forward along the path -->
+    <g transform="rotate(45)">
+      <!-- Base Wand Cylindrical Handle and Body -->
+      <g filter="url(#wand-3d)">
+        <!-- Main Metallic Shaft: Tip is at (0,0), Handle is at (-260, 260) -->
+        <path d="M -260 260 L -10 10 L 10 -10 L -240 280 Z" fill="url(#wand-body)" />
+        
+        <!-- Golden Grip Rings at the handle -->
+        <path d="M -220 220 L -240 240 L -220 260 L -200 240 Z" fill="url(#tip-grad)" />
+        <path d="M -180 180 L -200 200 L -180 220 L -160 200 Z" fill="url(#tip-grad)" />
+        
+        <!-- Rounded Pummel/Endcap -->
+        <path d="M -240 280 C -260 300, -280 280, -260 260 C -270 300, -240 310, -240 280 Z" fill="url(#tip-grad)" />
+      </g>
+
+      <!-- Magic Tip Element (The glowing core at exactly 0,0) -->
+      <g>
+        <!-- Pulsing Orb -->
+        <circle class="tip-orb" cx="0" cy="0" r="20" fill="url(#tip-grad)" />
+        
+        <!-- Orbiting Particles -->
+        <g class="particle-ring" fill="#fef3c7" filter="url(#magic-glow)">
+          <circle cx="30" cy="0" r="5" />
+          <circle cx="-30" cy="0" r="4" />
+          <circle cx="0" cy="30" r="6" />
+          <circle cx="0" cy="-30" r="3" />
+        </g>
+        
+        <!-- Secondary counter-rotating particles -->
+        <g class="particle-ring" style="animation-direction: reverse; animation-duration: 3s;" fill="#f59e0b" filter="url(#magic-glow)">
+          <circle cx="45" cy="45" r="4" />
+          <circle cx="-45" cy="-45" r="3" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

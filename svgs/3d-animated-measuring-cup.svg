@@ -1,0 +1,120 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base 3D Filter -->
+    <filter id="glass-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <!-- Drop shadow for cup -->
+      <feDropShadow dx="-5" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.2" />
+      <feDropShadow dx="3" dy="-3" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+
+    <filter id="liquid-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#3b82f6" flood-opacity="0.6" />
+    </filter>
+
+    <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="15%" stop-color="#e0f2fe" stop-opacity="0.2" />
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.7" />
+    </linearGradient>
+
+    <linearGradient id="liquid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.9"/>
+    </linearGradient>
+    
+    <!-- Dark Red plastic handle -->
+    <linearGradient id="handle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+
+    <!-- Clip path to keep liquid inside the cup bounds -->
+    <clipPath id="cup-clip">
+      <!-- Cup body minus handle/spout -->
+      <path d="M 220 200 L 580 200 L 530 650 Q 400 680 270 650 Z" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* Liquid filling and sloshing */
+    /* Liquid starts empty (low Y), rises to high Y, sloshes slightly, then drains */
+    .liquid-wave {
+      animation: fillDrain 8s ease-in-out infinite, sloshWave 2s linear infinite;
+    }
+
+    /* Stream pouring in from top */
+    .stream {
+      transform-origin: 400px 0px;
+      animation: pourStream 8s ease-in-out infinite;
+    }
+
+    @keyframes fillDrain {
+      0%, 15% { transform: translateY(680px); } /* Empty */
+      40%, 65% { transform: translateY(350px); } /* Full */
+      85%, 100% { transform: translateY(680px); } /* Drained */
+    }
+
+    /* The wave moves horizontally continuously */
+    @keyframes sloshWave {
+      0% { d: path('M -400 0 Q -300 -60 -200 0 T 0 0 T 200 0 T 400 0 T 600 0 T 800 0 L 800 800 L -400 800 Z'); }
+      25% { d: path('M -400 0 Q -350 40 -250 0 T -50 0 T 150 0 T 350 0 T 550 0 T 750 0 L 750 800 L -400 800 Z'); }
+      50% { d: path('M -400 0 Q -300 -60 -200 0 T 0 0 T 200 0 T 400 0 T 600 0 T 800 0 L 800 800 L -400 800 Z'); }
+      75% { d: path('M -400 0 Q -350 40 -250 0 T -50 0 T 150 0 T 350 0 T 550 0 T 750 0 L 750 800 L -400 800 Z'); }
+      100% { d: path('M -400 0 Q -300 -60 -200 0 T 0 0 T 200 0 T 400 0 T 600 0 T 800 0 L 800 800 L -400 800 Z'); }
+    }
+
+    @keyframes pourStream {
+      0%, 10% { transform: scaleY(0); opacity: 0; }
+      15%, 40% { transform: scaleY(1); opacity: 1; }
+      45%, 100% { transform: scaleY(0); opacity: 0; }
+    }
+  </style>
+
+  <!-- Background Handle -->
+  <g filter="url(#glass-3d)">
+    <path d="M 550 250 L 720 250 Q 750 250 750 300 L 750 550 Q 750 600 720 600 L 530 600 L 530 550 L 680 550 Q 700 550 700 530 L 700 320 Q 700 300 680 300 L 550 300 Z" fill="url(#handle-grad)" />
+  </g>
+
+  <!-- Liquid Stream (Pouring In) -->
+  <rect class="stream" x="380" y="0" width="40" height="650" fill="#60a5fa" opacity="0.8" />
+
+  <!-- Cup interior / clip mask -->
+  <g clip-path="url(#cup-clip)">
+    <!-- Sloshing Liquid Level -->
+    <!-- Starts way below cup and translates up over time -->
+    <!-- Initial shape is defined by sloshWave keyframes -->
+    <path class="liquid-wave" fill="url(#liquid-grad)" filter="url(#liquid-glow)" />
+    
+    <!-- Inside back wall of glass -->
+    <path d="M 220 200 L 580 200 L 530 650 Q 400 680 270 650 Z" fill="#ffffff" opacity="0.1" />
+  </g>
+
+  <!-- Main Glass Cup Body (Foreground) -->
+  <g filter="url(#glass-3d)">
+    <path d="M 220 200 L 580 200 L 530 650 Q 400 680 270 650 Z" fill="url(#glass-grad)" stroke="#ffffff" stroke-width="4" />
+    
+    <!-- Measuring Lines on Glass (Front) -->
+    <g fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round">
+      <path d="M 330 300 L 400 300" />
+      <path d="M 340 400 L 400 400" />
+      <path d="M 350 500 L 400 500" />
+      <path d="M 360 600 L 400 600" />
+    </g>
+    <!-- Liters/Cups Text -->
+    <text x="310" y="308" font-family="Arial" font-weight="bold" font-size="24" fill="#ef4444" text-anchor="end">4C</text>
+    <text x="320" y="408" font-family="Arial" font-weight="bold" font-size="24" fill="#ef4444" text-anchor="end">3C</text>
+    <text x="330" y="508" font-family="Arial" font-weight="bold" font-size="24" fill="#ef4444" text-anchor="end">2C</text>
+    <text x="340" y="608" font-family="Arial" font-weight="bold" font-size="24" fill="#ef4444" text-anchor="end">1C</text>
+
+    <!-- Top lip/Pour spout -->
+    <!-- Adds 3D oval to the top and spout on the left -->
+    <path d="M 220 200 Q 150 200 150 150 Q 150 170 220 180" fill="url(#glass-grad)" stroke="#ffffff" stroke-width="4" />
+    <ellipse cx="400" cy="190" rx="180" ry="25" fill="none" stroke="#ffffff" stroke-width="6" />
+    
+    <!-- Specular highlight right side -->
+    <path d="M 550 240 L 510 600" stroke="#ffffff" stroke-width="15" stroke-linecap="round" opacity="0.5" />
+  </g>
+
+</svg>

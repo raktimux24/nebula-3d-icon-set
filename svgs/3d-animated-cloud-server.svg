@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>\n
+    <!-- Premium Global Background -->
+    <radialGradient id="premiumBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    
+    <radialGradient id="centerSpotlight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.15)"/>
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+    </radialGradient>
+
+    <!-- Ultra-soft premium shadow -->
+    <filter id="premium-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="25" flood-color="#000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+    
+    <pattern id="premium-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+
+    <!-- Base Gradients -->
+    <linearGradient id="platTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="platFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="platRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <!-- Server Gradients -->
+    <linearGradient id="srvTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="srvFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="srvRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <linearGradient id="glassCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(14, 165, 233, 0.4)"/>
+      <stop offset="100%" stop-color="rgba(14, 165, 233, 0.1)"/>
+    </linearGradient>
+
+    <linearGradient id="cyanNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <!-- Enhanced Neon Glow -->
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="drop-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#000" flood-opacity="0.6" />
+    </filter>
+
+    <filter id="glass-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="glow" />
+      <feBlend in="SourceGraphic" in2="glow" mode="normal" />
+    </filter>
+  </defs>
+
+  <style>
+    .stage {
+      transform-origin: 400px 300px;
+      animation: float-stage 8s ease-in-out infinite;
+    }
+    .iso-scene {
+      transform-origin: 400px 300px;
+      transform: translateY(-50px) rotateX(60deg) rotateZ(45deg);
+      
+    }
+
+    .cloud-layer {
+      animation: float-clouds 6s ease-in-out infinite alternate;
+    }
+    .cloud-layer-2 {
+      animation: float-clouds-async 7s ease-in-out infinite alternate-reverse;
+    }
+
+    .sparkle {
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    .sparkle-slow {
+      animation: twinkle 3s ease-in-out infinite 1s;
+    }
+
+    .data-packet {
+      fill: #38bdf8;
+      filter: url(#neon-glow);
+    }
+    .db-ring {
+      stroke: #38bdf8;
+      stroke-width: 2;
+      fill: none;
+      animation: ring-pulse 3s linear infinite;
+    }
+
+    .server-light {
+      animation: blink 1s step-end infinite;
+    }
+    .server-light-fast {
+      animation: blink 0.5s step-end infinite;
+    }
+    .server-light-alt {
+      animation: blink 1.2s step-end infinite 0.3s;
+    }
+
+    @keyframes float-stage {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes float-clouds {
+      0% { transform: translate(-147.0px, -147.0px) translateY(0px); }
+      100% { transform: translate(-171.5px, -171.5px) translateY(-5px); }
+    }
+    @keyframes float-clouds-async {
+      0% { transform: translate(-73.5px, -73.5px) translateX(0px); }
+      100% { transform: translate(-91.9px, -91.9px) translateX(5px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    @keyframes ring-pulse {
+      0% { transform: translateY(0px) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-40px) scale(1.1); opacity: 0; }
+    }
+  </style>
+
+  <rect width="800" height="600" fill="url(#bgGlow)" />
+
+  <g class="stage" filter="url(#drop-shadow)">
+    <g class="iso-scene">
+      
+      <!-- Base Platform -->
+      <!-- Backing Drop Shadow -->
+      <path d="M -100 -100 L 100 -100 L 100 100 L -100 100 Z" fill="#020617" filter="url(#drop-shadow)" transform="translate(24.5px, 24.5px) scale(1.1)"/>
+      
+      <!-- Platform Geometry -->
+      <g>
+        <path d="M -150 -150 L 150 -150 L 150 150 L -150 150 Z" fill="url(#platTop)" />
+        <path d="M -150 150 L 150 150 L 150 180 L -150 180 Z" fill="url(#platFront)" />
+        <path d="M 150 -150 L 180 -150 L 180 150 L 150 150 Z" fill="url(#platRight)" />
+      </g>
+
+      <!-- Center Hex Grid -->
+      <g stroke="rgba(14, 165, 233, 0.2)" stroke-width="1.5" fill="none" opacity="0.6">
+        <path d="M-100,-50 L100,-50 M-100,0 L100,0 M-100,50 L100,50 M-50,-100 L-50,100 M0,-100 L0,100 M50,-100 L50,100" />
+      </g>
+
+      <!-- Connection Lines from Platform to Server -->
+      <path d="M -50 0 L -100 0 L -100 50" stroke="#0ea5e9" stroke-width="2" fill="none" filter="url(#neon-glow)"/>
+      <path d="M 0 50 L 0 100" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+      <path d="M 50 0 L 100 0" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="2 4" fill="none" filter="url(#neon-glow)"/>
+      <path d="M 0 -50 L 0 -100" stroke="#38bdf8" stroke-width="2" fill="none" filter="url(#neon-glow)"/>
+
+      <!-- Lower Server Rack Left -->
+      <g transform="translate(-70, -70)">
+        <path d="M -30 -30 L 30 -30 L 30 30 L -30 30 Z" fill="url(#srvTop)" />
+        <path d="M -30 30 L 30 30 L 30 70 L -30 70 Z" fill="url(#srvFront)" />
+        <path d="M 30 -30 L 70 -30 L 70 30 L 30 30 Z" fill="url(#srvRight)" />
+        
+        <!-- Rack Details -->
+        <rect x="-20" y="35" width="40" height="4" fill="#1e293b" />
+        <rect x="-20" y="45" width="40" height="4" fill="#1e293b" />
+        <rect x="-20" y="55" width="40" height="4" fill="#1e293b" />
+        
+        <circle cx="-10" cy="37" r="1.5" fill="#10b981" class="server-light" />
+        <circle cx="-5" cy="37" r="1.5" fill="#10b981" class="server-light-fast" />
+        <circle cx="-10" cy="47" r="1.5" fill="#38bdf8" class="server-light" />
+        <circle cx="-10" cy="57" r="1.5" fill="#ef4444" class="server-light-alt" />
+
+        <!-- Rack Grills on side -->
+        <path d="M 35 -20 L 65 -20 L 65 20 L 35 20 Z" fill="#334155" />
+      </g>
+
+      <!-- Lower Server Rack Right -->
+      <g transform="translate(60, 60)">
+        <path d="M -25 -25 L 25 -25 L 25 25 L -25 25 Z" fill="url(#srvTop)" />
+        <path d="M -25 25 L 25 25 L 25 65 L -25 65 Z" fill="url(#srvFront)" />
+        <path d="M 25 -25 L 65 -25 L 65 25 L 25 25 Z" fill="url(#srvRight)" />
+
+        <rect x="-15" y="30" width="30" height="3" fill="#1e293b" />
+        <rect x="-15" y="40" width="30" height="3" fill="#1e293b" />
+        <rect x="-15" y="50" width="30" height="3" fill="#1e293b" />
+
+        <circle cx="5" cy="31.5" r="1" fill="#38bdf8" class="server-light-fast" />
+        <circle cx="10" cy="31.5" r="1" fill="#10b981" class="server-light" />
+        <circle cx="5" cy="41.5" r="1" fill="#38bdf8" class="server-light" />
+      </g>
+
+      <!-- Central Main Server / Database Cylinder Base -->
+      <g transform="translate(10, -20)">
+        <!-- Stacked DB disks -->
+        <g stroke="#0f172a" stroke-width="1">
+          <ellipse cx="0" cy="0" rx="40" ry="25" fill="url(#platTop)" />
+          <path d="M -40 0 C -40 13.8 0 25 40 25 L 40 10 C 40 23.8 0 35 -40 35 Z" fill="url(#platFront)" />
+        </g>
+        <g stroke="#0f172a" stroke-width="1" transform="translate(0, -15)">
+          <ellipse cx="0" cy="0" rx="40" ry="25" fill="url(#platTop)" />
+          <path d="M -40 0 C -40 13.8 0 25 40 25 L 40 10 C 40 23.8 0 35 -40 35 Z" fill="url(#platFront)" />
+        </g>
+        <g stroke="#0f172a" stroke-width="1" transform="translate(0, -30)">
+          <ellipse cx="0" cy="0" rx="40" ry="25" fill="url(#platTop)" />
+          <path d="M -40 0 C -40 13.8 0 25 40 25 L 40 10 C 40 23.8 0 35 -40 35 Z" fill="url(#platFront)" />
+        </g>
+
+        <!-- Pulsing energy rings from Database -->
+        <ellipse cx="0" cy="-30" rx="40" ry="25" class="db-ring" />
+        <ellipse cx="0" cy="-30" rx="40" ry="25" class="db-ring" style="animation-delay: 1s;" />
+        <ellipse cx="0" cy="-30" rx="40" ry="25" class="db-ring" style="animation-delay: 2s;" />
+
+        <!-- Core Crystal -->
+        <path d="M 0 -60 L -15 -40 L 0 -15 L 15 -40 Z" fill="url(#cyanNeon)" filter="url(#neon-glow)" />
+      </g>
+
+      <!-- Cloud Layer 1 (Lower) - Uses flat SVG geometry mapped in 3D -->
+      <g class="cloud-layer-2" filter="url(#drop-shadow)">
+        <g transform="rotateZ(-45deg) scaleY(2) translate(-20, -120)">
+          <!-- Cloud base inverted to face camera -->
+          <circle cx="0" cy="0" r="45" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          <circle cx="40" cy="15" r="30" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          <circle cx="-35" cy="10" r="35" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          
+          <path d="M -40 20 L 40 20" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6" filter="url(#neon-glow)"/>
+          <circle cx="-20" cy="0" r="3" fill="#fff" class="sparkle" />
+          <circle cx="25" cy="-10" r="2" fill="#fff" class="sparkle-slow" />
+        </g>
+      </g>
+
+      <!-- Cloud Layer 2 (Upper Main) -->
+      <g class="cloud-layer" filter="url(#drop-shadow)">
+        <g transform="rotateZ(-45deg) scaleY(2) translate(0, -180)">
+          <circle cx="0" cy="-10" r="60" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          <circle cx="50" cy="20" r="45" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          <circle cx="-50" cy="15" r="50" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          <circle cx="20" cy="30" r="35" fill="url(#glassCloud)" filter="url(#glass-blur)"/>
+          
+          <!-- Cloud highlights (Enhanced) -->
+          <path d="M -50 40 Q 0 50 50 40" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none" opacity="1" filter="url(#neon-glow)"/>
+          <path d="M -20 -45 Q 0 -60 20 -40" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8" />
+
+          <!-- Network Nodes Inside Cloud -->
+          <circle cx="-30" cy="-10" r="4" fill="#38bdf8" filter="url(#neon-glow)" />
+          <circle cx="10" cy="-20" r="6" fill="#0ea5e9" filter="url(#neon-glow)" />
+          <circle cx="40" cy="5" r="5" fill="#38bdf8" filter="url(#neon-glow)" />
+          <path d="M -30 -10 L 10 -20 L 40 5" stroke="#0ea5e9" stroke-width="1.5" fill="none" opacity="0.8" stroke-dasharray="2 2" />
+        </g>
+      </g>
+
+      <!-- Falling Data Packets from Cloud -->
+      <g transform="translate(10, 0)">
+        <!-- Small animated cubes dropping -->
+        <g>
+          <path d="M -5 -30 L 0 -33 L 5 -30 L 0 -27 Z M -5 -30 L -5 -25 L 0 -22 L 0 -27 Z M 0 -27 L 0 -22 L 5 -25 L 5 -30 Z" class="data-packet" opacity="0">
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.8;1" dur="2s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="translate" values="98.0,98.0; -24.5,-24.5" dur="2s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <g>
+          <path d="M -5 -30 L 0 -33 L 5 -30 L 0 -27 Z M -5 -30 L -5 -25 L 0 -22 L 0 -27 Z M 0 -27 L 0 -22 L 5 -25 L 5 -30 Z" class="data-packet" opacity="0">
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.8;1" dur="2.5s" begin="0.8s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="translate" values="82.5,142.5; -52.2,7.8" dur="2.5s" begin="0.8s" repeatCount="indefinite" />
+          </path>
+        </g>
+      </g>
+      
+    </g>
+  </g>
+</svg>

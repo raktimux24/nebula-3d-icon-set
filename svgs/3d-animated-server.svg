@@ -1,0 +1,119 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .server-rack { animation: gentle-tilt 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes gentle-tilt {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .data-stream { stroke-dasharray: 6 12; stroke-dashoffset: 0; animation: stream 1s linear infinite; }
+        @keyframes stream {
+            100% { stroke-dashoffset: -18; }
+        }
+
+        .blinker { animation: fast-blink 0.5s steps(2, start) infinite; transform-origin: center; }
+        @keyframes fast-blink {
+            0% { fill: #4ADE80; opacity: 1; }
+            50% { fill: #22C55E; opacity: 0.5; }
+        }
+        .b1 { animation-duration: 0.3s; }
+        .b2 { animation-duration: 0.7s; }
+        .b3 { animation-duration: 0.5s; }
+        .b4 { animation-duration: 0.9s; }
+
+        #base-shadow { animation: shadow-rack 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-rack {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- Server Chassis -->
+        <rect id="chassis" x="50" y="30" width="100" height="140" rx="8" />
+        
+        <!-- Individual Blade/Unit -->
+        <rect id="blade" x="55" y="0" width="90" height="25" rx="4" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+
+        <linearGradient id="chassis-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#475569" />
+            <stop offset="100%" stop-color="#1E293B" />
+        </linearGradient>
+
+        <linearGradient id="blade-grad" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#94A3B8" />
+            <stop offset="50%" stop-color="#CBD5E1" />
+            <stop offset="100%" stop-color="#64748B" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="server-rack">
+        <!-- Chassis 3D Extrusion -->
+        <use href="#chassis" transform="translate(0,6)" fill="#0F172A" />
+        <use href="#chassis" transform="translate(0,3)" fill="#1E293B" />
+        
+        <!-- Chassis Front -->
+        <use href="#chassis" fill="url(#chassis-grad)" />
+        
+        <!-- Vents -->
+        <rect x="65" y="160" width="70" height="4" rx="2" fill="#0F172A" />
+
+        <!-- Top Blade -->
+        <g transform="translate(0, 40)">
+            <use href="#blade" transform="translate(0,3)" fill="#475569" />
+            <use href="#blade" fill="url(#blade-grad)" />
+            <use href="#blade" fill="url(#metal-grad)" />
+            
+            <circle cx="130" cy="12.5" r="4" class="blinker b1" />
+            <circle cx="115" cy="12.5" r="4" fill="#EF4444" /> <!-- Error light off/red -->
+            <rect x="65" y="10" width="30" height="5" rx="2" fill="#0F172A" />
+            <line x1="65" y1="12.5" x2="95" y2="12.5" stroke="#3B82F6" stroke-width="2" class="data-stream" />
+        </g>
+
+        <!-- Middle Blade 1 -->
+        <g transform="translate(0, 70)">
+            <use href="#blade" transform="translate(0,3)" fill="#475569" />
+            <use href="#blade" fill="url(#blade-grad)" />
+            <use href="#blade" fill="url(#metal-grad)" />
+            
+            <circle cx="130" cy="12.5" r="4" class="blinker b2" />
+            <circle cx="115" cy="12.5" r="4" class="blinker b3" />
+            <rect x="65" y="10" width="30" height="5" rx="2" fill="#0F172A" />
+            <line x1="65" y1="12.5" x2="95" y2="12.5" stroke="#3B82F6" stroke-width="2" class="data-stream" />
+        </g>
+
+        <!-- Middle Blade 2 -->
+        <g transform="translate(0, 100)">
+            <use href="#blade" transform="translate(0,3)" fill="#475569" />
+            <use href="#blade" fill="url(#blade-grad)" />
+            <use href="#blade" fill="url(#metal-grad)" />
+            
+            <circle cx="130" cy="12.5" r="4" class="blinker b4" />
+            <circle cx="115" cy="12.5" r="4" fill="#64748B" /> <!-- Off -->
+            <rect x="65" y="10" width="30" height="5" rx="2" fill="#0F172A" />
+            <line x1="65" y1="12.5" x2="95" y2="12.5" stroke="#3B82F6" stroke-width="2" class="data-stream" />
+        </g>
+
+        <!-- Bottom Blade -->
+        <g transform="translate(0, 130)">
+            <use href="#blade" transform="translate(0,3)" fill="#475569" />
+            <use href="#blade" fill="url(#blade-grad)" />
+            <use href="#blade" fill="url(#metal-grad)" />
+            
+            <circle cx="130" cy="12.5" r="4" class="blinker b1" />
+            <circle cx="115" cy="12.5" r="4" fill="#64748B" /> <!-- Off -->
+            <!-- Power cord or connection -->
+            <rect x="65" y="10" width="10" height="5" rx="2" fill="#F59E0B" />
+        </g>
+        
+        <use href="#chassis" fill="url(#metal-grad)" />
+    </g>
+
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(60px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Arm lifting animation */
+    .arm-assembly {
+      transform-origin: 250px 500px;
+      animation: armLift 4s infinite ease-in-out alternate;
+    }
+    @keyframes armLift {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-25deg); }
+    }
+
+    /* Piston extension */
+    .piston-rod {
+      animation: pistonExtend 4s infinite ease-in-out alternate;
+    }
+    @keyframes pistonExtend {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(30px); }
+    }
+
+    /* Finger flexing */
+    .finger { animation: flexFinger 4s infinite ease-in-out alternate; }
+    .f1 { animation-delay: 0s; }
+    .f2 { animation-delay: 0.1s; }
+    .f3 { animation-delay: 0.2s; }
+    
+    @keyframes flexFinger {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-30deg); }
+    }
+
+    /* Hydraulic fluid pulsing */
+    .fluid {
+      animation: fluidPulse 1s infinite linear;
+      stroke-dasharray: 10 10;
+    }
+    @keyframes fluidPulse {
+      to { stroke-dashoffset: -20; }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="550" rx="150" ry="40" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Heavy block being lifted -->
+    <!-- Moves with the arm via a matching translate/rotate, or we just put it in the same group -->
+    <g class="arm-assembly" filter="url(#shadow)">
+      
+      <!-- The Heavy Object -->
+      <!-- Placed at the end of the hand -->
+      <g transform="translate(620, 380)">
+        <polygon points="0,0 40,-20 80,0 40,20" fill="#e2e8f0" />
+        <polygon points="0,0 40,20 40,60 0,40" fill="#cbd5e1" />
+        <polygon points="80,0 40,20 40,60 80,40" fill="#94a3b8" />
+        <!-- Hazard stripes -->
+        <polygon points="10,5 30,15 30,25 10,15" fill="#facc15" />
+        <polygon points="50,15 70,5 70,15 50,25" fill="#facc15" />
+      </g>
+
+      <!-- Mechanical Arm Structure -->
+      
+      <!-- Upper Arm Base (Elbow area) -->
+      <circle cx="250" cy="500" r="40" fill="#475569" stroke="#94a3b8" stroke-width="4" />
+      <circle cx="250" cy="500" r="20" fill="#e2e8f0" />
+      
+      <!-- Forearm casing -->
+      <!-- Hand is situated around 550, 400 -->
+      <path d="M 270,470 L 500,370 L 520,410 L 290,530 Z" fill="#64748b" stroke="#334155" stroke-width="2"/>
+      <path d="M 270,470 L 500,370 L 480,350 L 250,450 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      
+      <!-- Hydraulic Tube (transparent with pulsing fluid) -->
+      <path d="M 250,460 Q 380,450 500,400" fill="none" stroke="#bae6fd" stroke-width="6" opacity="0.8"/>
+      <path d="M 250,460 Q 380,450 500,400" fill="none" stroke="#38bdf8" stroke-width="2" class="fluid" />
+      
+      <!-- Lower Hydraulic Piston -->
+      <g transform="translate(280, 520) rotate(-23)">
+        <!-- Cylinder -->
+        <rect x="0" y="-10" width="100" height="20" fill="#475569" rx="5" />
+        <!-- Piston Rod (extends) -->
+        <g class="piston-rod">
+          <rect x="80" y="-5" width="80" height="10" fill="#cbd5e1" />
+          <!-- Mount point to forearm -->
+          <circle cx="160" cy="0" r="8" fill="#e2e8f0" />
+        </g>
+      </g>
+
+      <!-- Inner Human Arm (visible inside frame) -->
+      <path d="M 260,490 L 480,390" stroke="#fca5a5" stroke-width="20" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Wrist Joint -->
+      <circle cx="530" cy="390" r="25" fill="#475569" />
+      <circle cx="530" cy="390" r="10" fill="#e2e8f0" />
+
+      <!-- Human Hand -->
+      <g opacity="0.6">
+        <path d="M 530,390 L 580,370 L 590,390 L 540,410 Z" fill="#fca5a5" />
+      </g>
+
+      <!-- Mechanical Hand/Fingers gripping object -->
+      <g transform="translate(530, 390)">
+        <!-- Palm plate -->
+        <polygon points="0,-15 40,-30 50,-10 10,10" fill="#94a3b8" />
+        
+        <!-- Fingers wrap around the block at (620,380) -->
+        <!-- Finger 1 (Index) -->
+        <g transform="translate(45, -25)" class="finger f1" transform-origin="0 0">
+          <rect x="0" y="-5" width="25" height="10" fill="#64748b" rx="2" transform="rotate(-20)" />
+          <rect x="23" y="-13" width="20" height="8" fill="#475569" rx="2" transform="rotate(20)" />
+        </g>
+        <!-- Finger 2 (Middle) -->
+        <g transform="translate(40, -15)" class="finger f2" transform-origin="0 0">
+          <rect x="0" y="-5" width="25" height="10" fill="#64748b" rx="2" transform="rotate(-15)" />
+          <rect x="24" y="-11" width="20" height="8" fill="#475569" rx="2" transform="rotate(30)" />
+        </g>
+        <!-- Finger 3 (Ring/Thumb wrapper) -->
+        <g transform="translate(35, -5)" class="finger f3" transform-origin="0 0">
+          <rect x="0" y="-5" width="20" height="10" fill="#64748b" rx="2" transform="rotate(-10)" />
+          <rect x="19" y="-8" width="15" height="8" fill="#475569" rx="2" transform="rotate(40)" />
+        </g>
+      </g>
+
+    </g>
+  </g>
+</svg>

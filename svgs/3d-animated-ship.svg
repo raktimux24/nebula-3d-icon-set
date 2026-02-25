@@ -1,0 +1,270 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="ship-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="10" stdDeviation="5" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="2" dy="-5" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+    
+    <!-- Water shadow filter -->
+    <filter id="water-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#1d4ed8" flood-opacity="0.5" />
+    </filter>
+
+    <filter id="smoke-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="hull-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="water-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <linearGradient id="deck-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    
+    <linearGradient id="stack-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+
+    <linearGradient id="window-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Ship rocks gently (tilt) and bobs (translate Y) on the waves.
+      2. Ocean waves scroll continuously leftward.
+      3. White wake trail expands and fades behind the hull.
+      4. Smokestack puffs rise and fade.
+    */
+
+    /* Rocking ship */
+    .ship-body {
+      transform-origin: 400px 550px; /* Pivot around waterline center */
+      animation: rockShip 6s ease-in-out infinite;
+    }
+
+    /* Wave scrolling */
+    .ocean-layer-1 {
+      animation: waveScroll 4s linear infinite;
+    }
+    .ocean-layer-2 {
+      animation: waveScroll 6s linear infinite reverse;
+    }
+
+    /* Smoke puffs */
+    .smoke-puff {
+      animation: riseSmoke 4s ease-out infinite;
+      transform-origin: 220px 250px;
+    }
+    .smoke-puff-2 {
+      animation: riseSmoke 4s ease-out 1.3s infinite;
+      transform-origin: 220px 250px;
+    }
+    .smoke-puff-3 {
+      animation: riseSmoke 4s ease-out 2.6s infinite;
+      transform-origin: 220px 250px;
+    }
+
+    /* Wake Foam Trail */
+    .wake-trail {
+      animation: wakeFlow 2s linear infinite;
+    }
+
+    @keyframes rockShip {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(2deg); } /* Up and nose drops slightly */
+      50% { transform: translateY(5px) rotate(0deg); } /* Down in a trough */
+      75% { transform: translateY(-5px) rotate(-2deg); } /* Up and nose rises slightly */
+    }
+
+    @keyframes waveScroll {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-400px); } /* Loop point (pattern is 400px wide) */
+    }
+
+    @keyframes riseSmoke {
+      0% { transform: scale(0.2) translateY(0px) translateX(0px); opacity: 0; }
+      10% { transform: scale(0.5) translateY(-20px) translateX(-5px); opacity: 0.8; }
+      60% { transform: scale(1.5) translateY(-100px) translateX(-30px); opacity: 0.4; }
+      100% { transform: scale(2.5) translateY(-150px) translateX(-60px); opacity: 0; }
+    }
+
+    @keyframes wakeFlow {
+      0% { transform: translateX(0px) scaleX(1); opacity: 0.8; }
+      100% { transform: translateX(-150px) scaleX(1.2); opacity: 0; }
+    }
+  </style>
+
+  <!-- Background Sky / Atmosphere context (Optional) -->
+
+  <!-- Back Wave Layer -->
+  <g class="ocean-layer-2" filter="url(#water-shadow)" opacity="0.6">
+    <!-- A repeating sine-wave pattern -->
+    <path d="M 0 530 
+             q 100 -20, 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 
+             L 1200 800 L 0 800 Z" fill="#1d4ed8" />
+  </g>
+
+  <!-- The Ship -->
+  <g class="ship-body">
+    
+    <!-- Smoke from stack -->
+    <g filter="url(#smoke-blur)" opacity="0.8">
+      <circle cx="220" cy="240" r="25" fill="#94a3b8" class="smoke-puff" />
+      <circle cx="220" cy="240" r="25" fill="#cbd5e1" class="smoke-puff-2" />
+      <circle cx="220" cy="240" r="25" fill="#e2e8f0" class="smoke-puff-3" />
+    </g>
+
+    <!-- 3D Ship Structure -->
+    <g filter="url(#ship-3d)">
+      
+      <!-- Wake Trail (Behind hull, attaches to stern) -->
+      <!-- The stern is around X: 150 -->
+      <g stroke="#ffffff" stroke-width="8" stroke-linecap="round" filter="url(#smoke-blur)">
+        <path d="M 150 560 L -100 580" class="wake-trail" />
+        <path d="M 150 560 L -100 580" class="wake-trail" style="animation-delay: -1s" />
+      </g>
+      <g stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" filter="url(#smoke-blur)">
+        <path d="M 180 570 L -50 590" class="wake-trail" style="animation-duration: 2.5s" />
+      </g>
+
+      <!-- Hull (Lower main body) -->
+      <!-- Stern at left (100), Bow at right (700) -->
+      <path d="M 100 400 L 600 400 C 650 400, 700 450, 750 500 C 700 550, 400 550, 150 550 C 130 550, 100 450, 100 400 Z" fill="url(#hull-grad)" />
+      
+      <!-- Blue waterline stripe -->
+      <path d="M 140 540 C 300 540, 650 540, 720 480 C 700 485, 300 545, 140 545 Z" fill="#0284c7" />
+
+      <!-- Level 1 Superstructure (Decks) -->
+      <path d="M 120 400 L 120 350 L 580 350 C 620 350, 650 380, 680 400 Z" fill="url(#hull-grad)" />
+      
+      <!-- Level 2 Superstructure -->
+      <path d="M 150 350 L 150 300 L 530 300 C 560 300, 580 330, 600 350 Z" fill="url(#hull-grad)" />
+
+      <!-- Level 3 Superstructure (Bridge/Top Deck) -->
+      <path d="M 180 300 L 180 250 L 450 250 C 480 250, 500 280, 520 300 Z" fill="url(#hull-grad)" />
+
+      <!-- Deck Details & Overhangs (Shadows/Lines) -->
+      <line x1="120" y1="400" x2="680" y2="400" stroke="#cbd5e1" stroke-width="4" />
+      <line x1="150" y1="350" x2="600" y2="350" stroke="#cbd5e1" stroke-width="4" />
+      <line x1="180" y1="300" x2="520" y2="300" stroke="#cbd5e1" stroke-width="4" />
+      
+      <line x1="100" y1="400" x2="150" y2="550" stroke="#94a3b8" stroke-width="2" /> <!-- Stern edge -->
+      <line x1="600" y1="400" x2="750" y2="500" stroke="#f1f5f9" stroke-width="8" opacity="0.6" /> <!-- Bow hull contour -->
+
+      <!-- Smokestack / Funnel -->
+      <path d="M 230 250 L 210 160 C 230 150, 260 150, 280 160 L 260 250 Z" fill="url(#stack-grad)" />
+      <!-- Black top on stack -->
+      <path d="M 215 180 L 210 160 C 230 150, 260 150, 280 160 L 275 180 Z" fill="#1e293b" />
+      <path d="M 220 180 L 270 180" stroke="#1e293b" stroke-width="4" />
+
+      <!-- Radar / Mast antenna -->
+      <line x1="400" y1="250" x2="400" y2="150" stroke="url(#metal-grad)" stroke-width="6" />
+      <!-- Spinning radar dish -->
+      <ellipse cx="400" cy="150" rx="30" ry="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" from="0 400 150" to="360 400 150" dur="2s" repeatCount="indefinite" />
+      </ellipse>
+      <line x1="400" y1="180" x2="450" y2="140" stroke="#cbd5e1" stroke-width="2" />
+
+      <!-- Windows (Level 1) -->
+      <g fill="url(#window-grad)">
+        <rect x="150" y="370" width="15" height="15" rx="3" />
+        <rect x="180" y="370" width="15" height="15" rx="3" />
+        <rect x="210" y="370" width="15" height="15" rx="3" />
+        <rect x="240" y="370" width="15" height="15" rx="3" />
+        <rect x="270" y="370" width="15" height="15" rx="3" />
+        <rect x="300" y="370" width="15" height="15" rx="3" />
+        <rect x="330" y="370" width="15" height="15" rx="3" />
+        <rect x="360" y="370" width="15" height="15" rx="3" />
+        <rect x="390" y="370" width="15" height="15" rx="3" />
+        <rect x="420" y="370" width="15" height="15" rx="3" />
+        <rect x="450" y="370" width="15" height="15" rx="3" />
+        <rect x="480" y="370" width="15" height="15" rx="3" />
+        <rect x="510" y="370" width="15" height="15" rx="3" />
+        <rect x="540" y="370" width="15" height="15" rx="3" />
+        <rect x="570" y="370" width="15" height="15" rx="3" />
+        <!-- Porthole windows along hull -->
+        <circle cx="200" cy="450" r="8" />
+        <circle cx="250" cy="450" r="8" />
+        <circle cx="300" cy="450" r="8" />
+        <circle cx="350" cy="450" r="8" />
+        <circle cx="400" cy="450" r="8" />
+        <circle cx="450" cy="450" r="8" />
+        <circle cx="500" cy="450" r="8" />
+        <circle cx="550" cy="450" r="8" />
+        <circle cx="600" cy="450" r="8" />
+      </g>
+
+      <!-- Windows (Level 2) -->
+      <g fill="url(#window-grad)">
+        <rect x="180" y="315" width="20" height="15" rx="3" />
+        <rect x="220" y="315" width="20" height="15" rx="3" />
+        <rect x="260" y="315" width="20" height="15" rx="3" />
+        <rect x="300" y="315" width="20" height="15" rx="3" />
+        <rect x="340" y="315" width="20" height="15" rx="3" />
+        <rect x="380" y="315" width="20" height="15" rx="3" />
+        <rect x="420" y="315" width="20" height="15" rx="3" />
+        <rect x="460" y="315" width="20" height="15" rx="3" />
+        <rect x="500" y="315" width="20" height="15" rx="3" />
+        <rect x="540" y="315" width="20" height="15" rx="3" />
+      </g>
+
+      <!-- Windows (Level 3 - Bridge) -->
+      <g fill="url(#window-grad)">
+        <!-- Continuous glass front for bridge -->
+        <path d="M 400 265 L 480 265 L 500 290 L 400 290 Z" />
+        <!-- Side windows -->
+        <rect x="210" y="265" width="30" height="20" rx="4" />
+        <rect x="260" y="265" width="30" height="20" rx="4" />
+        <rect x="310" y="265" width="30" height="20" rx="4" />
+        <rect x="360" y="265" width="30" height="20" rx="4" />
+      </g>
+      
+      <!-- Bridge highlights -->
+      <path d="M 405 270 L 475 270 L 485 285 L 405 285 Z" fill="#ffffff" opacity="0.3" />
+
+      <!-- Anchor outline -->
+      <path d="M 680 430 Q 690 430, 690 440 L 690 460 Q 660 460, 680 480 M 690 460 Q 720 460, 700 480 M 670 450 L 710 450 M 690 430 A 5 5 0 1 1 689 430" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+
+      <!-- Balcony/Railing details -->
+      <line x1="120" y1="385" x2="630" y2="385" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4" opacity="0.5" />
+      <line x1="150" y1="335" x2="570" y2="335" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4" opacity="0.5" />
+    </g>
+
+  </g> <!-- End Ship Body -->
+
+  <!-- Front Wave Layer (Covers hull waterline) -->
+  <g class="ocean-layer-1" filter="url(#water-shadow)">
+    <!-- A repeating sine-wave pattern covering the bottom -->
+    <path d="M 0 550 
+             q 100 -30, 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 
+             L 1200 800 L 0 800 Z" fill="url(#water-grad)" />
+    <!-- Whitecap highlight on wave edges -->
+    <path d="M 0 545 
+             q 100 -30, 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0" fill="none" stroke="#93c5fd" stroke-width="6" opacity="0.8" />
+  </g>
+  
+  <g class="ocean-layer-1" style="animation-delay: -2s; animation-duration: 5s">
+    <!-- Extra foreground waves -->
+    <path d="M -100 620 
+             q 120 -40, 240 0 t 240 0 t 240 0 t 240 0 t 240 0 
+             L 1100 800 L -100 800 Z" fill="#1e3a8a" opacity="0.8" />
+  </g>
+
+</svg>

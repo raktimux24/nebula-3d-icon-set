@@ -1,0 +1,178 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Terrain Filter -->
+    <filter id="terrain-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#000000" flood-opacity="0.3" result="shadow" />
+      <feDropShadow dx="5" dy="-10" stdDeviation="15" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="highlight" />
+      </feMerge>
+    </filter>
+
+    <!-- Glowing Ball Filter -->
+    <filter id="ball-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="-2" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.5" result="shadow" />
+      <feGaussianBlur stdDeviation="8" flood-color="#f59e0b" result="glow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Low Minimum Ripple Filter -->
+    <filter id="pulse-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="terrain-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="40%" stop-color="#60a5fa" />
+      <stop offset="70%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <linearGradient id="ball-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Grid Pattern overlay -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.2" />
+    </pattern>
+  </defs>
+
+  <style>
+    /* Gradient Descent Animation Path */
+    .learning-ball {
+      /* Uses SVG animateMotion for exact curve tracking */
+    }
+
+    @keyframes hideReturn {
+      0%, 80% { opacity: 1; transform: scale(1); } /* Visible during descent */
+      85% { opacity: 0; transform: scale(0); } /* Quickly scale down and fade out at bottom */
+      95%, 100% { opacity: 0; transform: scale(0); } /* Stay hidden on the way back up */
+    }
+
+    /* Overshoot and settle scaling */
+    .ball-scale {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: ballSettle 6s ease-in-out infinite;
+    }
+
+    @keyframes ballSettle {
+      0% { transform: scale(0.6); }   /* High up (small) */
+      30% { transform: scale(1.1); }  /* Fast moving down */
+      50% { transform: scale(1.4); }  /* Bottom of valley */
+      65% { transform: scale(1.2); }  /* Overshoot up side */
+      80% { transform: scale(1.4); }  /* Settled in minimum */
+      100% { transform: scale(0.6); } /* Loop reset */
+    }
+
+    /* Success glow at the global minimum */
+    .minimum-glow {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: minimumPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes minimumPulse {
+      0%, 75% { transform: scale(0); opacity: 0; }
+      80% { transform: scale(1); opacity: 0.8; }
+      90% { transform: scale(1.5); opacity: 0; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Data Points/Particles along the path */
+    .particle {
+      animation: floatPart 4s infinite alternate;
+    }
+    .particle:nth-child(even) { animation-direction: alternate-reverse; animation-delay: 1s; }
+
+    @keyframes floatPart {
+      0% { transform: translateY(-10px); }
+      100% { transform: translateY(10px); }
+    }
+  </style>
+
+  <!-- Ground Plane Context -->
+
+  <!-- 3D Landscape Terrain (Gradient Surface) -->
+  <g filter="url(#terrain-3d)">
+    <!-- Main block representing the loss function surface -->
+    <path d="M 100 250 
+             C 250 150, 400 350, 500 250 
+             C 600 150, 750 200, 750 350 
+             C 700 700, 400 750, 350 650 
+             C 200 800, 50 500, 100 250 Z" 
+          fill="url(#terrain-grad)" />
+    
+    <!-- Coordinate Grid Mapping on Surface -->
+    <!-- Clip the grid to the terrain shape -->
+    <clipPath id="terrain-clip">
+      <path d="M 100 250 C 250 150, 400 350, 500 250 C 600 150, 750 200, 750 350 C 700 700, 400 750, 350 650 C 200 800, 50 500, 100 250 Z" />
+    </clipPath>
+    <rect x="0" y="0" width="800" height="800" fill="url(#grid)" clip-path="url(#terrain-clip)" />
+
+    <!-- Topographic contour lines simulating local minima and maxima -->
+    <path d="M 120 280 C 200 200, 300 300, 350 270" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.3" />
+    <path d="M 160 320 C 250 270, 350 380, 420 330" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.3" />
+    <path d="M 520 280 C 600 220, 680 260, 720 310" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.3" />
+    
+    <!-- The Global Minimum Target Basin (Bottom Left Center) -->
+    <ellipse cx="320" cy="580" rx="80" ry="40" fill="#1e3a8a" opacity="0.5" />
+    <ellipse cx="320" cy="585" rx="50" ry="25" fill="#0f172a" opacity="0.7" />
+    
+    <!-- Success Ripple at the minimum point -->
+    <ellipse cx="320" cy="585" rx="50" ry="25" fill="none" stroke="#fef08a" stroke-width="4" class="minimum-glow" filter="url(#pulse-glow)" />
+  </g>
+
+  <!-- Topographic Nodes / Data points scattering -->
+  <g fill="#93c5fd" opacity="0.8">
+    <circle cx="150" cy="200" r="4" class="particle" />
+    <circle cx="200" cy="350" r="5" class="particle" />
+    <circle cx="450" cy="220" r="4" class="particle" />
+    <circle cx="550" cy="400" r="5" class="particle" />
+    <circle cx="680" cy="280" r="6" class="particle" />
+    <circle cx="200" cy="550" r="3" class="particle" />
+    <circle cx="480" cy="680" r="5" class="particle" />
+  </g>
+
+  <!-- The Learning Ball Path (Invisible) -->
+  <!-- Starts high right, winds through local minimum, settles in global minimum -->
+  <!-- 0s: start, 3s: middle, 5s: bottom, 6s: settle -->
+  <path id="descent-path" d="M 680 200 C 600 300, 500 280, 450 350 C 400 420, 450 480, 380 500 C 310 520, 200 500, 240 580 C 280 660, 350 580, 320 580 Z" fill="none" stroke="none" />
+
+  <!-- The Gradient Descent Ball -->
+  <g class="learning-ball">
+    <animateMotion dur="6s" repeatCount="indefinite" rotate="0">
+      <mpath href="#descent-path" />
+    </animateMotion>
+    
+    <!-- Scaling wrapper to simulate 3D depth and bouncing -->
+    <g class="ball-scale">
+      <!-- Opacity wrapper to handle visibility -->
+      <g style="animation: hideReturn 6s infinite;">
+        <!-- Centered perfectly on the path -->
+        <g transform="translate(-30, -30)">
+          <circle cx="30" cy="30" r="25" fill="url(#ball-grad)" filter="url(#ball-glow)" />
+          <ellipse cx="25" cy="20" rx="10" ry="6" fill="#ffffff" opacity="0.6" transform="rotate(-20 25 20)" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Trajectory Trail (Dotted line showing the path it takes) -->
+  <path d="M 680 200 C 600 300, 500 280, 450 350 C 400 420, 450 480, 380 500 C 310 520, 200 500, 240 580 C 280 660, 350 580, 320 580" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 15" stroke-linecap="round" opacity="0.6" />
+
+</svg>

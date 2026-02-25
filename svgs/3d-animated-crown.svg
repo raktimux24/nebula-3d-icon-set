@@ -1,0 +1,86 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .crown { animation: float-bob 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .jewel { animation: jewel-twinkle 2s ease-in-out infinite; transform-origin: center; opacity: 0.8; }
+        @keyframes jewel-twinkle {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 0px rgba(255,255,255,0)); transform: scale(1); }
+            50% { filter: brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,0.8)); transform: scale(1.1); }
+        }
+        .j1 { animation-delay: 0s; }
+        .j2 { animation-delay: 0.6s; }
+        .j3 { animation-delay: 1.2s; }
+        .j4 { animation-delay: 0.3s; }
+        .j5 { animation-delay: 0.9s; }
+
+        #base-shadow { animation: shadow-float 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-float {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.9); opacity: 0.3; }
+        }
+    </style>
+    <defs>
+        <!-- The Crown Silhouette -->
+        <path id="crown-base" d="M 40 70 L 60 140 L 140 140 L 160 70 L 130 90 L 100 50 L 70 90 Z" />
+        
+        <!-- The plush inner cap -->
+        <path id="cap" d="M 60 140 Q 100 100 140 140 Z" />
+
+        <linearGradient id="gold-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="40%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#1E293B" stop-opacity="0.6" />
+        </linearGradient>
+
+        <circle id="gem" cx="0" cy="0" r="5" />
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="crown">
+        <!-- Back edge of the crown (Extrusion) -->
+        <use href="#crown-base" transform="translate(0,6)" fill="#78350F" />
+        <use href="#crown-base" transform="translate(0,3)" fill="#B45309" />
+        
+        <!-- Red Velvet Cap inside -->
+        <use href="#cap" fill="#9F1239" />
+        <use href="#cap" fill="#E11D48" transform="translate(0,4)" opacity="0.6" />
+
+        <!-- Front Gold Base -->
+        <use href="#crown-base" fill="url(#gold-grad)" />
+        
+        <!-- 3D Detailing/Facets -->
+        <path d="M 40 70 L 60 140 L 70 90 Z" fill="#FDE047" opacity="0.4" />
+        <path d="M 160 70 L 140 140 L 130 90 Z" fill="#78350F" opacity="0.4" />
+        <path d="M 100 50 L 60 140 L 140 140 Z" fill="#F59E0B" opacity="0.2" />
+
+        <!-- Bottom Rim -->
+        <rect x="55" y="130" width="90" height="15" rx="4" fill="#B45309" />
+        <rect x="55" y="128" width="90" height="10" rx="4" fill="#FEF08A" />
+
+        <use href="#crown-base" fill="url(#metal-grad)" />
+
+        <!-- Jewels -->
+        <use href="#gem" x="40" y="70" fill="#38BDF8" class="jewel j1" />
+        <use href="#gem" x="70" y="90" fill="#10B981" class="jewel j2" />
+        <use href="#gem" x="100" y="50" fill="#F43F5E" class="jewel j3" r="8" />
+        <use href="#gem" x="130" y="90" fill="#A78BFA" class="jewel j4" />
+        <use href="#gem" x="160" y="70" fill="#FDE047" class="jewel j5" />
+        
+        <!-- Bottom Rim Jewels -->
+        <circle cx="70" cy="133" r="3" fill="#EF4444" opacity="0.8" />
+        <circle cx="100" cy="133" r="3" fill="#3B82F6" opacity="0.8" />
+        <circle cx="130" cy="133" r="3" fill="#10B981" opacity="0.8" />
+    </g>
+
+</svg>

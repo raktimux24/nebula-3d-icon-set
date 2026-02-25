@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Input flow of Hydrogen (H2) and Oxygen (O2) */
+    .flow-h2 {
+      stroke-dasharray: 10 10;
+      animation: transferIn 1s infinite linear;
+    }
+    .flow-o2 {
+      stroke-dasharray: 10 10;
+      animation: transferIn 1.5s infinite linear;
+    }
+    @keyframes transferIn {
+      to { stroke-dashoffset: -20; }
+    }
+
+    /* Output flow of Water (H2O) and Electricity */
+    .flow-water {
+      stroke-dasharray: 10 10;
+      animation: transferOut 2s infinite linear;
+    }
+    .flow-elec {
+      stroke-dasharray: 15 10;
+      animation: transferOut 0.5s infinite linear;
+    }
+    @keyframes transferOut {
+      to { stroke-dashoffset: 20; } /* Reversed for output */
+    }
+
+    /* Core proton exchange membrane glowing */
+    .pem-glow {
+      animation: pulsePEM 2s infinite alternate ease-in-out;
+    }
+    @keyframes pulsePEM {
+      0% { fill: #c084fc; stroke-width: 2; opacity: 0.6; }
+      100% { fill: #d8b4fe; stroke-width: 6; opacity: 1; filter: drop-shadow(0 0 10px #d8b4fe); }
+    }
+
+    /* Electrons jumping across circuit */
+    .electron {
+      animation: electronJump 1s infinite linear;
+    }
+    .e2 { animation-delay: 0.3s; }
+    .e3 { animation-delay: 0.6s; }
+    
+    @keyframes electronJump {
+      0% { offset-distance: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { offset-distance: 100%; opacity: 0; }
+    }
+    
+    /* Water vapor bubbles exhausting */
+    .vapor {
+      animation: floatVapor 2s infinite ease-out;
+    }
+    .v2 { animation-delay: 0.7s; }
+    .v3 { animation-delay: 1.4s; }
+    @keyframes floatVapor {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(30px) scale(1.5); opacity: 0; }
+    }
+
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="650" rx="200" ry="80" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Isometric Fuel Cell Stack Structure -->
+    <g filter="url(#shadow)">
+      
+      <!-- Base Plate -->
+      <polygon points="200,550 400,450 600,550 400,650" fill="#94a3b8" />
+      <polygon points="400,650 600,550 600,570 400,670" fill="#64748b" />
+      <polygon points="200,550 400,650 400,670 200,570" fill="#475569" />
+
+      <!-- Input Pipelines (Back) -->
+      <!-- H2 Input (Bright Blue) -->
+      <path d="M 250,470 L 250,300" stroke="#3b82f6" stroke-width="12" stroke-linecap="round" />
+      <path d="M 250,470 L 250,300" stroke="#93c5fd" stroke-width="6" class="flow-h2" />
+      
+      <!-- O2 Input (Light Blue/Cyan) -->
+      <path d="M 550,470 L 550,300" stroke="#0ea5e9" stroke-width="12" stroke-linecap="round" />
+      <path d="M 550,470 L 550,300" stroke="#7dd3fc" stroke-width="6" class="flow-o2" />
+
+      <!-- The Cell Plates (Anode, Membrane, Cathode) -->
+      
+      <!-- Anode Plate (H2 Side - Left) -->
+      <polygon points="250,480 380,410 380,180 250,250" fill="#e2e8f0" />
+      <polygon points="380,410 390,415 390,185 380,180" fill="#cbd5e1" />
+      <!-- Grid pattern on Anode -->
+      <path d="M 270,450 L 270,250 M 300,430 L 300,230 M 330,410 L 330,210 M 360,390 L 360,190" stroke="#94a3b8" stroke-width="2" />
+
+      <!-- Proton Exchange Membrane (PEM - Center Glowing Pink/Purple) -->
+      <!-- Pulses to represent proton flow -->
+      <polygon points="395,420 405,415 405,185 395,190" class="pem-glow" stroke="#a855f7" stroke-width="2" />
+      <polygon points="385,425 395,420 395,190 385,195" fill="#c084fc" opacity="0.8" />
+      <!-- Protons moving through membrane (symbolic) -->
+      <line x1="385" y1="300" x2="405" y2="290" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 4" />
+      <line x1="385" y1="350" x2="405" y2="340" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 4" />
+      <line x1="385" y1="250" x2="405" y2="240" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 4" />
+
+      <!-- Cathode Plate (O2 Side - Right) -->
+      <polygon points="420,410 550,480 550,250 420,180" fill="#cbd5e1" />
+      <polygon points="410,415 420,410 420,180 410,185" fill="#94a3b8" />
+      <!-- Grid pattern on Cathode -->
+      <path d="M 440,400 L 440,200 M 470,420 L 470,220 M 500,440 L 500,240 M 530,460 L 530,260" stroke="#64748b" stroke-width="2" />
+
+      <!-- Top Connecting Circuit (External Electron Flow) -->
+      <path id="circuit-wire" d="M 310,210 Q 400,100 490,210" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" />
+      
+      <!-- Energy symbol / Load in the middle of the circuit -->
+      <g transform="translate(400, 140)">
+        <circle cx="0" cy="0" r="25" fill="#1e293b" stroke="#fef08a" stroke-width="4" />
+        <!-- Lightning Bolt -->
+        <polygon points="-5,-15 10,-15 0,0 10,0 -10,15 0,0 -10,0" fill="#facc15" />
+      </g>
+
+      <!-- Electrons travelling over the external circuit -->
+      <circle cx="0" cy="0" r="6" fill="#fde047" class="electron">
+        <animateMotion dur="1.5s" repeatCount="indefinite">
+          <mpath href="#circuit-wire" />
+        </animateMotion>
+      </circle>
+      <circle cx="0" cy="0" r="6" fill="#fde047" class="electron e2">
+        <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.5s">
+          <mpath href="#circuit-wire" />
+        </animateMotion>
+      </circle>
+      <circle cx="0" cy="0" r="6" fill="#fde047" class="electron e3">
+        <animateMotion dur="1.5s" repeatCount="indefinite" begin="1s">
+          <mpath href="#circuit-wire" />
+        </animateMotion>
+      </circle>
+
+      <!-- Output Pipe (Water/H2O) (Bottom Right) -->
+      <path d="M 500,490 Q 550,600 650,550" fill="none" stroke="#60a5fa" stroke-width="12" stroke-linecap="round" />
+      <path d="M 500,490 Q 550,600 650,550" fill="none" stroke="#bfdbfe" stroke-width="6" class="flow-water" />
+      
+      <!-- Water vapor exhausting -->
+      <g transform="translate(660, 540)" fill="#e0f2fe">
+        <circle cx="0" cy="0" r="10" class="vapor" />
+        <circle cx="15" cy="5" r="15" class="vapor v2" />
+        <circle cx="5" cy="15" r="12" class="vapor v3" />
+      </g>
+
+      <!-- Floating Labels / Identifying markings -->
+      <!-- H2 Label -->
+      <polygon points="200,350 240,330 240,310 200,330" fill="#1e3a8a" />
+      <text x="210" y="335" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#fff" transform="skewY(-26)">H₂</text>
+      
+      <!-- O2 Label -->
+      <polygon points="600,350 560,330 560,310 600,330" fill="#0c4a6e" />
+      <text x="575" y="325" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#fff" transform="skewY(26)">O₂</text>
+      
+      <!-- H2O Output Label -->
+      <text x="590" y="585" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e40af" transform="skewY(-26)">H₂O</text>
+
+    </g>
+
+  </g>
+</svg>

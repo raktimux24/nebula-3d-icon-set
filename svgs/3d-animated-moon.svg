@@ -1,0 +1,76 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .cradle { animation: rock-moon 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes rock-moon {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .stars { transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 3px #FDE047); }
+        }
+        
+        .s1 { animation-delay: 0s; }
+        .s2 { animation-delay: 0.7s; }
+        .s3 { animation-delay: 1.4s; }
+
+        #base-shadow { animation: shadow-rock 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-rock {
+            0%, 100% { transform: translateX(2px) scale(0.95); opacity: 0.4; }
+            50% { transform: translateX(-2px) scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <!-- Crescent Moon Shape (a circle with another circle cut out) -->
+        <path id="moon-crescent" fill-rule="evenodd" d="M 100 20 A 70 70 0 1 0 170 90 A 60 60 0 0 1 100 20 Z" />
+
+        <!-- Star Shape -->
+        <path id="star" d="M 0 -10 Q 0 0 10 0 Q 0 0 0 10 Q 0 0 -10 0 Q 0 0 0 -10 Z" />
+
+        <linearGradient id="moon-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2E8F0" />
+            <stop offset="50%" stop-color="#94A3B8" />
+            <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.3" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="45" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Stars -->
+    <use href="#star" x="140" y="40" fill="#FEF08A" class="stars s1" />
+    <use href="#star" x="170" y="80" transform="scale(0.6)" fill="#FDE047" class="stars s2" />
+    <use href="#star" x="120" y="110" transform="scale(0.8)" fill="#FEF08A" class="stars s3" />
+
+    <g class="cradle">
+        <!-- Moon Depth 3D -->
+        <!-- Translating the crescent can be tricky since the cutout translates too. 
+             We can just use the path translated. -->
+        <use href="#moon-crescent" transform="translate(0,6)" fill="#0F172A" />
+        <use href="#moon-crescent" transform="translate(0,3)" fill="#334155" />
+        
+        <!-- Moon Front -->
+        <use href="#moon-crescent" fill="url(#moon-grad)" />
+        
+        <!-- Craters -->
+        <circle cx="60" cy="90" r="10" fill="#64748B" opacity="0.4" />
+        <circle cx="70" cy="130" r="15" fill="#64748B" opacity="0.3" />
+        <circle cx="90" cy="50" r="6" fill="#64748B" opacity="0.3" />
+        
+        <!-- Inner shadow on craters to give depth -->
+        <path d="M 55 85 A 10 10 0 0 1 65 95 A 10 10 0 0 0 55 85 Z" fill="#334155" opacity="0.6" />
+        <path d="M 64 121 A 15 15 0 0 1 76 139 A 15 15 0 0 0 64 121 Z" fill="#334155" opacity="0.6" />
+
+        <use href="#moon-crescent" fill="url(#metal-grad)" />
+
+        <path d="M 100 20 A 70 70 0 0 0 45 60 C 60 40, 90 20, 100 20 Z" fill="#FFFFFF" opacity="0.5" />
+    </g>
+
+</svg>

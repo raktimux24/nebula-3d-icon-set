@@ -1,0 +1,205 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Screwdriver 3D drop shadow -->
+    <filter id="screw-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="10" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+    </filter>
+
+    <filter id="wood-3d" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#000000" flood-opacity="0.5" />
+      <!-- Inner shadow for hole -->
+      <feDropShadow dx="0" dy="-2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.4" result="highlight" />
+    </filter>
+
+    <!-- Handle Gradient -->
+    <linearGradient id="handle-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="30%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <!-- Handle Ridge Gradient (Contrasting inner shadow) -->
+    <linearGradient id="ridge-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+
+    <!-- Metal Shaft Gradient -->
+    <linearGradient id="shaft-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Wood Grain Pattern (simplified) -->
+    <linearGradient id="wood-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="50%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <clipPath id="wood-hole">
+      <rect x="250" y="600" width="300" height="200" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* 
+      Animation:
+      1. Screwdriver aligns with the screw head.
+      2. It pushes down, twisting (simulated by scaling width/swapping highlights).
+      3. The screw slowly descends.
+      4. Driver pulls up and repeats.
+    */
+
+    .driver-grp {
+      transform-origin: 400px 300px;
+      animation: driveIn 4s ease-in-out infinite;
+    }
+
+    .driver-twist {
+      transform-origin: 400px 300px;
+      animation: twistHandle 4s linear infinite;
+    }
+
+    .screw {
+      transform-origin: 400px 600px;
+      animation: screwSink 4s ease-in-out infinite;
+    }
+
+    .screw-thread {
+      transform-origin: 400px 620px;
+      animation: spinThread 4s linear infinite;
+    }
+
+    @keyframes driveIn {
+      0%, 10% { transform: translateY(-50px); } /* Hovering above */
+      15% { transform: translateY(0); } /* Engaged */
+      25%, 35%, 45%, 55%, 65%, 75% { transform: translateY(0); } /* Applying driving force */
+      /* Each twist cycle descends slightly but driver stays relative to screw head */
+      80%, 100% { transform: translateY(-50px); } /* Pulled up */
+    }
+
+    /* Simulate 3D rotation by scaling width and shifting elements */
+    @keyframes twistHandle {
+      0%, 15% { transform: scaleX(1); }
+      25% { transform: scaleX(-1); } /* Flip 1/2 turn */
+      35% { transform: scaleX(1); }
+      45% { transform: scaleX(-1); }
+      55% { transform: scaleX(1); }
+      65% { transform: scaleX(-1); }
+      75% { transform: scaleX(1); }
+      80%, 100% { transform: scaleX(1); }
+    }
+
+    @keyframes screwSink {
+      0%, 15% { transform: translateY(-20px); } /* Starting height */
+      /* Drops during twist phases */
+      25% { transform: translateY(-13px); }
+      35% { transform: translateY(-6px); }
+      45% { transform: translateY(0px); }
+      55% { transform: translateY(7px); }
+      65% { transform: translateY(14px); }
+      75% { transform: translateY(20px); } /* Fully sunk */
+      80%, 100% { transform: translateY(-20px); } /* Reset instantly for loop, usually obscured */
+    }
+
+    @keyframes spinThread {
+      0%, 15% { transform: translateX(0); }
+      75% { transform: translateX(-40px); } /* Move threads left to simulate spinning */
+      80%, 100% { transform: translateX(0); }
+    }
+  </style>
+
+  <!-- Background Wood Block -->
+  <g filter="url(#wood-3d)">
+    <rect x="250" y="600" width="300" height="60" rx="5" fill="url(#wood-grad)" />
+    <!-- Wood grain lines -->
+    <path d="M 250 610 Q 400 620 550 610 M 250 630 Q 400 600 550 630 M 250 650 Q 400 640 550 650" fill="none" stroke="#92400e" stroke-width="2" opacity="0.6" />
+    
+    <!-- Countersunk Hole for screw -->
+    <ellipse cx="400" cy="600" rx="35" ry="10" fill="#78350f" />
+    <!-- Deep hole center -->
+    <ellipse cx="400" cy="600" rx="15" ry="5" fill="#451a03" />
+  </g>
+
+  <!-- The Screw -->
+  <g class="screw" clip-path="url(#wood-hole)">
+    <g filter="url(#screw-3d)">
+      <!-- Threaded shaft body -->
+      <rect x="382" y="600" width="36" height="80" fill="url(#shaft-grad)" />
+      
+      <!-- Screw Threads (Angled blocks that move left) -->
+      <g clip-path="url(#thread-clip)" opacity="0.8">
+        <clipPath id="thread-clip">
+          <rect x="382" y="605" width="36" height="75" />
+        </clipPath>
+        <g class="screw-thread">
+          <g fill="#94a3b8" stroke="#475569" stroke-width="2">
+            <!-- Repeating angled threads. Extra generated so it can scroll -->
+            <polygon points="360,600 450,610 450,615 360,605" />
+            <polygon points="360,610 450,620 450,625 360,615" />
+            <polygon points="360,620 450,630 450,635 360,625" />
+            <polygon points="360,630 450,640 450,645 360,635" />
+            <polygon points="360,640 450,650 450,655 360,645" />
+            <polygon points="360,650 450,660 450,665 360,655" />
+            <polygon points="360,660 450,670 450,675 360,665" />
+            <polygon points="360,670 450,680 450,685 360,675" />
+            <polygon points="360,680 450,690 450,695 360,685" />
+            <!-- Duplicate series offset to right for continuous loop -->
+            <polygon points="400,600 490,610 490,615 400,605" />
+            <polygon points="400,610 490,620 490,625 400,615" />
+            <polygon points="400,620 490,630 490,635 400,625" />
+            <polygon points="400,630 490,640 490,645 400,635" />
+            <polygon points="400,640 490,650 490,655 400,645" />
+            <polygon points="400,650 490,660 490,665 400,655" />
+            <polygon points="400,660 490,670 490,675 400,665" />
+            <polygon points="400,670 490,680 490,685 400,675" />
+            <polygon points="400,680 490,690 490,695 400,685" />
+          </g>
+        </g>
+      </g>
+      <ellipse cx="400" cy="680" rx="18" ry="4" fill="url(#shaft-grad)" />
+
+      <!-- Screw Head 3D -->
+      <path d="M 370 595 L 430 595 L 400 620 Z" fill="url(#shaft-grad)" />
+      <ellipse cx="400" cy="595" rx="30" ry="10" fill="url(#shaft-grad)" />
+      <!-- Phillips Cross / Slot -->
+      <path d="M 390 595 L 410 595 M 400 592 L 400 598" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Screwdriver Assembly (Driver group sinks, twisting handled inside) -->
+  <g class="driver-grp" filter="url(#screw-3d)">
+    <g class="driver-twist">
+      
+      <!-- Metal Shaft -->
+      <rect x="388" y="400" width="24" height="150" fill="url(#shaft-grad)" />
+      
+      <!-- Phillips Tip Head (Tapered) -->
+      <polygon points="388,550 412,550 405,585 395,585" fill="url(#shaft-grad)" />
+      <!-- Tip line to show depth -->
+      <line x1="400" y1="550" x2="400" y2="585" stroke="#475569" stroke-width="2" />
+      
+      <!-- Plastic Handle Body -->
+      <!-- Wide grip portion -->
+      <path d="M 370 200 L 430 200 Q 440 300 420 400 L 380 400 Q 360 300 370 200 Z" fill="url(#handle-grad)" />
+      <!-- Top dome of handle -->
+      <ellipse cx="400" cy="200" rx="30" ry="15" fill="url(#handle-grad)" />
+      
+      <!-- Black Rubber/Plastic Grip Indentations -->
+      <rect x="375" y="240" width="50" height="120" rx="8" fill="url(#ridge-grad)" opacity="0.8" />
+      
+      <!-- Center highlight for twisting effect -->
+      <rect x="395" y="245" width="10" height="110" rx="5" fill="#fef3c7" opacity="0.4" />
+      
+      <!-- Metal Collar joining handle to shaft -->
+      <rect x="380" y="390" width="40" height="20" rx="3" fill="url(#shaft-grad)" />
+      <ellipse cx="400" cy="410" rx="20" ry="6" fill="#475569" />
+
+    </g>
+  </g>
+
+</svg>

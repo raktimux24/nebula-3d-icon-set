@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(40px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Vehicle hovering / floating */
+    .vehicle-chassis {
+      animation: hoverFloat 3s infinite ease-in-out alternate;
+    }
+    @keyframes hoverFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-30px); }
+    }
+
+    /* Hover thruster glow pulsing rapidly */
+    .thruster-glow {
+      animation: thrusterPulse 0.5s infinite alternate;
+    }
+    @keyframes thrusterPulse {
+      0% { opacity: 0.6; scale: 0.9; }
+      100% { opacity: 1; scale: 1.1; }
+    }
+
+    /* Speed lines sweeping backward */
+    .speed-line {
+      stroke-dasharray: 100;
+      animation: speedSweep 1s infinite linear;
+    }
+    .sl1 { animation-delay: 0s; }
+    .sl2 { animation-delay: 0.3s; }
+    .sl3 { animation-delay: 0.6s; }
+    
+    @keyframes speedSweep {
+      0% { stroke-dashoffset: 200; opacity: 0; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow reacting to hover -->
+    <g class="vehicle-chassis" style="animation-direction: alternate-reverse;">
+      <!-- Inverse hover for shadow: When vehicle goes up (-30), shadow scales down and fades -->
+      <ellipse cx="400" cy="550" rx="180" ry="40" fill="#000" opacity="0.1" filter="blur(15px)" />
+    </g>
+
+    <g class="vehicle-chassis" filter="url(#shadow)">
+      
+      <!-- Hover Thrusters (Underneath) -->
+      <!-- Left (Front) -->
+      <ellipse cx="280" cy="530" rx="30" ry="8" fill="#bae6fd" class="thruster-glow" />
+      <ellipse cx="280" cy="530" rx="15" ry="4" fill="#fff" class="thruster-glow" />
+      
+      <!-- Right (Back) -->
+      <ellipse cx="520" cy="500" rx="40" ry="10" fill="#bae6fd" class="thruster-glow" style="animation-delay: 0.2s;" />
+      <ellipse cx="520" cy="500" rx="20" ry="5" fill="#fff" class="thruster-glow" style="animation-delay: 0.2s;" />
+
+      <!-- Speed Lines (Trails) -->
+      <g stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none">
+        <line x1="580" y1="460" x2="750" y2="430" class="speed-line sl1" />
+        <line x1="560" y1="400" x2="720" y2="380" class="speed-line sl2" />
+        <line x1="540" y1="500" x2="680" y2="480" class="speed-line sl3" />
+      </g>
+
+      <!-- Vehicle Hull -->
+      <!-- We will draw a sleek isometric-ish sports hovercraft shape -->
+      <!-- Main undercarriage/skirt -->
+      <path d="M 200,480 L 550,450 L 580,480 L 220,520 Z" fill="#64748b" />
+      
+      <!-- Side panel facing us -->
+      <path d="M 200,480 L 550,450 L 520,380 L 260,400 Z" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
+      
+      <!-- Top deck / Hood -->
+      <path d="M 260,400 L 520,380 L 500,350 L 280,360 Z" fill="#cbd5e1" />
+      
+      <!-- Front "grille" / Nose -->
+      <path d="M 200,480 L 260,400 L 280,360 L 210,430 Z" fill="#475569" />
+
+      <!-- Cockpit Canopy (Glass) -->
+      <path d="M 320,390 L 460,375 L 440,310 L 360,320 Z" fill="#0ea5e9" opacity="0.6" stroke="#e0f2fe" stroke-width="2"/>
+      <path d="M 320,390 L 360,320 L 340,360 Z" fill="#e0f2fe" opacity="0.4" /> <!-- Highlight -->
+      
+      <!-- Glowing accents (Tron Lines) -->
+      <path d="M 240,450 L 530,420" fill="none" stroke="#38bdf8" stroke-width="3" />
+      
+      <!-- Rear Engine vents -->
+      <g transform="translate(540, 420)">
+        <polygon points="0,0 20,-10 20,30 0,40" fill="#334155" />
+        <line x1="5" y1="5" x2="15" y2="0" stroke="#facc15" stroke-width="2" />
+        <line x1="5" y1="15" x2="15" y2="10" stroke="#facc15" stroke-width="2" />
+        <line x1="5" y1="25" x2="15" y2="20" stroke="#facc15" stroke-width="2" />
+      </g>
+
+    </g>
+
+  </g>
+</svg>

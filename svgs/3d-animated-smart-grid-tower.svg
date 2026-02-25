@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(40px) rotateX(15deg) rotateZ(10deg);
+    }
+
+    /* Electricity pulsing through lines */
+    .power-line {
+      stroke-dasharray: 20 10;
+      animation: energyFlow 1s infinite linear;
+    }
+    .power-line-rev {
+      stroke-dasharray: 20 10;
+      animation: energyFlow 1s infinite linear reverse;
+    }
+    @keyframes energyFlow {
+      to { stroke-dashoffset: -30; }
+    }
+
+    /* Wireless data transmission signals */
+    .signal-wave {
+      animation: broadcast 2s infinite ease-out;
+      transform-origin: center;
+      opacity: 0;
+    }
+    .sw1 { animation-delay: 0s; }
+    .sw2 { animation-delay: 0.5s; }
+    .sw3 { animation-delay: 1s; }
+    
+    @keyframes broadcast {
+      0% { transform: scale(0); opacity: 0; stroke-width: 4; }
+      20% { opacity: 1; }
+      100% { transform: scale(3); opacity: 0; stroke-width: 1; }
+    }
+
+    /* Status lights blinking on the tower */
+    .status-light {
+      animation: blinkGreen 1.5s infinite;
+    }
+    @keyframes blinkGreen {
+      0%, 49% { fill: #22c55e; }
+      50%, 100% { fill: #86efac; }
+    }
+
+    /* Highlight ring spinning */
+    .ring-spin {
+      transform-origin: 400px 300px;
+      animation: spinRing 4s infinite linear;
+    }
+    @keyframes spinRing {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="650" rx="120" ry="30" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Connecting Grid Lines on the ground -->
+    <g stroke="#38bdf8" stroke-width="3" opacity="0.5">
+      <path d="M 400,650 L 200,750" class="power-line" />
+      <path d="M 400,650 L 600,750" class="power-line" />
+      <path d="M 400,650 L 250,550" class="power-line-rev" />
+      <path d="M 400,650 L 550,550" class="power-line-rev" />
+    </g>
+
+    <g filter="url(#shadow)">
+      
+      <!-- Smart Grid Transmission Tower -->
+      
+      <!-- Tower Legs (A-frame style) -->
+      <line x1="380" y1="200" x2="320" y2="650" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" />
+      <line x1="420" y1="200" x2="480" y2="650" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round" />
+      
+      <!-- Cross bracing -->
+      <g stroke="#64748b" stroke-width="4">
+        <line x1="365" y1="350" x2="435" y2="350" />
+        <line x1="350" y1="450" x2="450" y2="450" />
+        <line x1="335" y1="550" x2="465" y2="550" />
+        
+        <line x1="365" y1="350" x2="450" y2="450" />
+        <line x1="435" y1="350" x2="350" y2="450" />
+        <line x1="350" y1="450" x2="465" y2="550" />
+        <line x1="450" y1="450" x2="335" y2="550" />
+      </g>
+
+      <!-- Advanced Smart Hub / Core Module in the middle -->
+      <g transform="translate(400, 400)">
+        <polygon points="-30,0 0,-20 30,0 0,20" fill="#3b82f6" />
+        <polygon points="-30,0 0,20 0,50 -30,30" fill="#2563eb" />
+        <polygon points="30,0 0,20 0,50 30,30" fill="#1e40af" />
+        
+        <!-- Blinking data light -->
+        <circle cx="0" cy="10" r="4" class="status-light" />
+        <!-- Glowing ring around the hub -->
+        <ellipse cx="0" cy="15" rx="50" ry="15" fill="none" stroke="#38bdf8" stroke-width="2" class="ring-spin" />
+      </g>
+
+      <!-- Upper Crossarms carrying power lines -->
+      <polygon points="380,200 420,200 410,180 390,180" fill="#475569" />
+      
+      <!-- Arm 1 (Top) -->
+      <line x1="300" y1="220" x2="500" y2="220" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+      <!-- Insulators -->
+      <polygon points="310,220 330,220 320,250" fill="#1e293b" />
+      <polygon points="490,220 470,220 480,250" fill="#1e293b" />
+      
+      <!-- Arm 2 (Bottom) -->
+      <line x1="260" y1="300" x2="540" y2="300" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+      <!-- Insulators -->
+      <polygon points="270,300 290,300 280,330" fill="#1e293b" />
+      <polygon points="530,300 510,300 520,330" fill="#1e293b" />
+
+      <!-- High Voltage Power Lines (Wires) -->
+      <g stroke="#facc15" stroke-width="2" fill="none">
+        <path d="M 0,150 Q 150,220 320,250" class="power-line" />
+        <path d="M 480,250 Q 650,220 800,150" class="power-line-rev" />
+        
+        <path d="M 0,250 Q 150,300 280,330" class="power-line" style="animation-duration: 0.8s;" />
+        <path d="M 520,330 Q 650,300 800,250" class="power-line-rev" style="animation-duration: 0.8s;" />
+      </g>
+      
+      <!-- Translucent Power Beams / Smart energy routing -->
+      <g stroke="#38bdf8" stroke-width="6" opacity="0.4" fill="none">
+        <path d="M 0,150 Q 150,220 320,250" class="power-line" />
+        <path d="M 480,250 Q 650,220 800,150" />
+      </g>
+
+      <!-- Wireless Communications Array (Top) -->
+      <g transform="translate(400, 150)">
+        <polygon points="-10,30 10,30 5,0 -5,0" fill="#475569" />
+        <!-- Antenna Mast -->
+        <line x1="0" y1="0" x2="0" y2="-60" stroke="#cbd5e1" stroke-width="3" />
+        <!-- Broadcast dishes -->
+        <path d="M 0,-20 Q -20,-10 0,0" fill="#94a3b8" />
+        <path d="M 0,-40 Q 20,-30 0,-20" fill="#cbd5e1" />
+
+        <!-- Broadcast Waves -->
+        <g stroke="#0ea5e9" fill="none">
+          <!-- Transmitting signal globally -->
+          <circle cx="0" cy="-60" r="10" class="signal-wave sw1" />
+          <circle cx="0" cy="-60" r="10" class="signal-wave sw2" />
+          <circle cx="0" cy="-60" r="10" class="signal-wave sw3" />
+        </g>
+      </g>
+
+    </g>
+
+  </g>
+</svg>

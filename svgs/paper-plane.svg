@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="plane-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="8" stdDeviation="6" flood-opacity="0.25" flood-color="#0284c7" />
+    </filter>
+  </defs>
+  <style>
+    @keyframes plane-fly {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      15% { transform: translate(-15px, 15px) scale(0.95) rotate(-5deg); }
+      45%, 50% { transform: translate(140px, -140px) scale(0.6) rotate(15deg); opacity: 1; }
+      51% { opacity: 0; transform: translate(140px, -140px) scale(0.6) rotate(15deg); }
+      55% { transform: translate(-100px, 100px) scale(0.5); opacity: 0; }
+      65%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes trail-fade {
+      0%, 20% { opacity: 0; transform: scale(0.5); }
+      35% { opacity: 1; transform: scale(1); }
+      45%, 100% { opacity: 0; transform: scale(0.5); }
+    }
+    .plane { transform-origin: 100px 100px; animation: plane-fly 4s infinite ease-in-out; filter: url(#plane-shadow); }
+    .trail { fill: #94a3b8; transform-origin: center; animation: trail-fade 4s infinite ease-in-out; }
+    .trail-1 { animation-delay: 0.1s; }
+    .trail-2 { animation-delay: 0.2s; }
+    .trail-3 { animation-delay: 0.3s; }
+    .trail-4 { animation-delay: 0.4s; }
+  </style>
+
+  <!-- Dotted Trail -->
+  <circle class="trail trail-1" cx="85" cy="115" r="4" />
+  <circle class="trail trail-2" cx="70" cy="130" r="4" />
+  <circle class="trail trail-3" cx="55" cy="145" r="4" />
+  <circle class="trail trail-4" cx="40" cy="160" r="3" />
+
+  <!-- Paper Plane -->
+  <g class="plane">
+    <!-- Left Wing (Darker) -->
+    <polygon points="120,60 50,85 90,105 150,50" fill="#60a5fa" />
+    
+    <!-- Right Wing (Lighter) -->
+    <polygon points="120,60 90,105 110,140 150,50" fill="#93c5fd" />
+
+    <!-- Body/Fold (Brightest) -->
+    <polygon points="120,60 90,105 102,125 150,50" fill="#bfdbfe" />
+
+    <!-- Bottom fold shadow -->
+    <polygon points="90,105 102,125 90,118" fill="#3b82f6" opacity="0.8" />
+  </g>
+</svg>

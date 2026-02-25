@@ -1,0 +1,94 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .rays { animation: spin-rays 12s linear infinite; transform-origin: 100px 100px; }
+        @keyframes spin-rays {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .core { animation: pulse-core 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes pulse-core {
+            0%, 100% { fill: #F59E0B; filter: drop-shadow(0 0 10px #F59E0B); transform: scale(1); }
+            50% { fill: #FBBF24; filter: drop-shadow(0 0 25px #FCD34D); transform: scale(1.05); }
+        }
+
+        .sun-body { animation: float-sun 4s ease-in-out infinite; transform-origin: 100px 100px; }
+        @keyframes float-sun {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        #base-shadow { animation: shadow-sun 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-sun {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(0.95); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <!-- Single Ray Element -->
+        <!-- Placed at top, point upwards -->
+        <polygon id="ray" points="100,5 93,30 107,30" rx="2" />
+        
+        <!-- Group of 8 rays -->
+        <g id="all-rays">
+            <use href="#ray" />
+            <use href="#ray" transform="rotate(45, 100, 100)" />
+            <use href="#ray" transform="rotate(90, 100, 100)" />
+            <use href="#ray" transform="rotate(135, 100, 100)" />
+            <use href="#ray" transform="rotate(180, 100, 100)" />
+            <use href="#ray" transform="rotate(225, 100, 100)" />
+            <use href="#ray" transform="rotate(270, 100, 100)" />
+            <use href="#ray" transform="rotate(315, 100, 100)" />
+        </g>
+
+        <!-- The core circle -->
+        <circle id="core-circle" cx="100" cy="100" r="40" />
+
+        <linearGradient id="warm-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="50%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#EA580C" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.3" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="12" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="sun-body">
+        <!-- Rays 3D Depth -->
+        <use href="#all-rays" transform="translate(0,6)" fill="#9A3412" />
+        <use href="#all-rays" transform="translate(0,3)" fill="#C2410C" />
+        
+        <!-- Rotating Front Rays -->
+        <g class="rays">
+            <!-- We also need depth on the rays as they rotate? It's better to keep the depth static or rotate the depth too -->
+            <!-- We'll rotate both the depth and front of the rays together -->
+            <use href="#all-rays" transform="translate(0,6)" fill="#9A3412" />
+            <use href="#all-rays" transform="translate(0,3)" fill="#C2410C" />
+            <use href="#all-rays" fill="url(#warm-grad)" />
+            <use href="#all-rays" fill="url(#metal-grad)" />
+        </g>
+
+        <!-- Core 3D Extrusion -->
+        <!-- Core depth -->
+        <use href="#core-circle" transform="translate(0,6)" fill="#7C2D12" />
+        <use href="#core-circle" transform="translate(0,3)" fill="#9A3412" />
+        
+        <!-- Core Base -->
+        <!-- This is a separate object that isn't pulsing, underneath the pulsing one -->
+        <use href="#core-circle" fill="url(#warm-grad)" />
+        <use href="#core-circle" fill="url(#metal-grad)" />
+
+        <!-- Pulsing Center (Emissive overlay) -->
+        <use href="#core-circle" transform="scale(0.9)" class="core" />
+        
+        <!-- Metallic reflection cut over everything -->
+        <path d="M 60 70 A 50 50 0 0 1 140 70 A 40 40 0 0 0 60 70 Z" fill="#FFFFFF" opacity="0.4" />
+    </g>
+
+</svg>

@@ -1,0 +1,196 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base 3D drop shadow -->
+    <filter id="level-3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-5" dy="10" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+    </filter>
+
+    <!-- Liquid glowing effect -->
+    <filter id="liquid-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#a3e635" flood-opacity="0.8" />
+    </filter>
+    
+    <!-- Bubble floating shadow/highlight -->
+    <filter id="bubble-fx" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="-1" dy="-1" stdDeviation="1" flood-color="#ffffff" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Aluminum Body Gradient -->
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="20%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="80%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <!-- Red Plastic End Caps -->
+    <linearGradient id="red-cap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+
+    <!-- Recessed track in I-beam -->
+    <linearGradient id="recess-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Neon Yellow/Green Liquid filling the vial -->
+    <linearGradient id="vial-liquid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#84cc16" />
+      <stop offset="50%" stop-color="#bef264" />
+      <stop offset="100%" stop-color="#84cc16" />
+    </linearGradient>
+
+    <!-- Clear Plastic Vial material -->
+    <linearGradient id="vial-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+      <stop offset="20%" stop-color="#f8fafc" stop-opacity="0.2" />
+      <stop offset="80%" stop-color="#f8fafc" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Clip path for the bubble inside the vial -->
+    <clipPath id="vial-clip">
+      <rect x="300" y="360" width="200" height="80" rx="40" />
+    </clipPath>
+
+    <!-- Horizontal line pattern on the metal -->
+    <pattern id="brushed-metal" x="0" y="0" width="20" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="20" y2="2" stroke="#cbd5e1" stroke-width="1" opacity="0.3" />
+    </pattern>
+
+  </defs>
+
+  <style>
+    /*
+      Animation:
+      1. Whole level tilts up on the right (bubble moves left).
+      2. Whole level tilts down on the right (bubble moves right).
+      3. Settles perfectly in the center, bubble hits dead center.
+      4. Celebration pulse on the indicator lines.
+    */
+
+    /* Pivot from dead center of the tool */
+    .level-body {
+      transform-origin: 400px 400px;
+      animation: tiltLevel 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Bubble moves inversely to tilt to seek high ground */
+    .bubble {
+      animation: floatBubble 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Indicator lines lighting up when balanced */
+    .indicator-line {
+      animation: pulseLines 6s infinite;
+    }
+
+    @keyframes tiltLevel {
+      0%, 10% { transform: rotate(0deg); }
+      20%, 35% { transform: rotate(-10deg); } /* Right side high */
+      45%, 60% { transform: rotate(15deg); }    /* Left side high */
+      75%, 100% { transform: rotate(0deg); }    /* Perfectly level */
+    }
+
+    @keyframes floatBubble {
+      0%, 10% { transform: translateX(0); } /* Center */
+      20%, 35% { transform: translateX(50px); } /* Goes Right as left dips */
+      45%, 60% { transform: translateX(-65px); } /* Goes Left as right dips */
+      /* Settles back center with a slight wobble */
+      70% { transform: translateX(5px); }
+      75%, 100% { transform: translateX(0); }
+    }
+
+    @keyframes pulseLines {
+      0%, 70% { stroke: #1e293b; stroke-width: 4; filter: none; }
+      75%, 85% { stroke: #a3e635; stroke-width: 6; filter: drop-shadow(0 0 5px #a3e635); }
+      90%, 100% { stroke: #1e293b; stroke-width: 4; filter: none; }
+    }
+  </style>
+
+  <!-- Group containing the entire animated tool -->
+  <!-- Target Center X:400, Y:400 -->
+  <g class="level-body" filter="url(#level-3d)">
+    
+    <!-- Main I-Beam Body (Aluminum) -->
+    <!-- Front Face -->
+    <rect x="100" y="300" width="600" height="200" rx="10" fill="url(#metal-grad)" />
+    <!-- Texture overlay -->
+    <rect x="100" y="300" width="600" height="200" rx="10" fill="url(#brushed-metal)" />
+    
+    <!-- Center cut-out recess (creates the I-beam look) -->
+    <rect x="140" y="330" width="120" height="140" rx="15" fill="url(#recess-grad)" />
+    <rect x="540" y="330" width="120" height="140" rx="15" fill="url(#recess-grad)" />
+    <!-- Connecting strip for center vial -->
+    <rect x="250" y="340" width="300" height="120" rx="20" fill="url(#recess-grad)" />
+    <!-- 3D inner edge shadow for recess -->
+    <rect x="140" y="330" width="120" height="140" rx="15" fill="none" stroke="#334155" stroke-width="4" opacity="0.6" />
+    <rect x="540" y="330" width="120" height="140" rx="15" fill="none" stroke="#334155" stroke-width="4" opacity="0.6" />
+    <rect x="250" y="340" width="300" height="120" rx="20" fill="none" stroke="#334155" stroke-width="4" opacity="0.6" />
+
+    <!-- Red Plastic/Rubber Shock Absorbing End Caps -->
+    <!-- Left Cap -->
+    <path d="M 120 295 L 90 295 Q 80 295 80 305 L 80 495 Q 80 505 90 505 L 120 505 Z" fill="url(#red-cap)" />
+    <rect x="90" y="320" width="20" height="160" rx="5" fill="#7f1d1d" opacity="0.6" />
+    
+    <!-- Right Cap -->
+    <path d="M 680 295 L 710 295 Q 720 295 720 305 L 720 495 Q 720 505 710 505 L 680 505 Z" fill="url(#red-cap)" />
+    <rect x="690" y="320" width="20" height="160" rx="5" fill="#7f1d1d" opacity="0.6" />
+
+    <!-- Hanging Hole (Left side) -->
+    <ellipse cx="170" cy="400" rx="20" ry="20" fill="#1e293b" />
+    <ellipse cx="170" cy="400" rx="22" ry="22" fill="none" stroke="#cbd5e1" stroke-width="2" /> <!-- Bevel -->
+
+    <!-- Hanging Hole (Right side) -->
+    <ellipse cx="630" cy="400" rx="20" ry="20" fill="#1e293b" />
+    <ellipse cx="630" cy="400" rx="22" ry="22" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+    <!-- Vertical Plumb Vial (Mock fixed on right) -->
+    <rect x="580" y="350" width="40" height="100" rx="20" fill="url(#vial-liquid)" filter="url(#liquid-glow)" />
+    <ellipse cx="600" cy="420" rx="10" ry="10" fill="#ffffff" opacity="0.9" filter="url(#bubble-fx)" /> <!-- Static bubble -->
+    <line x1="580" y1="390" x2="620" y2="390" stroke="#1e293b" stroke-width="2" />
+    <line x1="580" y1="410" x2="620" y2="410" stroke="#1e293b" stroke-width="2" />
+    <rect x="580" y="350" width="40" height="100" rx="20" fill="url(#vial-glass)" />
+    <rect x="580" y="350" width="40" height="100" rx="20" fill="none" stroke="#334155" stroke-width="4" />
+
+    <!-- Vertical Plumb Vial (Mock fixed on left) -->
+    <rect x="180" y="350" width="40" height="100" rx="20" fill="url(#vial-liquid)" filter="url(#liquid-glow)" />
+    <ellipse cx="200" cy="380" rx="10" ry="10" fill="#ffffff" opacity="0.9" filter="url(#bubble-fx)" /> <!-- Static bubble -->
+    <line x1="180" y1="390" x2="220" y2="390" stroke="#1e293b" stroke-width="2" />
+    <line x1="180" y1="410" x2="220" y2="410" stroke="#1e293b" stroke-width="2" />
+    <rect x="180" y="350" width="40" height="100" rx="20" fill="url(#vial-glass)" />
+    <rect x="180" y="350" width="40" height="100" rx="20" fill="none" stroke="#334155" stroke-width="4" />
+
+    <!-- Center Level Vial (The animated part) -->
+    <g transform="translate(0, 0)">
+      <!-- Yellow-green liquid backfill -->
+      <rect x="300" y="360" width="200" height="80" rx="40" fill="url(#vial-liquid)" filter="url(#liquid-glow)" />
+      
+      <!-- Liquid contents masked to vial shape -->
+      <g clip-path="url(#vial-clip)">
+        <!-- The Floating Bubble -->
+        <!-- Center is X:400, Y:400. Y is slightly offset top based on meniscus -->
+        <circle class="bubble" cx="400" cy="385" r="25" fill="#ffffff" opacity="0.9" filter="url(#bubble-fx)" />
+      </g>
+
+      <!-- Glass Shell Specular highlight -->
+      <rect x="300" y="360" width="200" height="80" rx="40" fill="url(#vial-glass)" />
+      
+      <!-- Thick plastic/rubber rim holding the center vial -->
+      <rect x="290" y="350" width="220" height="100" rx="50" fill="none" stroke="#1e293b" stroke-width="8" />
+      <rect x="300" y="360" width="200" height="80" rx="40" fill="none" stroke="#334155" stroke-width="4" />
+
+      <!-- Center target lines (Animate pulse when true level) -->
+      <!-- Center is at 400. Lines at 390 and 410 -->
+      <line class="indicator-line" x1="365" y1="350" x2="365" y2="450" fill="none" stroke-linecap="round" />
+      <line class="indicator-line" x1="435" y1="350" x2="435" y2="450" fill="none" stroke-linecap="round" />
+    </g>
+
+  </g>
+</svg>

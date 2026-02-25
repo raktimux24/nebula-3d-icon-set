@@ -1,0 +1,55 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .paperclip { animation: rotate-spin 4s ease-in-out infinite; transform-origin: 100px 100px;  }
+        @keyframes rotate-spin {
+            0%, 100% { transform: perspective(400px) rotateY(-20deg) rotateZ(15deg); }
+            50% { transform: perspective(400px) rotateY(20deg) rotateZ(15deg); }
+        }
+        
+        .gleam { animation: sweep 4s ease-in-out infinite; }
+        @keyframes sweep {
+            0%, 100% { transform: translateX(-40px); }
+            50% { transform: translateX(40px); }
+        }
+
+        #base-shadow { animation: shadow-spin 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-spin {
+            0%, 100% { transform: scale(1) translateX(-5px); }
+            50% { transform: scale(1) translateX(5px); }
+        }
+    </style>
+    <defs>
+        <!-- The path of a paperclip -->
+        <!-- Center roughly at 100, 100. Height ~120, width ~40 -->
+        <path id="clip-path" d="M 115 130 L 115 60 A 15 15 0 0 0 85 60 L 85 145 A 25 25 0 0 0 135 145 L 135 50 A 35 35 0 0 0 65 50 L 65 125" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.6" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="45" ry="14" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="paperclip">
+        <!-- Shadow extrusion -->
+        <use href="#clip-path" transform="translate(0,6)" stroke="#475569" />
+        <use href="#clip-path" transform="translate(0,3)" stroke="#64748B" />
+        <use href="#clip-path" stroke="#94A3B8" />
+        
+        <!-- Metallic surface -->
+        <use href="#clip-path" stroke="url(#metal-grad)" />
+
+        <!-- Gleam mapped across -->
+        <clipPath id="clip-mask">
+            <!-- Thicker stroke to fully cover -->
+            <path d="M 115 130 L 115 60 A 15 15 0 0 0 85 60 L 85 145 A 25 25 0 0 0 135 145 L 135 50 A 35 35 0 0 0 65 50 L 65 125" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+        </clipPath>
+        
+        <g clip-path="url(#clip-mask)">
+            <rect class="gleam" x="80" y="30" width="10" height="140" fill="#FFFFFF" opacity="0.8" transform="skewX(-20)" />
+        </g>
+    </g>
+
+</svg>

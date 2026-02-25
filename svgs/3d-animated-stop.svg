@@ -1,0 +1,37 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .stop-btn { animation: press-squish 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 100px; }
+        @keyframes press-squish {
+            0%, 30% { transform: scale(1) translateY(0); }
+            40% { transform: scale(1.05, 0.9) translateY(8px); } /* Squish down */
+            55% { transform: scale(0.95, 1.05) translateY(-4px); } /* Spring up */
+            65%, 100% { transform: scale(1) translateY(0); }
+        }
+
+        #base-shadow { animation: shadow-squish 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-squish {
+            0%, 30% { transform: scale(1); opacity: 0.5; }
+            40% { transform: scale(1.15); opacity: 0.7; }
+            55% { transform: scale(0.9); opacity: 0.4; }
+            65%, 100% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+    <defs>
+        <rect id="stop-shape" x="55" y="55" width="90" height="90" rx="20" />
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="55" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="stop-btn">
+        <use href="#stop-shape" transform="translate(0,12)" fill="#1E293B" />
+        <use href="#stop-shape" transform="translate(0,6)" fill="#475569" />
+        <use href="#stop-shape" fill="#94A3B8" />
+        <use href="#stop-shape" fill="url(#metal-grad)" />
+    </g>
+</svg>

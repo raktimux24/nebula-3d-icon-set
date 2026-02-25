@@ -1,0 +1,242 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="skate-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-5" dy="20" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" result="shadow" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="5" flood-color="#ffffff" flood-opacity="0.5" result="highlight" />
+    </filter>
+
+    <filter id="speed-blur">
+      <feGaussianBlur stdDeviation="10 0" result="blur" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="deck-top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" /> <!-- Black grip tape -->
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Bottom graphic gradient -->
+    <linearGradient id="deck-bottom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+
+    <!-- Wooden edge -->
+    <linearGradient id="wood-edge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <linearGradient id="metal-truck" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <linearGradient id="wheel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline (3s loop):
+      0-20%: Rolling on ground
+      20-25%: Pop tail (rotate backward slightly)
+      25-50%: Airborne, jump up (translateY), kickflip (scaleY + rotate)
+      50-55%: Landing impact (squash)
+      55-100%: Rolling
+    */
+
+    .skater-group {
+      transform-origin: 400px 500px;
+      animation: trickSequence 3s ease-in-out infinite;
+    }
+
+    /* Deck flip simulates a 3D kickflip */
+    .deck-flip {
+      transform-origin: 400px 480px;
+      animation: kickflip 3s ease-in-out infinite;
+    }
+
+    .wheels-spin {
+      transform-origin: center;
+      animation: spinWheel 0.6s linear infinite;
+    }
+
+    .speed-lines {
+      animation: wooshLines 1.5s linear infinite;
+    }
+
+    @keyframes trickSequence {
+      0%, 20% { transform: translateY(0) rotate(0); }
+      22% { transform: translateY(0) rotate(-15deg); } /* Pop tail */
+      35% { transform: translateY(-250px) rotate(5deg); } /* Apex */
+      50% { transform: translateY(0) rotate(0); } /* Touch down */
+      52% { transform: translateY(20px) scaleY(0.85); } /* Squash */
+      56% { transform: translateY(-5px) scaleY(1.05); } /* Rebound */
+      60%, 100% { transform: translateY(0) rotate(0); }
+    }
+
+    @keyframes kickflip {
+      0%, 25% { transform: scaleY(1); }
+      /* The flip happens during the jump */
+      /* 1 -> 0 -> -1 shows bottom, -1 -> 0 -> 1 returns to top */
+      30% { transform: scaleY(0); } /* Edge on */
+      35% { transform: scaleY(-1); } /* Upside down */
+      42% { transform: scaleY(0); } /* Edge on again */
+      50%, 100% { transform: scaleY(1); } /* Right side up */
+    }
+
+    @keyframes spinWheel {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes wooshLines {
+      0% { transform: translateX(400px); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateX(-800px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Speed lines on ground -->
+  <g class="speed-lines" filter="url(#speed-blur)" stroke="#94a3b8" stroke-width="4" stroke-linecap="round">
+    <line x1="200" y1="570" x2="600" y2="570" />
+    <line x1="400" y1="590" x2="700" y2="590" />
+    <line x1="300" y1="610" x2="500" y2="610" />
+    <line x1="500" y1="630" x2="800" y2="630" />
+  </g>
+
+  <!-- Ground Shadow maps to the trick sequence -->
+  <ellipse cx="400" cy="580" rx="250" ry="20" fill="#000000" opacity="0.3" style="animation: shadowScale 3s ease-in-out infinite;" />
+  <style>
+    @keyframes shadowScale {
+      0%, 20% { transform: scale(1); opacity: 0.4; transform-origin: 400px 580px; }
+      35% { transform: scale(0.6); opacity: 0.1; transform-origin: 400px 580px; }
+      50%, 100% { transform: scale(1); opacity: 0.4; transform-origin: 400px 580px; }
+    }
+  </style>
+
+  <!-- Main Skateboard Group -->
+  <g class="skater-group" filter="url(#skate-3d)">
+    
+    <!-- Trucks and Wheels (Rear) -->
+    <!-- Back truck system -->
+    <g transform="translate(250, 500)">
+      <!-- Baseplate & Hanger -->
+      <path d="M -15 0 L 15 0 L 5 40 L -5 40 Z" fill="url(#metal-truck)" />
+      <!-- Left side wheel, darker -->
+      <circle cx="0" cy="40" r="25" fill="#94a3b8" />
+    </g>
+    <!-- Front truck system -->
+    <g transform="translate(550, 500)">
+      <path d="M -15 0 L 15 0 L 5 40 L -5 40 Z" fill="url(#metal-truck)" />
+      <circle cx="0" cy="40" r="25" fill="#94a3b8" />
+    </g>
+
+    <!-- The Deck (flips independently of trucks for cool factor, or flips together) -->
+    <!-- Usually a kickflip flips the whole board (deck + trucks). Let's put everything inside deck-flip! -->
+  </g>
+
+  <!-- Re-structured to make the whole board flip -->
+  <!-- We'll hide the abstract trucks above and put the REAL drawn board inside deck-flip so everything flips. -->
+  <g class="skater-group">
+    <g class="deck-flip" filter="url(#skate-3d)">
+      
+      <!-- TRUCKS (Drawn inverted so when deck-flip scales Y, they flip too) -->
+      <!-- Back Truck -->
+      <g transform="translate(230, 480)">
+        <!-- Baseplate -->
+        <rect x="-30" y="0" width="60" height="15" rx="4" fill="#334155" />
+        <!-- Kingpin & Hanger -->
+        <path d="M -20 15 L 20 15 L 35 45 L -35 45 Z" fill="url(#metal-truck)" />
+        <rect x="-40" y="40" width="80" height="15" rx="5" fill="#94a3b8" />
+        <!-- Wheels -->
+        <!-- Rear wheel -->
+        <g>
+          <circle cx="-35" cy="48" r="30" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="4" />
+          <circle cx="-35" cy="48" r="10" fill="#475569" class="wheels-spin" stroke-dasharray="10 10" stroke="#000" stroke-width="2" />
+        </g>
+        <!-- Front wheel -->
+        <g>
+          <circle cx="35" cy="48" r="30" fill="url(#wheel-grad)" />
+          <path d="M 35 28 A 20 20 0 0 1 50 63" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          <!-- Wheel bearings/spinners -->
+          <circle cx="35" cy="48" r="10" fill="#1e293b" class="wheels-spin" stroke-dasharray="10 10" stroke="#f8fafc" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- Front Truck -->
+      <g transform="translate(570, 480)">
+        <!-- Baseplate -->
+        <rect x="-30" y="0" width="60" height="15" rx="4" fill="#334155" />
+        <!-- Kingpin & Hanger -->
+        <path d="M -20 15 L 20 15 L 35 45 L -35 45 Z" fill="url(#metal-truck)" />
+        <rect x="-40" y="40" width="80" height="15" rx="5" fill="#94a3b8" />
+        <!-- Wheels -->
+        <!-- Rear wheel -->
+        <g>
+          <circle cx="-35" cy="48" r="30" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="4" />
+          <circle cx="-35" cy="48" r="10" fill="#475569" class="wheels-spin" stroke-dasharray="10 10" stroke="#000" stroke-width="2" />
+        </g>
+        <!-- Front wheel -->
+        <g>
+          <circle cx="35" cy="48" r="30" fill="url(#wheel-grad)" />
+          <path d="M 35 28 A 20 20 0 0 1 50 63" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          <circle cx="35" cy="48" r="10" fill="#1e293b" class="wheels-spin" stroke-dasharray="10 10" stroke="#f8fafc" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- THE DECK -->
+      <!-- Profile Side view of deck -->
+      <!-- We can simulate the graphic/grip tape by rendering a thick board where top is black and bottom is colored.-->
+      <!-- Since it's a 2D projection, the board shape is a long rounded rectangle with flipped up nose and tail. -->
+      
+      <!-- Bottom Layer (Graphic) -->
+      <path d="M 120 465 
+               C 80 465, 50 440, 50 440
+               C 50 435, 60 435, 65 440
+               C 90 455, 120 460, 150 460
+               L 650 460
+               C 680 460, 710 455, 735 440
+               C 740 435, 750 435, 750 440
+               C 750 440, 720 465, 680 465
+               Z" 
+            fill="url(#deck-bottom)" />
+
+      <!-- Middle Ply (Wood) -->
+      <path d="M 120 460 
+               C 80 460, 50 435, 50 435
+               C 50 430, 60 430, 65 435
+               C 90 450, 120 455, 150 455
+               L 650 455
+               C 680 455, 710 450, 735 435
+               C 740 430, 750 430, 750 435
+               C 750 435, 720 460, 680 460
+               Z" 
+            fill="url(#wood-edge)" />
+
+      <!-- Top Layer (Grip Tape) -->
+      <path d="M 120 455 
+               C 80 455, 50 430, 50 430
+               C 50 425, 60 425, 65 430
+               C 90 445, 120 450, 150 450
+               L 650 450
+               C 680 450, 710 445, 735 430
+               C 740 425, 750 425, 750 430
+               C 750 430, 720 455, 680 455
+               Z" 
+            fill="url(#deck-top)" />
+
+      <!-- Board thickness/shadow on the kicks -->
+      <path d="M 65 430 C 90 445, 120 450, 150 450 L 650 450 C 680 450, 710 445, 735 430 L 730 435 L 650 455 L 150 455 L 70 435 Z" fill="#ffffff" opacity="0.1" />
+
+    </g>
+  </g>
+
+</svg>

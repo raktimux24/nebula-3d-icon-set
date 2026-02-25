@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    .icon-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(20px) rotateX(25deg) rotateZ(15deg);
+    }
+
+    /* Overall shield pulse */
+    .shield-base {
+      animation: shieldPulse 4s infinite alternate;
+    }
+    @keyframes shieldPulse {
+      0% { opacity: 0.6; }
+      100% { opacity: 0.9; }
+    }
+
+    /* Impact and ripple animations */
+    .impact-1 { animation: hit1 3s infinite; opacity: 0; }
+    .impact-2 { animation: hit2 4s infinite; animation-delay: 1.5s; opacity: 0; }
+    .impact-3 { animation: hit3 5s infinite; animation-delay: 3s; opacity: 0; }
+
+    @keyframes hit1 {
+      0%, 10% { opacity: 0; transform: scale(0.5); }
+      15% { opacity: 1; transform: scale(1.5); fill: #fff; }
+      25% { opacity: 0.8; transform: scale(1); fill: #38bdf8; }
+      80%, 100% { opacity: 0; }
+    }
+    @keyframes hit2 {
+      0%, 10% { opacity: 0; transform: scale(0.5); }
+      15% { opacity: 1; transform: scale(1.5); fill: #fff; }
+      25% { opacity: 0.8; transform: scale(1); fill: #a855f7; }
+      80%, 100% { opacity: 0; }
+    }
+    @keyframes hit3 {
+      0%, 10% { opacity: 0; transform: scale(0.5); }
+      15% { opacity: 1; transform: scale(1.5); fill: #fff; }
+      25% { opacity: 0.8; transform: scale(1); fill: #38bdf8; }
+      80%, 100% { opacity: 0; }
+    }
+
+    /* Cell flicker/regeneration */
+    .flicker-cell { animation: cellFlicker 3s infinite; }
+    @keyframes cellFlicker {
+      0%, 100% { opacity: 0.2; }
+      15%, 25% { opacity: 0; }
+      30%, 50% { opacity: 0.8; fill: #7dd3fc; }
+      60% { opacity: 0.2; }
+    }
+
+  </style>
+
+  <g class="icon-stage">
+    
+    <!-- Floor shadow -->
+    <ellipse cx="400" cy="550" rx="180" ry="60" fill="#000" opacity="0.1" filter="blur(10px)" />
+
+    <!-- Hexagonal Energy Shield (drawn flat, tilted by stage) -->
+    <g class="shield-base" filter="url(#shadow)">
+      
+      <!-- Base Shield Background -->
+      <!-- Large hexagon -->
+      <polygon points="400,100 660,250 660,550 400,700 140,550 140,250" fill="#bae6fd" opacity="0.15" stroke="#38bdf8" stroke-width="4" />
+      
+      <!-- Inner Hex Grid (Interconnected cells) -->
+      <g stroke="#7dd3fc" stroke-width="2" fill="none" opacity="0.5">
+        <!-- Center column -->
+        <polygon points="400,200 450,230 450,290 400,320 350,290 350,230" />
+        <polygon points="400,320 450,350 450,410 400,440 350,410 350,350" />
+        <polygon points="400,440 450,470 450,530 400,560 350,530 350,470" />
+        
+        <!-- Left column -->
+        <polygon points="300,230 350,260 350,320 300,350 250,320 250,260" />
+        <polygon points="300,350 350,380 350,440 300,470 250,440 250,380" />
+        <polygon points="300,470 350,500 350,560 300,590 250,560 250,500" />
+        
+        <!-- Right column -->
+        <polygon points="500,230 550,260 550,320 500,350 450,320 450,260" />
+        <polygon points="500,350 550,380 550,440 500,470 450,440 450,380" />
+        <polygon points="500,470 550,500 550,560 500,590 450,560 450,500" />
+      </g>
+
+      <!-- Damaged/flickering cells -->
+      <polygon points="400,320 450,350 450,410 400,440 350,410 350,350" fill="#38bdf8" class="flicker-cell" />
+      <polygon points="300,230 350,260 350,320 300,350 250,320 250,260" fill="#38bdf8" class="flicker-cell" style="animation-delay: 1.5s;"/>
+
+      <!-- Glowing border outline -->
+      <polygon points="400,105 655,253 655,547 400,695 145,547 145,253" fill="none" stroke="#e0f2fe" stroke-width="8" opacity="0.8" filter="url(#glow)"/>
+
+    </g>
+
+    <!-- Invisible projectile impacts (Flash on surface) -->
+    <!-- Positioned over specific hex cells -->
+    <g transform="translate(400, 380)">
+      <!-- Impact 1 -->
+      <circle cx="0" cy="0" r="15" fill="#fff" class="impact-1" filter="url(#glow)" />
+      <!-- Concentric Ripple -->
+      <circle cx="0" cy="0" r="40" fill="none" stroke="#38bdf8" stroke-width="4" class="impact-1" />
+    </g>
+
+    <g transform="translate(300, 290)">
+      <!-- Impact 2 -->
+      <circle cx="0" cy="0" r="10" fill="#fff" class="impact-2" filter="url(#glow)" />
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#a855f7" stroke-width="3" class="impact-2" />
+    </g>
+
+    <g transform="translate(500, 500)">
+      <!-- Impact 3 -->
+      <circle cx="0" cy="0" r="12" fill="#fff" class="impact-3" filter="url(#glow)" />
+      <circle cx="0" cy="0" r="35" fill="none" stroke="#38bdf8" stroke-width="3" class="impact-3" />
+    </g>
+    
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .pause-bar-1 { animation: breathe-left 3s ease-in-out infinite; transform-origin: 75px 100px; }
+        .pause-bar-2 { animation: breathe-right 3s ease-in-out infinite; transform-origin: 125px 100px; }
+        
+        @keyframes breathe-left {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-8px); }
+        }
+        @keyframes breathe-right {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(8px); }
+        }
+
+        #base-shadow { animation: shadow-breathe 3s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-breathe {
+            0%, 100% { transform: scaleX(1); opacity: 0.5; }
+            50% { transform: scaleX(1.15); opacity: 0.4; }
+        }
+    </style>
+    <defs>
+        <rect id="p-bar" x="-12" y="40" width="24" height="100" rx="12" />
+        
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="50" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <g class="pause-bar-1" transform="translate(70, 0)">
+        <use href="#p-bar" transform="translate(0,12)" fill="#1E293B" />
+        <use href="#p-bar" transform="translate(0,6)" fill="#475569" />
+        <use href="#p-bar" fill="#94A3B8" />
+        <use href="#p-bar" fill="url(#metal-grad)" />
+    </g>
+
+    <g class="pause-bar-2" transform="translate(130, 0)">
+        <use href="#p-bar" transform="translate(0,12)" fill="#1E293B" />
+        <use href="#p-bar" transform="translate(0,6)" fill="#475569" />
+        <use href="#p-bar" fill="#94A3B8" />
+        <use href="#p-bar" fill="url(#metal-grad)" />
+    </g>
+</svg>

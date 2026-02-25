@@ -1,0 +1,69 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .wallet-open { animation: open-wallet 4s ease-in-out infinite; transform-origin: 100px 140px; }
+        @keyframes open-wallet {
+            0%, 15%, 85%, 100% { transform: perspective(400px) rotateX(0deg); }
+            35%, 65% { transform: perspective(400px) rotateX(-45deg); }
+        }
+
+        .bills { animation: peek-cash 4s ease-in-out infinite; opacity: 0; }
+        @keyframes peek-cash {
+            0%, 20%, 80%, 100% { transform: translateY(20px); opacity: 0; }
+            40%, 60% { transform: translateY(-20px); opacity: 1; }
+        }
+
+        #base-shadow { animation: shadow-wallet 4s ease-in-out infinite; transform-origin: 100px 180px; }
+        @keyframes shadow-wallet {
+            0%, 15%, 85%, 100% { transform: scale(1); opacity: 0.5; }
+            35%, 65% { transform: scale(1.1); opacity: 0.6; }
+        }
+    </style>
+    <defs>
+        <rect id="wallet-back" x="30" y="70" width="140" height="70" rx="8" />
+        <rect id="wallet-front" x="30" y="70" width="140" height="70" rx="8" />
+        
+        <rect id="cash" x="45" y="70" width="110" height="50" rx="4" />
+
+        <linearGradient id="leather-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#78350F" />
+            <stop offset="100%" stop-color="#451A03" />
+        </linearGradient>
+
+        <linearGradient id="metal-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
+            <stop offset="45%" stop-color="#F1F5F9" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.4" />
+        </linearGradient>
+    </defs>
+    
+    <ellipse id="base-shadow" cx="100" cy="180" rx="60" ry="16" fill="rgba(148, 163, 184, 0.4)" />
+
+    <!-- Back Flap of Wallet -->
+    <use href="#wallet-back" transform="translate(0,6)" fill="#451A03" />
+    <use href="#wallet-back" fill="#B45309" />
+    
+    <!-- Cash Peeking Out -->
+    <g class="bills">
+        <!-- Multiple bills for depth -->
+        <use href="#cash" transform="translate(0,-6) rotate(-2 100 70)" fill="#10B981" />
+        <use href="#cash" transform="translate(0,-3) rotate(2 100 70)" fill="#059669" />
+        <use href="#cash" fill="#34D399" />
+        <circle cx="100" cy="95" r="12" fill="#047857" opacity="0.6" />
+    </g>
+
+    <!-- Front Flap -->
+    <g class="wallet-open">
+        <!-- Seam / 3D Edge -->
+        <use href="#wallet-front" transform="translate(0,8)" fill="#451A03" />
+        <use href="#wallet-front" transform="translate(0,4)" fill="#78350F" />
+        <!-- Front Surface -->
+        <use href="#wallet-front" fill="url(#leather-grad)" />
+        <use href="#wallet-front" fill="url(#metal-grad)" />
+        <!-- Stitching -->
+        <rect x="36" y="76" width="128" height="58" rx="6" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4" opacity="0.6" />
+        <!-- Snap button -->
+        <circle cx="100" cy="125" r="5" fill="#94A3B8" />
+        <circle cx="100" cy="125" r="3" fill="#F8FAFC" />
+    </g>
+
+</svg>

@@ -1,0 +1,158 @@
+<svg viewBox="0 0 800 800" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D body filter -->
+    <filter id="pager-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-8" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.6" result="shadow" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.3" result="highlight" />
+    </filter>
+
+    <!-- Bevel for buttons -->
+    <filter id="button-3d">
+      <feDropShadow dx="-1" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.7" />
+      <feDropShadow dx="1" dy="-1" stdDeviation="1" flood-color="#ffffff" flood-opacity="0.5" />
+    </filter>
+
+    <filter id="screen-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#4ade80" flood-opacity="1" />
+    </filter>
+
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="screen-off" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="screen-on" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#86efac" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    
+    <radialGradient id="base-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /*
+      Animation Timeline (5s loop):
+      0-20%: Idle/Off.
+      20-40%: Buzzing (vibrate pager). Screen turns green.
+      20-60%: Text displays "80085 ".
+      60-100%: Fade back to off state.
+    */
+
+    .pager-group {
+      transform-origin: 400px 500px;
+      animation: buzzVibrate 5s ease-in-out infinite;
+    }
+
+    /* Screen switches from dark grey to bright green */
+    .screen-active {
+      animation: backlight 5s steps(1, end) infinite;
+    }
+
+    /* Screen text appears */
+    .screen-text {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      font-size: 50px;
+      letter-spacing: 5px;
+      fill: #064e3b;
+      animation: showText 5s steps(1, end) infinite;
+    }
+
+    @keyframes buzzVibrate {
+      0%, 19% { transform: translate(0, 0) rotate(0deg); }
+      /* Buzzing vigorously */
+      20%, 38% { transform: translate(3px, -2px) rotate(1deg); }
+      21%, 39% { transform: translate(-3px, 2px) rotate(-1deg); }
+      22%, 40% { transform: translate(-2px, -3px) rotate(2deg); }
+      23%, 37% { transform: translate(2px, 3px) rotate(-1.5deg); }
+      41%, 100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes backlight {
+      0%, 19% { fill: url(#screen-off); filter: none; }
+      20%, 65% { fill: url(#screen-on); filter: url(#screen-glow); }
+      66%, 100% { fill: url(#screen-off); filter: none; }
+    }
+
+    @keyframes showText {
+      0%, 19% { opacity: 0; }
+      20%, 65% { opacity: 1; }
+      66%, 100% { opacity: 0; }
+    }
+
+    /* Blinking unread mail icon */
+    .icon-blink {
+      animation: iconFlash 1s steps(2, start) infinite;
+    }
+    @keyframes iconFlash {
+      0%, 49.9% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  </style>
+
+  <!-- Ground Shadow maps to the trick sequence -->
+  <ellipse cx="400" cy="680" rx="180" ry="20" fill="url(#base-shadow)" />
+
+  <g class="pager-group" filter="url(#pager-3d)">
+    
+    <!-- Belt Clip (visible behind) -->
+    <path d="M 350 250 L 450 250 L 400 300 Z" fill="#0f172a" />
+    <rect x="350" y="270" width="100" height="280" rx="20" fill="#1e293b" />
+    
+    <!-- Main Pager Chassis -->
+    <rect x="250" y="320" width="300" height="200" rx="25" fill="url(#body-grad)" />
+    <!-- Depth shadow on side (isometric slant effect) -->
+    <path d="M 250 345 C 250 330, 260 320, 275 320 L 525 320 C 540 320, 550 330, 550 345 L 550 520 C 550 535, 540 545, 525 545 L 275 545 C 260 545, 250 535, 250 520 Z" fill="none" stroke="#94a3b8" stroke-width="4" opacity="0.3" />
+    <!-- Speaker Grill pattern (Left side) -->
+    <g fill="#020617">
+      <rect x="280" y="360" width="8" height="40" rx="4" />
+      <rect x="300" y="360" width="8" height="40" rx="4" />
+      <rect x="320" y="360" width="8" height="40" rx="4" />
+      <rect x="280" y="420" width="8" height="40" rx="4" />
+      <rect x="300" y="420" width="8" height="40" rx="4" />
+      <rect x="320" y="420" width="8" height="40" rx="4" />
+    </g>
+
+    <!-- The Screen Area (Right side) -->
+    <!-- Screen Bezel -->
+    <rect x="350" y="350" width="170" height="90" rx="10" fill="#0f172a" stroke="#475569" stroke-width="3" />
+    
+    <!-- The LCD Screen -->
+    <rect x="360" y="360" width="150" height="70" rx="5" class="screen-active" />
+    
+    <!-- Screen Text -->
+    <text x="365" y="415" class="screen-text">80085</text>
+    
+    <!-- Little unread envelope icon in top corner of screen -->
+    <g class="screen-text icon-blink" transform="translate(480, 370) scale(0.6)">
+      <rect x="0" y="0" width="30" height="20" rx="2" fill="none" stroke="#064e3b" stroke-width="4" />
+      <polyline points="0,0 15,10 30,0" fill="none" stroke="#064e3b" stroke-width="4" stroke-linejoin="round" />
+    </g>
+
+    <!-- Buttons -->
+    <!-- Read / Function Button -->
+    <rect x="380" y="460" width="50" height="25" rx="12.5" fill="#facc15" filter="url(#button-3d)" />
+    <!-- Secondary Buttons -->
+    <rect x="450" y="465" width="25" height="15" rx="7.5" fill="#ef4444" filter="url(#button-3d)" />
+    <rect x="485" y="465" width="25" height="15" rx="7.5" fill="#3b82f6" filter="url(#button-3d)" />
+
+    <!-- Brand plate / styling -->
+    <rect x="280" y="480" width="60" height="10" rx="3" fill="#cbd5e1" opacity="0.8" />
+    <rect x="280" y="495" width="40" height="5" rx="2.5" fill="#cbd5e1" opacity="0.6" />
+    
+    <!-- Beep Light Indicator -->
+    <circle cx="270" cy="340" r="5" fill="#0f172a" />
+    <!-- Glass glare -->
+    <path d="M 260 330 A 25 25 0 0 1 540 330 A 30 30 0 0 0 260 330 Z" fill="#ffffff" opacity="0.1" />
+  </g>
+
+</svg>

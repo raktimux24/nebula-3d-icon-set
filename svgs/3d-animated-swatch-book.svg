@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Basic 3D Shadow -->
+    <filter id="shadow-3d" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="-10" dy="25" stdDeviation="10" flood-color="#000000" flood-opacity="0.3" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="2" flood-color="#ffffff" flood-opacity="0.8" result="highlight" />
+    </filter>
+    
+    <filter id="inner-shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+
+    <linearGradient id="swatch-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+
+    <linearGradient id="swatch-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+
+    <linearGradient id="swatch-3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </linearGradient>
+
+    <linearGradient id="swatch-4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+
+    <linearGradient id="swatch-5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="swatch-6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#7e22ce" />
+    </linearGradient>
+    
+    <linearGradient id="swatch-7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#be185d" />
+    </linearGradient>
+    
+    <linearGradient id="screw-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Fan rotation for Swatch Book */
+    .swatch-fan {
+      transform-origin: 400px 650px;
+    }
+
+    .swatch {
+      transform-origin: 400px 650px;
+      transform-box: fill-box;
+    }
+
+    /* Wait, the fan opens up and rotates. */
+    .s1 { animation: fan1 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 1;}
+    .s2 { animation: fan2 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 2;}
+    .s3 { animation: fan3 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 3;}
+    .s4 { animation: fan4 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 4;}
+    .s5 { animation: fan5 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 5;}
+    .s6 { animation: fan6 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 6;}
+    .s7 { animation: fan7 6s cubic-bezier(0.87, 0, 0.13, 1) infinite; z-index: 7;}
+
+    /* Book itself bobs slightly */
+    .book-container {
+      transform-origin: 400px 400px;
+      animation: bobBook 6s ease-in-out infinite;
+    }
+
+    @keyframes bobBook {
+      0%, 100% { transform: translateY(0px) rotate(-15deg); }
+      50% { transform: translateY(-30px) rotate(-5deg); }
+    }
+
+    /* Open fan: spread from -60deg to +60deg */
+    @keyframes fan1 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(-60deg); } }
+    @keyframes fan2 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(-40deg); } }
+    @keyframes fan3 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(-20deg); } }
+    @keyframes fan4 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(0deg); } }
+    @keyframes fan5 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(20deg); } }
+    @keyframes fan6 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(40deg); } }
+    @keyframes fan7 { 0%, 20%, 80%, 100% { transform: rotate(0deg); } 40%, 60% { transform: rotate(60deg); } }
+
+  </style>
+
+  <g class="book-container">
+    <g class="swatch-fan">
+
+      <!-- Swatch Template: 
+           A rectangle from x=320 to 480 (width 160). y=200 to 700 (height 500)
+           Screw pivot at 400, 650.
+           White base with colored top section. 
+      -->
+      
+      <!-- Swatch 1 (Bottom, rotates -60) -->
+      <g class="swatch s1" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-1)" />
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#cbd5e1" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Swatch 2 -->
+      <g class="swatch s2" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-2)" />
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#cbd5e1" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Swatch 3 -->
+      <g class="swatch s3" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-3)" />
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#cbd5e1" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Swatch 4 -->
+      <g class="swatch s4" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-4)" />
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#cbd5e1" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Swatch 5 -->
+      <g class="swatch s5" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-5)" />
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#cbd5e1" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Swatch 6 -->
+      <g class="swatch s6" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-6)" />
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#cbd5e1" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Swatch 7 (Top) -->
+      <g class="swatch s7" filter="url(#shadow-3d)">
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+        <!-- Top Cover -->
+        <rect x="340" y="210" width="120" height="300" rx="10" fill="url(#swatch-7)" />
+        
+        <!-- Barcode / Typography -->
+        <rect x="340" y="530" width="60" height="15" rx="7" fill="#94a3b8" />
+        <rect x="340" y="560" width="90" height="10" rx="5" fill="#cbd5e1" />
+        
+        <circle cx="400" cy="350" r="30" fill="#ffffff" opacity="0.3" />
+        
+        <!-- Inner shadow / Bevel for top card -->
+        <rect x="330" y="200" width="140" height="500" rx="20" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.8" />
+      </g>
+
+    </g>
+
+    <!-- Center Screw Pivot Mechanism -->
+    <g filter="url(#shadow-3d)">
+      <circle cx="400" cy="650" r="25" fill="url(#screw-metal)" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="400" cy="650" r="15" fill="#334155" filter="url(#inner-shadow)" />
+      <!-- Screw Thread slot -->
+      <line x1="390" y1="650" x2="410" y2="650" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+      <!-- Specular highlight -->
+      <path d="M 385 635 A 15 15 0 0 1 415 635" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+    </g>
+  </g>
+
+</svg>

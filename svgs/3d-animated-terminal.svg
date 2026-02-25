@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Sharp 3D Shadow -->
+    <filter id="shadow-3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-15" dy="30" stdDeviation="15" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="2" dy="-2" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.2" result="highlight" />
+    </filter>
+
+    <!-- Deep neon glow for the screen -->
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur1" />
+      <feGaussianBlur stdDeviation="30" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- CRT Screen Scanline Texture -->
+    <pattern id="scanlines" patternUnits="userSpaceOnUse" width="10" height="10">
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#000000" stroke-width="2" opacity="0.3" />
+    </pattern>
+
+    <linearGradient id="monitor-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <linearGradient id="monitor-bez" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <linearGradient id="keyboard-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .iso-stage {
+      transform-origin: 400px 400px;
+      transform: translateY(80px) rotateX(60deg) rotateZ(45deg);
+    }
+    
+    .system-float {
+      animation: floatSystem 10s ease-in-out infinite;
+      transform-origin: 400px 400px;
+    }
+
+    @keyframes floatSystem {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    .typing-text { font-family: 'Courier New', Courier, monospace; font-weight: bold; fill: #4ade80; }
+    .success-text { font-family: 'Courier New', Courier, monospace; font-weight: 900; fill: #22c55e; }
+    .keyword { fill: #38bdf8; }
+    .string { fill: #fca5a5; }
+
+    .l1 { clip-path: url(#clip-l1); }
+    .l2 { clip-path: url(#clip-l2); }
+    .l3 { clip-path: url(#clip-l3); }
+    .l4 { clip-path: url(#clip-l4); }
+    .l5 { clip-path: url(#clip-l5); }
+
+    .cursor-1 { animation: flashC1 12s infinite step-end; }
+    .cursor-2 { animation: flashC2 12s infinite step-end; }
+    .cursor-3 { animation: flashC3 12s infinite step-end; }
+    .cursor-4 { animation: flashC4 12s infinite step-end; }
+    .cursor-5 { animation: flashC5 12s infinite step-end; }
+
+    @keyframes clipL1 { 0%, 5% { width: 0; } 10%, 100% { width: 300px; } }
+    @keyframes clipL2 { 0%, 15% { width: 0; } 20%, 100% { width: 300px; } }
+    @keyframes clipL3 { 0%, 25% { width: 0; } 35%, 100% { width: 300px; } }
+    @keyframes clipL4 { 0%, 45% { width: 0; } 50%, 100% { width: 300px; } }
+    @keyframes clipL5 { 0%, 60% { width: 0; } 65%, 100% { width: 300px; } }
+
+    @keyframes flashC1 { 0%, 4%, 10%, 100% { opacity: 0; } 5%, 9% { opacity: 1; } }
+    @keyframes flashC2 { 0%, 14%, 20%, 100% { opacity: 0; } 15%, 19% { opacity: 1; } }
+    @keyframes flashC3 { 0%, 24%, 35%, 100% { opacity: 0; } 25%, 34% { opacity: 1; } }
+    @keyframes flashC4 { 0%, 44%, 55%, 100% { opacity: 0; } 45%, 54% { opacity: 1; } }
+    @keyframes flashC5 { 0%, 59%, 100% { opacity: 0; } 60%, 80% { opacity: 1; } 81%, 85% { opacity: 0; } 86%, 90% { opacity: 1; } }
+
+    .success-check {
+      animation: popCheck 12s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      transform-origin: center;
+      opacity: 0;
+    }
+    @keyframes popCheck {
+      0%, 48% { opacity: 0; transform: scale(0); }
+      50%, 90% { opacity: 1; transform: scale(1); }
+      95%, 100% { opacity: 0; transform: scale(0); }
+    }
+
+    .key-press { animation: typeKeys 12s infinite; }
+    @keyframes typeKeys {
+      0%, 100% { transform: translate(0,0); fill: #94a3b8; }
+      10%, 15%, 25%, 35% { transform: translate(0, 2px); fill: #cbd5e1; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="clip-l1"><rect x="0" y="20" width="0" height="30"><animate attributeName="width" values="0;0;300;300" keyTimes="0;0.05;0.1;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+    <clipPath id="clip-l2"><rect x="0" y="55" width="0" height="30"><animate attributeName="width" values="0;0;300;300" keyTimes="0;0.15;0.2;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+    <clipPath id="clip-l3"><rect x="0" y="90" width="0" height="30"><animate attributeName="width" values="0;0;300;300" keyTimes="0;0.25;0.35;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+    <clipPath id="clip-l4"><rect x="0" y="160" width="0" height="40"><animate attributeName="width" values="0;0;300;300" keyTimes="0;0.45;0.5;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+    <clipPath id="clip-l5"><rect x="0" y="210" width="0" height="30"><animate attributeName="width" values="0;0;300;300" keyTimes="0;0.6;0.65;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+  </defs>
+
+  <!-- Glowing Grid Background -->
+  <g stroke="#3b82f6" stroke-width="2" opacity="0.1">
+    <path d="M 0 400 L 800 400 M 0 300 L 800 300 M 0 500 L 800 500 M 0 600 L 800 600" />
+    <path d="M 400 0 L 400 800 M 300 0 L 300 800 M 500 0 L 500 800 M 600 0 L 600 800" />
+  </g>
+
+  <g class="iso-stage">
+    
+    <g class="system-float">
+      
+      <!-- 1. Keyboard -->
+      <g filter="url(#shadow-3d)">
+        <!-- Keyboard Extrusion -->
+        <path d="M 200 450 L 500 450 L 500 550 L 200 550 Z" fill="#0f172a" transform="translate(0, 10)" />
+        <path d="M 200 450 L 500 450 L 500 550 L 200 550 Z" fill="url(#keyboard-base)" stroke="#334155" stroke-width="2" />
+        
+        <!-- Keys -->
+        <g stroke="#1e293b" stroke-width="1">
+          <rect x="220" y="465" width="20" height="20" rx="4" fill="#64748b" class="key-press" style="animation-delay: 0.1s" />
+          <rect x="250" y="465" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="280" y="465" width="20" height="20" rx="4" fill="#64748b" class="key-press" style="animation-delay: 0.8s" />
+          <rect x="310" y="465" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="340" y="465" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="370" y="465" width="20" height="20" rx="4" fill="#64748b" class="key-press" style="animation-delay: 1.5s" />
+          <rect x="400" y="465" width="60" height="20" rx="4" fill="#475569" />
+
+          <rect x="225" y="495" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="255" y="495" width="20" height="20" rx="4" fill="#64748b" class="key-press" style="animation-delay: 0.5s" />
+          <rect x="285" y="495" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="315" y="495" width="20" height="20" rx="4" fill="#64748b" class="key-press" style="animation-delay: 1.2s" />
+          <rect x="345" y="495" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="375" y="495" width="20" height="20" rx="4" fill="#64748b" />
+          <rect x="405" y="495" width="55" height="20" rx="4" fill="#475569" />
+
+          <rect x="220" y="525" width="30" height="20" rx="4" fill="#475569" />
+          <rect x="260" y="525" width="140" height="20" rx="4" fill="#cbd5e1" class="key-press" style="animation-delay: 1s" />
+          <rect x="410" y="525" width="50" height="20" rx="4" fill="#475569" />
+        </g>
+      </g>
+
+      <!-- 2. Monitor Base & Stand -->
+      <g filter="url(#shadow-3d)">
+        <polygon points="300,350 400,350 400,420 300,420" fill="#0f172a" stroke="#ffffff" stroke-width="2" />
+        <polygon points="330,370 370,370 370,300 330,300" fill="#1e293b" />
+      </g>
+
+      <!-- 3. Isometric Monitor Chassis -->
+      <g filter="url(#shadow-3d)">
+        <g transform="translate(0, 0)">
+          <!-- Backplate -->
+          <polygon points="260,360 560,360 310,110 10,110" fill="#0f172a" />
+          <!-- Top edge -->
+          <polygon points="260,360 560,360 500,300 200,300" fill="#1e293b" />
+          <!-- Right side -->
+          <polygon points="560,360 310,110 250,50 500,300" fill="#334155" />
+          
+          <!-- Screen Front Face -->
+          <polygon points="200,300 500,300 250,50 -50,50" fill="url(#monitor-bez)" stroke="#e2e8f0" stroke-width="6" stroke-linejoin="round" />
+          
+          <!-- Screen Glass Inset -->
+          <polygon points="220,280 480,280 250,70 -10,70" fill="#020617" stroke="#0f172a" stroke-width="4" />
+          
+          <!-- Matrix mapping screen content to vertical isometric plane -->
+          <g transform="matrix(1 0 1.095 1 -10 70)">
+            <rect x="0" y="0" width="260" height="210" fill="#020617" />
+            <rect x="0" y="0" width="260" height="210" fill="url(#scanlines)" />
+
+            <!-- Header -->
+            <rect x="0" y="0" width="260" height="25" fill="#1e293b" />
+            <circle cx="15" cy="12" r="5" fill="#ef4444" />
+            <circle cx="30" cy="12" r="5" fill="#f59e0b" />
+            <circle cx="45" cy="12" r="5" fill="#22c55e" />
+            <text x="130" y="16" fill="#94a3b8" font-family="'Courier New', Courier" font-size="10" font-weight="bold" text-anchor="middle">admin@dev-server:~</text>
+
+            <!-- Typing Space -->
+            <g transform="translate(10, 30)" class="typing-text" font-size="12">
+              
+              <g class="l1">
+                <text x="0" y="15"><tspan class="keyword">user</tspan>@node ~$ npm run deploy</text>
+              </g>
+              <rect class="cursor-1" x="180" y="5" width="8" height="12" fill="#4ade80" />
+
+              <g class="l2">
+                <text x="0" y="35" fill="#94a3b8">&gt; Compiling source nodes...</text>
+              </g>
+              <rect class="cursor-2" x="195" y="25" width="8" height="12" fill="#4ade80" />
+
+              <g class="l3">
+                <text x="0" y="55" fill="#94a3b8">&gt; Optimizing 3D assets...</text>
+              </g>
+              <rect class="cursor-3" x="180" y="45" width="8" height="12" fill="#4ade80" />
+
+              <g class="l4" filter="url(#neon-glow)">
+                <rect x="0" y="70" width="240" height="30" rx="4" fill="#166534" stroke="#22c55e" stroke-width="2" />
+                <path d="M 15 85 L 25 95 L 45 75" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" />
+                <text x="60" y="90" class="success-text">DEPLOY SUCCESSFUL</text>
+              </g>
+              <rect class="success-check" x="-10" y="60" width="260" height="50" rx="10" fill="none" stroke="#4ade80" stroke-width="6" />
+
+              <g class="l5">
+                <text x="0" y="125"><tspan class="keyword">user</tspan>@node ~$</text>
+              </g>
+              <rect class="cursor-5" x="90" y="115" width="8" height="12" fill="#4ade80" />
+
+            </g>
+
+            <!-- Screen Glass Glare -->
+            <path d="M 0 0 L 100 0 L 260 210 L 160 210 Z" fill="#ffffff" opacity="0.05" />
+          </g>
+
+        </g>
+      </g>
+      
+    </g>
+
+  </g>
+</svg>
